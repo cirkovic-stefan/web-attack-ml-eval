@@ -1,0 +1,32 @@
+{
+  "created": "2026-10-21T13:03:08",
+  "image": "owasp/modsecurity-crs:nginx@sha256:d5075e29201de332751b1a691186944ae0af1f4d9dda37275daa342d18117902",
+  "paranoia_levels": [
+    1
+  ],
+  "anomaly_inbound": 5,
+  "request": "method, raw URI, Host, User-Agent, Referer (same fields as Zaker replay)",
+  "files": [
+    {
+      "file": "benign.csv",
+      "label": "benign",
+      "rows_in_file": 2163,
+      "zaker_rows_skipped": 0,
+      "rows_used": 2143,
+      "col_uri": "uri",
+      "col_method": "method",
+      "col_host": "host",
+      "col_user_agent": "user_agent",
+      "col_referrer": "referrer",
+      "col_uid": "uid"
+    }
+  ],
+  "n_rows": 2143,
+  "n_distinct_requests": 120,
+  "sha256": {
+    "toniot_crs_report.xlsx": "362d8a96375cf1c57e628d7177a8971b839753f8feb61a0ea762e3430f597baf",
+    "toniot_crs_summary.csv": "d7444a42757c43cc109f2cdfcdd7ae0f2b7807dfa36b2209f6955ebc399f655e",
+    "toniot_crs_decisions_pl1.parquet": "69b75fa7e23a7c49ce0a08f718aa7441fef07164291b5a235ff6814757a82043",
+    "toniot_benign_crs_pl1_clean.parquet": "13d7bd8836f7736f58e362cc451c13fec552489ca3874110e93b4bff1eb1a0f5"
+  }
+}

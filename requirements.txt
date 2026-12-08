@@ -1,0 +1,19 @@
+# Versions used for the results in the paper (Section 5.1; results/experiments/hardware.json).
+# Python 3.13. XGBoost and the 1D CNN were trained on an NVIDIA H200 (CUDA 12.4).
+numpy==2.3.5
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.7.2
+xgboost==3.4.1
+torch==2.6.0            # install the CUDA 12.4 build: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+pyarrow>=14
+joblib>=1.3
+matplotlib>=3.8
+openpyxl>=3.1           # XLSX reports of the CRS scripts
+requests>=2.31          # CRS replay scripts
+psutil>=5.9             # resource monitor in the evaluation notebook
+pynvml>=11.5            # GPU monitor in the evaluation notebook (optional)
+rapidfuzz>=3.0          # near-duplicate audit in 02_corpus_audits (optional; falls back to pure Python)
+python-Levenshtein>=0.25  # optional, same as above
+jupyter>=1.0
+# Figures 1 and 2 only (HTML -> PNG/PDF): pip install playwright && python -m playwright install chromium

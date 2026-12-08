@@ -1,0 +1,9 @@
+Common Crawl records in D2-CC: 295,663; OpenAppSec benign: 721,504
+content overlap, normalized text: 0 Common Crawl records (0.0000%)
+content overlap, hashed input (1,200 chars): 0 Common Crawl records (0.0000%)
+content overlap, CNN input (512 bytes): 0 Common Crawl records (0.0000%)
+OpenAppSec web sites: 543; with host information: 543; matched by name only: 0
+Common Crawl URLs (CRS-clean list): 456,042; registrable domains: 58,490
+OpenAppSec web sites whose domain occurs in Common Crawl: 5 of 543
+Common Crawl URLs from those domains: 616 (0.135%)
+largest: tiktok (tiktok.com: 485); tiffany (tiffany.com: 70); dailymotion (dailymotion.com: 40); thomannmusic (thomannmusic.com: 17); tiktok (tiktokv.com: 3); timberland (timberland.com: 1)

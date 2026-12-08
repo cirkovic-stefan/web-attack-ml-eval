@@ -1,0 +1,76 @@
+{
+  "created": "2026-10-21T09:00:56",
+  "image": "owasp/modsecurity-crs:nginx@sha256:d5075e29201de332751b1a691186944ae0af1f4d9dda37275daa342d18117902",
+  "paranoia_levels": [
+    1
+  ],
+  "screen_pl": 1,
+  "conditions": [
+    "A_raw",
+    "B_relocated",
+    "C_v19_url",
+    "D_v19_full"
+  ],
+  "attack_rule": "any_payload",
+  "keep_charcode": false,
+  "original_headers": false,
+  "crs_filtered_attacks": true,
+  "warning": "attacks kept only if CRS confirms them: do not reuse these rows as an independent CRS benchmark",
+  "files": [
+    {
+      "file": "benign.csv",
+      "label": "benign",
+      "rows_in_file": 2163,
+      "zaker_rows_skipped": 0,
+      "rows_used": 2143,
+      "col_uri": "uri",
+      "col_method": "method",
+      "col_host": "host",
+      "col_user_agent": "user_agent",
+      "col_referrer": "referrer",
+      "col_uid": "uid"
+    },
+    {
+      "file": "xss.csv",
+      "label": "xss",
+      "rows_in_file": 1457648,
+      "zaker_rows_skipped": 0,
+      "rows_used": 1440737,
+      "col_uri": "uri",
+      "col_method": "method",
+      "col_host": "host",
+      "col_user_agent": "user_agent",
+      "col_referrer": "referrer",
+      "col_uid": "uid"
+    },
+    {
+      "file": "sql_injection.csv",
+      "label": "sql_injection",
+      "rows_in_file": 358372,
+      "zaker_rows_skipped": 0,
+      "rows_used": 350069,
+      "col_uri": "uri",
+      "col_method": "method",
+      "col_host": "host",
+      "col_user_agent": "user_agent",
+      "col_referrer": "referrer",
+      "col_uid": "uid"
+    }
+  ],
+  "n_rows": 1792949,
+  "kept": {
+    "benign": 2143,
+    "sql_injection": 282782,
+    "xss": 554204
+  },
+  "excluded": {
+    "sql_injection": 67287,
+    "xss": 886533
+  },
+  "sha256": {
+    "toniot_ablation_report.xlsx": "75e2dc633a797839a20a94101d34a0d1a5b073787e7079e5e83b0eb9e08f34f8",
+    "toniot_screened_clean.parquet": "9d0cb06144bed33e53eaf50093a6fb70790a712a27b397e90e9723fafc88bce7",
+    "toniot_screened_excluded.parquet": "ab52f673925bbba88ba4de0bbd201798892a01ee0fe1f0c1a19cf0bc82d0f109",
+    "toniot_ablation_rows_pl1.parquet": "1a22e832e76a463d3d5c16a3f9e99d0a7fe249182e78c83d1d6a4ef12edc38e9"
+  }
+}

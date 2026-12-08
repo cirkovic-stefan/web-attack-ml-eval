@@ -1,0 +1,13 @@
+step,records
+Zaker access-log lines,10365152
+  − CRS PL1 blocked (403),-3008
+  − security-scanner signature (913xxx),-91
+  − rejected by nginx before CRS (400/414),-32
+  − unparsable request line,-54
+= retained after screening (D0S),10361967
+  − extraction: query string empty or < 3 chars after decoding,-21512
+"  − extraction: path only, no payload-bearing segment (static resources, plain pages)",-1116729
+= Zaker in D1,9223726
+  − exact duplicates (per source),-8731635
+  − cross-source duplicates,-11
+= Zaker in D2,492080

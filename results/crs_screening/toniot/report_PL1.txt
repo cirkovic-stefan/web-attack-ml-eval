@@ -1,0 +1,123 @@
+benign.csv: 2,163 rows → 2,143 used (0 Zaker rows skipped) | columns: uri=uri, method=method, host=host, user_agent=user_agent, referrer=referrer, uid=uid
+xss.csv: 1,457,648 rows → 1,440,737 used (0 Zaker rows skipped) | columns: uri=uri, method=method, host=host, user_agent=user_agent, referrer=referrer, uid=uid
+sql_injection.csv: 358,372 rows → 350,069 used (0 Zaker rows skipped) | columns: uri=uri, method=method, host=host, user_agent=user_agent, referrer=referrer, uid=uid
+
+Rows: 1,792,949 | distinct requests to replay: 1,589,259 | targets minimally encoded: 755,916
+method             GET  HEAD  POST  SUBSCRIBE  UNSUBSCRIBE
+label                                                     
+benign            2120     1    22          0            0
+sql_injection   348992     0   999         39           39
+xss            1438281  1205  1129         59           63
+
+================================================================
+  PARANOIA LEVEL 1
+================================================================
+  ✓ CRS ready
+    20,000/1,589,259 (577 req/s)
+    40,000/1,589,259 (753 req/s)
+    60,000/1,589,259 (807 req/s)
+    80,000/1,589,259 (840 req/s)
+    100,000/1,589,259 (863 req/s)
+    120,000/1,589,259 (878 req/s)
+    140,000/1,589,259 (891 req/s)
+    160,000/1,589,259 (902 req/s)
+    180,000/1,589,259 (907 req/s)
+    200,000/1,589,259 (913 req/s)
+    220,000/1,589,259 (918 req/s)
+    240,000/1,589,259 (921 req/s)
+    260,000/1,589,259 (924 req/s)
+    280,000/1,589,259 (928 req/s)
+    300,000/1,589,259 (932 req/s)
+    320,000/1,589,259 (936 req/s)
+    340,000/1,589,259 (938 req/s)
+    360,000/1,589,259 (938 req/s)
+    380,000/1,589,259 (940 req/s)
+    400,000/1,589,259 (943 req/s)
+    420,000/1,589,259 (943 req/s)
+    440,000/1,589,259 (943 req/s)
+    460,000/1,589,259 (945 req/s)
+    480,000/1,589,259 (946 req/s)
+    500,000/1,589,259 (947 req/s)
+    520,000/1,589,259 (946 req/s)
+    540,000/1,589,259 (947 req/s)
+    560,000/1,589,259 (948 req/s)
+    580,000/1,589,259 (948 req/s)
+    600,000/1,589,259 (949 req/s)
+    620,000/1,589,259 (949 req/s)
+    640,000/1,589,259 (950 req/s)
+    660,000/1,589,259 (950 req/s)
+    680,000/1,589,259 (950 req/s)
+    700,000/1,589,259 (951 req/s)
+    720,000/1,589,259 (950 req/s)
+    740,000/1,589,259 (951 req/s)
+    760,000/1,589,259 (951 req/s)
+    780,000/1,589,259 (951 req/s)
+    800,000/1,589,259 (951 req/s)
+    820,000/1,589,259 (951 req/s)
+    840,000/1,589,259 (951 req/s)
+    860,000/1,589,259 (951 req/s)
+    880,000/1,589,259 (952 req/s)
+    900,000/1,589,259 (952 req/s)
+    920,000/1,589,259 (952 req/s)
+    940,000/1,589,259 (952 req/s)
+    960,000/1,589,259 (952 req/s)
+    980,000/1,589,259 (952 req/s)
+    1,000,000/1,589,259 (951 req/s)
+    1,020,000/1,589,259 (952 req/s)
+    1,040,000/1,589,259 (952 req/s)
+    1,060,000/1,589,259 (952 req/s)
+    1,080,000/1,589,259 (952 req/s)
+    1,100,000/1,589,259 (953 req/s)
+    1,120,000/1,589,259 (952 req/s)
+    1,140,000/1,589,259 (952 req/s)
+    1,160,000/1,589,259 (952 req/s)
+    1,180,000/1,589,259 (953 req/s)
+    1,200,000/1,589,259 (953 req/s)
+    1,220,000/1,589,259 (952 req/s)
+    1,240,000/1,589,259 (953 req/s)
+    1,260,000/1,589,259 (954 req/s)
+    1,280,000/1,589,259 (954 req/s)
+    1,300,000/1,589,259 (954 req/s)
+    1,320,000/1,589,259 (954 req/s)
+    1,340,000/1,589,259 (962 req/s)
+    1,360,000/1,589,259 (972 req/s)
+    1,380,000/1,589,259 (982 req/s)
+    1,400,000/1,589,259 (993 req/s)
+    1,420,000/1,589,259 (1003 req/s)
+    1,440,000/1,589,259 (1013 req/s)
+    1,460,000/1,589,259 (1023 req/s)
+    1,480,000/1,589,259 (1033 req/s)
+    1,500,000/1,589,259 (1043 req/s)
+    1,520,000/1,589,259 (1053 req/s)
+    1,540,000/1,589,259 (1063 req/s)
+    1,560,000/1,589,259 (1072 req/s)
+    1,580,000/1,589,259 (1082 req/s)
+    1,589,259/1,589,259 (1086 req/s)
+  log: 3,049,457 lines | JSON audit records: 1,079,092 | error-log matches: 497,302
+  PL1: FPR(benign rows)=0.0098  recall(attack rows)=0.2591  benign kept=2,122  unparseable=0  errors=0
+        sql_injection_rows=0.9750  xss_rows=0.0851
+
+SUMMARY:
+                                          0
+PL                             1.000000e+00
+rows                           1.792949e+06
+distinct_requests              1.589259e+06
+benign_rows                    2.143000e+03
+attack_rows                    1.790806e+06
+FPR_benign_rows                9.800000e-03
+FPR_benign_distinct            4.170000e-02
+recall_attack_rows             2.591000e-01
+recall_attack_distinct         2.369000e-01
+recall_sql_injection_rows      9.750000e-01
+recall_sql_injection_distinct  9.946000e-01
+recall_xss_rows                8.510000e-02
+recall_xss_distinct            8.560000e-02
+benign_rows_retained           2.122000e+03
+unparseable                    0.000000e+00
+network_errors                 0.000000e+00
+nginx_rejections               9.410000e+03
+blocked_rule_not_recorded      4.798000e+03
+
+✓ Report: results/crs_toniot_replay/toniot_crs_report.xlsx | benign kept: results/crs_toniot_replay/toniot_benign_crs_pl*_clean.parquet | manifest: results/crs_toniot_replay/toniot_crs_manifest.json
+                                                                                                                                                             
+┌──(root㉿kali)-[/home/kali/Desktop/DOKTORAT/

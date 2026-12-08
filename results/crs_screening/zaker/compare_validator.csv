@@ -1,0 +1,5 @@
+old_validator,clean,protocol_only,scanner_ua,blocked_attack,blocked_other,blocked_unlogged,clean_502,protocol_only_502,proxy_error,All
+benign,6336388,16087,91,573,83,250,12912,66,26,6366476
+xss,6935,0,0,690,0,13,10,0,5,7653
+sql_injection,3978680,0,0,1360,0,39,10889,0,1,3990969
+All,10322003,16087,91,2623,83,302,23811,66,32,10365098

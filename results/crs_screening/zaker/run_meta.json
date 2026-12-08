@@ -1,0 +1,31 @@
+{
+  "image": "owasp/modsecurity-crs:nginx",
+  "image_digest": "[\"owasp/modsecurity-crs@sha256:d5075e29201de332751b1a691186944ae0af1f4d9dda37275daa342d18117902\"]",
+  "blocking_pl": 1,
+  "detection_pl": 1,
+  "anomaly_inbound": 5,
+  "accept_header": "*/*",
+  "host_header": "localhost",
+  "log": "/home/kali/Desktop/Validator/access.log",
+  "lines": 10365152,
+  "unparsable": 54,
+  "unique_requests": 6227449,
+  "decisions": {
+    "clean": 10322003,
+    "clean_502": 23811,
+    "protocol_only": 16087,
+    "blocked_attack": 2623,
+    "blocked_unlogged": 302,
+    "scanner_ua": 91,
+    "blocked_other": 83,
+    "protocol_only_502": 66,
+    "unparsable": 54,
+    "proxy_error": 32
+  },
+  "runtime_min": 32.0,
+  "agreement_pct": 61.436,
+  "cohen_kappa": 0.0005,
+  "old_rejected": 3998564,
+  "crs_attack": 2623,
+  "both": 2050
+}

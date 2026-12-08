@@ -1,0 +1,3726 @@
+nohup: ignoring input
+Input Notebook:  8_waf_evaluation_v1_2.ipynb
+Output Notebook: 8_waf_evaluation_v1_2_IZVRSEN.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+SMOKE_TEST=False | models: ['xgboost', 'logreg', 'cnn1d'] | seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51] | small: [42, 43, 44]
+XGBoost 3.4.1 on cuda | PyTorch 2.6.0+cu124 | CUDA usable: True | bf16: True
+Data: preprocessed_data_v1.0 | results: results_v1.0
+
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+CPU Intel(R) Xeon(R) Platinum 8480C | 112 physical / 224 logical | RAM 2015.6 GB
+GPU NVIDIA H200 | 143771 MiB | driver 570.86.10 | compute 9.0
+Libraries: numpy 2.3.5 | pandas 2.3.3 | scipy 1.16.3 | sklearn 1.7.2 | xgboost 3.4.1 | torch 2.6.0+cu124 | cuda_torch 12.4
+
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+✅ Data utilities ready.
+
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+✅ Statistics ready.
+
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+Ending Cell 10-----------------------------------------
+Executing Cell 11--------------------------------------
+✅ Models ready: ['xgboost', 'logreg', 'cnn1d']
+
+Ending Cell 11-----------------------------------------
+Executing Cell 12--------------------------------------
+Ending Cell 12-----------------------------------------
+Executing Cell 13--------------------------------------
+Equal records per class in every version: {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 21766, 'path_traversal': 69847, 'benign': 100000}
+
+variant  records  duplicate_share   n_xss  n_sql_injection  n_cmd_exec  n_path_traversal  n_benign
+     D0 13513895           0.7431 1561312           382896       30485             81448  11457754
+    D0S 13347527           0.7404 1470398           310642       30485             81448  11454554
+     D1 11414425           0.8030  682875           310523       30394             81438  10309195
+     D2  2248288           0.0000  610234           283842       21766             69847   1262599
+  D2-CC  2543951           0.0000  610234           283842       21766             69847   1558262
+
+
+Exact train–test overlap (mean over seeds):
+         overlap_norm  overlap_hash_input  overlap_cnn_input
+variant                                                     
+D0             0.3071              0.3142             0.3479
+D0S            0.2519              0.2592             0.2948
+D1             0.2803              0.2803             0.2795
+D2             0.0000              0.0000             0.0000
+D2-CC          0.0000              0.0000             0.0000
+
+Macro-F1 and benign FPR (mean over seeds):
+        fpr_benign                   macro_f1                  
+model        cnn1d   logreg  xgboost    cnn1d   logreg  xgboost
+variant                                                        
+D0         0.00055  0.00158  0.00050  0.99512  0.99225  0.99476
+D0S        0.00042  0.00131  0.00038  0.99906  0.99641  0.99880
+D1         0.00050  0.00241  0.00050  0.99912  0.99545  0.99879
+D2         0.00072  0.00200  0.00054  0.99889  0.99452  0.99857
+D2-CC      0.00064  0.00232  0.00068  0.99877  0.99322  0.99825
+
+Paired differences between consecutive versions:
+  model comparison     metric  mean_delta     ci_lo     ci_hi  n_increase  n_decrease  wilcoxon_p
+  cnn1d   D0 → D0S   macro_f1    0.003940  0.003690  0.004190          10           0    0.001953
+  cnn1d   D0 → D0S fpr_benign   -0.000130 -0.000466  0.000206           4           6    0.712891
+ logreg   D0 → D0S   macro_f1    0.004160  0.003764  0.004557          10           0    0.001953
+ logreg   D0 → D0S fpr_benign   -0.000270 -0.000568  0.000028           3           7    0.099609
+xgboost   D0 → D0S   macro_f1    0.004037  0.003738  0.004337          10           0    0.001953
+xgboost   D0 → D0S fpr_benign   -0.000125 -0.000334  0.000084           3           6    0.179688
+  cnn1d   D0S → D1   macro_f1    0.000055 -0.000074  0.000183           5           5    0.492188
+  cnn1d   D0S → D1 fpr_benign    0.000080 -0.000097  0.000257           8           2    0.263672
+ logreg   D0S → D1   macro_f1   -0.000963 -0.001386 -0.000540           0          10    0.001953
+ logreg   D0S → D1 fpr_benign    0.001100  0.000746  0.001454          10           0    0.001953
+xgboost   D0S → D1   macro_f1   -0.000010 -0.000218  0.000197           7           3    0.845703
+xgboost   D0S → D1 fpr_benign    0.000115 -0.000060  0.000290           4           5    0.398438
+  cnn1d    D1 → D2   macro_f1   -0.000229 -0.000415 -0.000042           1           9    0.009766
+  cnn1d    D1 → D2 fpr_benign    0.000220 -0.000087  0.000527           6           3    0.121094
+ logreg    D1 → D2   macro_f1   -0.000931 -0.001323 -0.000539           0          10    0.001953
+ logreg    D1 → D2 fpr_benign   -0.000405 -0.000676 -0.000134           2           8    0.013672
+xgboost    D1 → D2   macro_f1   -0.000219 -0.000304 -0.000134           0          10    0.001953
+xgboost    D1 → D2 fpr_benign    0.000050 -0.000063  0.000163           6           4    0.335938
+  cnn1d D2 → D2-CC   macro_f1   -0.000120 -0.000229 -0.000010           2           8    0.037109
+  cnn1d D2 → D2-CC fpr_benign   -0.000080 -0.000413  0.000253           4           6    0.603516
+ logreg D2 → D2-CC   macro_f1   -0.001301 -0.001454 -0.001147           0          10    0.001953
+ logreg D2 → D2-CC fpr_benign    0.000320  0.000007  0.000633           8           2    0.011719
+xgboost D2 → D2-CC   macro_f1   -0.000322 -0.000452 -0.000191           0          10    0.001953
+xgboost D2 → D2-CC fpr_benign    0.000140 -0.000069  0.000349           7           3    0.136719
+
+Ending Cell 13-----------------------------------------
+Executing Cell 14--------------------------------------
+Ending Cell 14-----------------------------------------
+Executing Cell 15--------------------------------------
+
+D0 vs D0S: keys from D0S | records per class {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 21825, 'path_traversal': 73483, 'benign': 100000}
+
+
+D1 vs D2: keys from D2 | records per class {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 21766, 'path_traversal': 69847, 'benign': 100000}
+
+
+D2 vs D2-CC: keys from D2 | records per class {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 21766, 'path_traversal': 69847, 'benign': 100000}
+
+✓ Identical test set within every pair and seed; no key shared between train, validation and test.
+                     test_overlap_norm  test_overlap_hash_input  test_overlap_cnn_input  train_duplicate_share  benign_unique_share  benign_median_length
+pair        variant                                                                                                                                      
+D0 vs D0S   D0                     0.0                  0.02420                 0.06269                0.27220              0.39040                  33.0
+            D0S                    0.0                  0.02431                 0.06290                0.21494              0.38976                  33.0
+D1 vs D2    D1                     0.0                  0.00000                 0.00000                0.24178              0.36904                  13.0
+            D2                     0.0                  0.00000                 0.00000                0.00000              1.00000                  81.3
+D2 vs D2-CC D2                     0.0                  0.00000                 0.00000                0.00000              1.00000                  81.3
+            D2-CC                  0.0                  0.00000                 0.00001                0.00000              1.00000                  59.2
+
+
+Paired differences (b − a; identical test and validation within each pair):
+       pair   model                metric  mean_delta     ci_lo     ci_hi  n_increase  n_decrease  wilcoxon_p
+  D0 vs D0S   cnn1d              macro_f1   -0.000003 -0.000255  0.000249           7           3    0.322266
+  D0 vs D0S   cnn1d            fpr_benign   -0.000095 -0.000637  0.000447           3           7    0.388672
+  D0 vs D0S   cnn1d fpr_benign_openappsec   -0.000158 -0.000472  0.000156           3           5    0.312500
+  D0 vs D0S  logreg              macro_f1    0.000092 -0.000058  0.000242           6           4    0.232422
+  D0 vs D0S  logreg            fpr_benign   -0.000185 -0.000524  0.000154           3           7    0.322266
+  D0 vs D0S  logreg fpr_benign_openappsec   -0.000857 -0.001202 -0.000513           0          10    0.001953
+  D0 vs D0S xgboost              macro_f1    0.000104  0.000033  0.000175           9           1    0.013672
+  D0 vs D0S xgboost            fpr_benign   -0.000205 -0.000409 -0.000001           1           9    0.050781
+  D0 vs D0S xgboost fpr_benign_openappsec   -0.000508 -0.000788 -0.000228           1           8    0.007812
+   D1 vs D2   cnn1d              macro_f1    0.000541  0.000321  0.000761          10           0    0.001953
+   D1 vs D2   cnn1d            fpr_benign   -0.001050 -0.001584 -0.000516           1           9    0.003906
+   D1 vs D2   cnn1d fpr_benign_openappsec   -0.000534 -0.001054 -0.000015           1           8    0.054688
+   D1 vs D2  logreg              macro_f1    0.000822  0.000625  0.001019          10           0    0.001953
+   D1 vs D2  logreg            fpr_benign   -0.008285 -0.008943 -0.007627           0          10    0.001953
+   D1 vs D2  logreg fpr_benign_openappsec   -0.007766 -0.008476 -0.007056           0          10    0.001953
+   D1 vs D2 xgboost              macro_f1    0.000790  0.000640  0.000940          10           0    0.001953
+   D1 vs D2 xgboost            fpr_benign   -0.001645 -0.001924 -0.001366           0          10    0.001953
+   D1 vs D2 xgboost fpr_benign_openappsec   -0.000358 -0.000517 -0.000199           0          10    0.001953
+D2 vs D2-CC   cnn1d              macro_f1   -0.000087 -0.000244  0.000070           3           7    0.160156
+D2 vs D2-CC   cnn1d            fpr_benign    0.000110 -0.000316  0.000536           7           3    0.388672
+D2 vs D2-CC   cnn1d fpr_benign_openappsec    0.000105 -0.000131  0.000341           7           3    0.154297
+D2 vs D2-CC  logreg              macro_f1   -0.001276 -0.001419 -0.001133           0          10    0.001953
+D2 vs D2-CC  logreg            fpr_benign   -0.000165 -0.000416  0.000086           2           8    0.275391
+D2 vs D2-CC  logreg fpr_benign_openappsec    0.000464  0.000147  0.000781           9           1    0.005859
+D2 vs D2-CC xgboost              macro_f1   -0.000155 -0.000228 -0.000083           1           9    0.005859
+D2 vs D2-CC xgboost            fpr_benign   -0.000145 -0.000238 -0.000052           1           8    0.015625
+D2 vs D2-CC xgboost fpr_benign_openappsec   -0.000009 -0.000121  0.000103           3           4    0.968750
+
+Ending Cell 15-----------------------------------------
+Executing Cell 16--------------------------------------
+Ending Cell 16-----------------------------------------
+Executing Cell 17--------------------------------------
+Held-out test (openappsec, from D2): 794,876 {'benign': 721504, 'xss': 41744, 'path_traversal': 28264, 'cmd_exec': 2462, 'sql_injection': 902}
+  D0    training pool 12,229,880 (removed for exact overlap with the test set: 170,187)
+  D0S   training pool 12,063,567 (removed for exact overlap with the test set: 170,132)
+  D1    training pool 10,306,003 (removed for exact overlap with the test set: 719)
+  D2    training pool 1,453,412 (removed for exact overlap with the test set: 0)
+  D2-CC training pool 1,749,075 (removed for exact overlap with the test set: 0)
+
+Equal records per class in every version (without the held-out source): {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 19304, 'path_traversal': 41583, 'benign': 100000}
+
+
+Held-out source (mean over seeds):
+                                          fpr_benign  attack_detection  recall_xss  recall_sql_injection  recall_cmd_exec  recall_path_traversal
+model   setting                  variant                                                                                                        
+cnn1d   in-source (random split) D2           0.0004            1.0000      0.9995                0.9826           0.9990                 0.9999
+        source-disjoint          D0           0.5079            0.9997      0.9983                0.9705           0.9738                 0.9993
+                                 D0S          0.3346            0.9993      0.9930                0.9833           0.9767                 0.9991
+                                 D1           0.3235            0.9999      0.9992                0.9631           0.9914                 0.9999
+                                 D2           0.3755            0.9999      0.9989                0.9649           0.9906                 0.9999
+                                 D2-CC        0.0585            0.9961      0.9988                0.9392           0.9760                 0.9930
+logreg  in-source (random split) D2           0.0023            0.9990      0.9987                0.9232           0.9801                 0.9999
+        source-disjoint          D0           0.4247            0.9996      0.9975                0.9666           0.9576                 0.9999
+                                 D0S          0.3644            0.9987      0.9962                0.9595           0.9643                 1.0000
+                                 D1           0.3508            0.9977      0.9964                0.9125           0.9706                 0.9999
+                                 D2           0.3675            0.9972      0.9966                0.9047           0.9474                 0.9999
+                                 D2-CC        0.0370            0.9881      0.9836                0.8667           0.9242                 0.9999
+xgboost in-source (random split) D2           0.0002            0.9999      0.9994                0.9801           0.9994                 1.0000
+        source-disjoint          D0           0.2471            0.9993      0.9985                0.9218           0.9621                 0.9998
+                                 D0S          0.1924            0.9982      0.9951                0.9517           0.9871                 0.9999
+                                 D1           0.4067            0.9994      0.9941                0.9348           0.9893                 1.0000
+                                 D2           0.5098            0.9993      0.9937                0.9346           0.9840                 1.0000
+                                 D2-CC        0.0761            0.9959      0.9931                0.9100           0.9710                 0.9999
+
+Note: D0/D0S models are trained on raw requests and tested on the D2 representation.
+
+Ending Cell 17-----------------------------------------
+Executing Cell 18--------------------------------------
+Ending Cell 18-----------------------------------------
+Executing Cell 19--------------------------------------
+Common Crawl pool 295,663 | benign budget 100,000 | doses [0, 10000, 30000, 50000]
+               fpr_benign  attack_detection  fp_as_xss  fp_as_path_traversal  recall_sql_injection
+model   dose                                                                                      
+cnn1d   0          0.2557            0.9998     0.1599                0.0384                0.9601
+        10000      0.0451            0.9980     0.0082                0.0217                0.9087
+        30000      0.0346            0.9971     0.0068                0.0113                0.9043
+        50000      0.0391            0.9977     0.0138                0.0124                0.9006
+logreg  0          0.3708            0.9973     0.3416                0.0208                0.9076
+        10000      0.0747            0.9942     0.0602                0.0092                0.8843
+        30000      0.0404            0.9899     0.0286                0.0068                0.8736
+        50000      0.0303            0.9857     0.0200                0.0055                0.8633
+xgboost 0          0.5080            0.9994     0.1725                0.2892                0.9383
+        10000      0.1316            0.9982     0.0225                0.0902                0.9331
+        30000      0.0757            0.9964     0.0141                0.0495                0.9217
+        50000      0.0685            0.9951     0.0112                0.0481                0.9076
+
+Ending Cell 19-----------------------------------------
+Executing Cell 20--------------------------------------
+Ending Cell 20-----------------------------------------
+Executing Cell 21--------------------------------------
+Ending Cell 21-----------------------------------------
+Executing Cell 22--------------------------------------
+                             fpr_benign  attack_detection  recall_xss  recall_sql_injection  recall_cmd_exec  recall_path_traversal
+model   method                                                                                                                     
+cnn1d   retrain K=0              0.3647            1.0000      0.9987                0.9590           0.9909                 0.9999
+        retrain K=100            0.0487            0.9999      0.9986                0.9701           0.9950                 0.9998
+        retrain K=1000           0.0152            0.9996      0.9984                0.9494           0.9890                 0.9999
+        retrain K=10000          0.0018            0.9993      0.9987                0.9095           0.9917                 0.9998
+        threshold FPR=0.001      0.0011            0.6977      0.9096                0.1888           0.6767                 0.4024
+        threshold FPR=0.01       0.0106            0.9763      0.9964                0.6268           0.9074                 0.9622
+logreg  retrain K=0              0.3710            0.9973      0.9967                0.9076           0.9473                 0.9999
+        retrain K=100            0.2525            0.9972      0.9965                0.9065           0.9464                 0.9999
+        retrain K=1000           0.0681            0.9962      0.9957                0.8943           0.9406                 0.9999
+        retrain K=10000          0.0104            0.9942      0.9941                0.8695           0.9265                 0.9997
+        threshold FPR=0.001      0.0010            0.5017      0.3505                0.3300           0.2322                 0.7512
+        threshold FPR=0.01       0.0099            0.9338      0.9177                0.6840           0.8473                 0.9697
+xgboost retrain K=0              0.5079            0.9994      0.9940                0.9383           0.9839                 1.0000
+        retrain K=100            0.0781            0.9986      0.9928                0.9305           0.9844                 1.0000
+        retrain K=1000           0.0090            0.9969      0.9920                0.9150           0.9875                 1.0000
+        retrain K=10000          0.0009            0.9935      0.9894                0.8877           0.9829                 0.9999
+        threshold FPR=0.001      0.0012            0.7793      0.6856                0.4272           0.7938                 0.9272
+        threshold FPR=0.01       0.0098            0.9602      0.9511                0.6582           0.8821                 0.9889
+
+Ending Cell 22-----------------------------------------
+Executing Cell 23--------------------------------------
+Ending Cell 23-----------------------------------------
+Executing Cell 24--------------------------------------
+E5S: OpenAppSec benign 721,504, with site 710,108 (98.4%), sites 576
+
+  [E5S] seed 42 K=0 xgboost trained
+
+  [E5S] seed 42 K=0 logreg trained
+
+  [E5S] seed 42 K=0 cnn1d trained
+
+  [E5S] seed 42 fold 0 same_sites     K=100    xgboost  FPR=0.0665 detection=0.9987
+
+  [E5S] seed 42 fold 0 same_sites     K=100    logreg   FPR=0.2414 detection=0.9972
+
+  [E5S] seed 42 fold 0 same_sites     K=100    cnn1d    FPR=0.0389 detection=0.9999
+
+  [E5S] seed 42 fold 0 same_sites     K=1000   xgboost  FPR=0.0067 detection=0.9970
+
+  [E5S] seed 42 fold 0 same_sites     K=1000   logreg   FPR=0.0480 detection=0.9962
+
+  [E5S] seed 42 fold 0 same_sites     K=1000   cnn1d    FPR=0.0021 detection=0.9992
+
+  [E5S] seed 42 fold 0 same_sites     K=10000  xgboost  FPR=0.0007 detection=0.9948
+
+  [E5S] seed 42 fold 0 same_sites     K=10000  logreg   FPR=0.0089 detection=0.9943
+
+  [E5S] seed 42 fold 0 same_sites     K=10000  cnn1d    FPR=0.0025 detection=0.9991
+
+  [E5S] seed 42 fold 0 other_sites    K=100    xgboost  FPR=0.0514 detection=0.9987
+
+  [E5S] seed 42 fold 0 other_sites    K=100    logreg   FPR=0.2334 detection=0.9972
+
+  [E5S] seed 42 fold 0 other_sites    K=100    cnn1d    FPR=0.0812 detection=0.9999
+
+  [E5S] seed 42 fold 0 other_sites    K=1000   xgboost  FPR=0.0058 detection=0.9970
+
+  [E5S] seed 42 fold 0 other_sites    K=1000   logreg   FPR=0.0479 detection=0.9962
+
+  [E5S] seed 42 fold 0 other_sites    K=1000   cnn1d    FPR=0.0010 detection=0.9979
+
+  [E5S] seed 42 fold 0 other_sites    K=10000  xgboost  FPR=0.0007 detection=0.9940
+
+  [E5S] seed 42 fold 0 other_sites    K=10000  logreg   FPR=0.0081 detection=0.9943
+
+  [E5S] seed 42 fold 0 other_sites    K=10000  cnn1d    FPR=0.0028 detection=0.9992
+
+  [E5S] seed 42 fold 0 diversity_S1   K=1000   xgboost  FPR=0.0218 detection=0.9979
+
+  [E5S] seed 42 fold 0 diversity_S1   K=1000   logreg   FPR=0.0654 detection=0.9965
+
+  [E5S] seed 42 fold 0 diversity_S1   K=1000   cnn1d    FPR=0.0274 detection=0.9997
+
+  [E5S] seed 42 fold 0 diversity_S5   K=1000   xgboost  FPR=0.0183 detection=0.9981
+
+  [E5S] seed 42 fold 0 diversity_S5   K=1000   logreg   FPR=0.0643 detection=0.9965
+
+  [E5S] seed 42 fold 0 diversity_S5   K=1000   cnn1d    FPR=0.0043 detection=0.9990
+
+  [E5S] seed 42 fold 0 diversity_S25  K=1000   xgboost  FPR=0.0073 detection=0.9971
+
+  [E5S] seed 42 fold 0 diversity_S25  K=1000   logreg   FPR=0.0482 detection=0.9961
+
+  [E5S] seed 42 fold 0 diversity_S25  K=1000   cnn1d    FPR=0.0049 detection=0.9997
+
+  [E5S] seed 42 fold 1 same_sites     K=100    xgboost  FPR=0.0700 detection=0.9986
+
+  [E5S] seed 42 fold 1 same_sites     K=100    logreg   FPR=0.2208 detection=0.9973
+
+  [E5S] seed 42 fold 1 same_sites     K=100    cnn1d    FPR=0.0348 detection=0.9998
+
+  [E5S] seed 42 fold 1 same_sites     K=1000   xgboost  FPR=0.0099 detection=0.9967
+
+  [E5S] seed 42 fold 1 same_sites     K=1000   logreg   FPR=0.0628 detection=0.9963
+
+  [E5S] seed 42 fold 1 same_sites     K=1000   cnn1d    FPR=0.0062 detection=0.9992
+
+  [E5S] seed 42 fold 1 same_sites     K=10000  xgboost  FPR=0.0008 detection=0.9939
+
+  [E5S] seed 42 fold 1 same_sites     K=10000  logreg   FPR=0.0116 detection=0.9944
+
+  [E5S] seed 42 fold 1 same_sites     K=10000  cnn1d    FPR=0.0011 detection=0.9985
+
+  [E5S] seed 42 fold 1 other_sites    K=100    xgboost  FPR=0.0741 detection=0.9987
+
+  [E5S] seed 42 fold 1 other_sites    K=100    logreg   FPR=0.2330 detection=0.9972
+
+  [E5S] seed 42 fold 1 other_sites    K=100    cnn1d    FPR=0.0388 detection=1.0000
+
+  [E5S] seed 42 fold 1 other_sites    K=1000   xgboost  FPR=0.0103 detection=0.9974
+
+  [E5S] seed 42 fold 1 other_sites    K=1000   logreg   FPR=0.0680 detection=0.9963
+
+  [E5S] seed 42 fold 1 other_sites    K=1000   cnn1d    FPR=0.0187 detection=0.9998
+
+  [E5S] seed 42 fold 1 other_sites    K=10000  xgboost  FPR=0.0008 detection=0.9918
+
+  [E5S] seed 42 fold 1 other_sites    K=10000  logreg   FPR=0.0135 detection=0.9943
+
+  [E5S] seed 42 fold 1 other_sites    K=10000  cnn1d    FPR=0.0025 detection=0.9993
+
+  [E5S] seed 42 fold 1 diversity_S1   K=1000   xgboost  FPR=0.1000 detection=0.9988
+
+  [E5S] seed 42 fold 1 diversity_S1   K=1000   logreg   FPR=0.1539 detection=0.9971
+
+  [E5S] seed 42 fold 1 diversity_S1   K=1000   cnn1d    FPR=0.0186 detection=0.9992
+
+  [E5S] seed 42 fold 1 diversity_S5   K=1000   xgboost  FPR=0.0181 detection=0.9977
+
+  [E5S] seed 42 fold 1 diversity_S5   K=1000   logreg   FPR=0.0760 detection=0.9964
+
+  [E5S] seed 42 fold 1 diversity_S5   K=1000   cnn1d    FPR=0.0259 detection=0.9999
+
+  [E5S] seed 42 fold 1 diversity_S25  K=1000   xgboost  FPR=0.0168 detection=0.9971
+
+  [E5S] seed 42 fold 1 diversity_S25  K=1000   logreg   FPR=0.0745 detection=0.9964
+
+  [E5S] seed 42 fold 1 diversity_S25  K=1000   cnn1d    FPR=0.0161 detection=0.9996
+
+  [E5S] seed 42 fold 2 same_sites     K=100    xgboost  FPR=0.0702 detection=0.9983
+
+  [E5S] seed 42 fold 2 same_sites     K=100    logreg   FPR=0.2508 detection=0.9972
+
+  [E5S] seed 42 fold 2 same_sites     K=100    cnn1d    FPR=0.0960 detection=1.0000
+
+  [E5S] seed 42 fold 2 same_sites     K=1000   xgboost  FPR=0.0087 detection=0.9971
+
+  [E5S] seed 42 fold 2 same_sites     K=1000   logreg   FPR=0.0669 detection=0.9962
+
+  [E5S] seed 42 fold 2 same_sites     K=1000   cnn1d    FPR=0.0145 detection=0.9999
+
+  [E5S] seed 42 fold 2 same_sites     K=10000  xgboost  FPR=0.0009 detection=0.9947
+
+  [E5S] seed 42 fold 2 same_sites     K=10000  logreg   FPR=0.0103 detection=0.9945
+
+  [E5S] seed 42 fold 2 same_sites     K=10000  cnn1d    FPR=0.0020 detection=0.9990
+
+  [E5S] seed 42 fold 2 other_sites    K=100    xgboost  FPR=0.0759 detection=0.9986
+
+  [E5S] seed 42 fold 2 other_sites    K=100    logreg   FPR=0.2509 detection=0.9972
+
+  [E5S] seed 42 fold 2 other_sites    K=100    cnn1d    FPR=0.0631 detection=0.9999
+
+  [E5S] seed 42 fold 2 other_sites    K=1000   xgboost  FPR=0.0103 detection=0.9972
+
+  [E5S] seed 42 fold 2 other_sites    K=1000   logreg   FPR=0.0714 detection=0.9962
+
+  [E5S] seed 42 fold 2 other_sites    K=1000   cnn1d    FPR=0.0103 detection=0.9993
+
+  [E5S] seed 42 fold 2 other_sites    K=10000  xgboost  FPR=0.0011 detection=0.9939
+
+  [E5S] seed 42 fold 2 other_sites    K=10000  logreg   FPR=0.0121 detection=0.9943
+
+  [E5S] seed 42 fold 2 other_sites    K=10000  cnn1d    FPR=0.0019 detection=0.9987
+
+  [E5S] seed 42 fold 2 diversity_S1   K=1000   xgboost  FPR=0.1418 detection=0.9991
+
+  [E5S] seed 42 fold 2 diversity_S1   K=1000   logreg   FPR=0.2189 detection=0.9973
+
+  [E5S] seed 42 fold 2 diversity_S1   K=1000   cnn1d    FPR=0.3664 detection=1.0000
+
+  [E5S] seed 42 fold 2 diversity_S5   K=1000   xgboost  FPR=0.0176 detection=0.9975
+
+  [E5S] seed 42 fold 2 diversity_S5   K=1000   logreg   FPR=0.0928 detection=0.9963
+
+  [E5S] seed 42 fold 2 diversity_S5   K=1000   cnn1d    FPR=0.0318 detection=0.9998
+
+  [E5S] seed 42 fold 2 diversity_S25  K=1000   xgboost  FPR=0.0124 detection=0.9971
+
+  [E5S] seed 42 fold 2 diversity_S25  K=1000   logreg   FPR=0.0759 detection=0.9962
+
+  [E5S] seed 42 fold 2 diversity_S25  K=1000   cnn1d    FPR=0.0054 detection=0.9993
+
+  [E5S] seed 42 fold 3 same_sites     K=100    xgboost  FPR=0.0690 detection=0.9985
+
+  [E5S] seed 42 fold 3 same_sites     K=100    logreg   FPR=0.2649 detection=0.9973
+
+  [E5S] seed 42 fold 3 same_sites     K=100    cnn1d    FPR=0.1605 detection=1.0000
+
+  [E5S] seed 42 fold 3 same_sites     K=1000   xgboost  FPR=0.0073 detection=0.9969
+
+  [E5S] seed 42 fold 3 same_sites     K=1000   logreg   FPR=0.0705 detection=0.9963
+
+  [E5S] seed 42 fold 3 same_sites     K=1000   cnn1d    FPR=0.0091 detection=0.9997
+
+  [E5S] seed 42 fold 3 same_sites     K=10000  xgboost  FPR=0.0010 detection=0.9945
+
+  [E5S] seed 42 fold 3 same_sites     K=10000  logreg   FPR=0.0084 detection=0.9945
+
+  [E5S] seed 42 fold 3 same_sites     K=10000  cnn1d    FPR=0.0010 detection=0.9985
+
+  [E5S] seed 42 fold 3 other_sites    K=100    xgboost  FPR=0.0803 detection=0.9985
+
+  [E5S] seed 42 fold 3 other_sites    K=100    logreg   FPR=0.2841 detection=0.9973
+
+  [E5S] seed 42 fold 3 other_sites    K=100    cnn1d    FPR=0.0245 detection=0.9998
+
+  [E5S] seed 42 fold 3 other_sites    K=1000   xgboost  FPR=0.0085 detection=0.9971
+
+  [E5S] seed 42 fold 3 other_sites    K=1000   logreg   FPR=0.0859 detection=0.9963
+
+  [E5S] seed 42 fold 3 other_sites    K=1000   cnn1d    FPR=0.0047 detection=0.9991
+
+  [E5S] seed 42 fold 3 other_sites    K=10000  xgboost  FPR=0.0009 detection=0.9912
+
+  [E5S] seed 42 fold 3 other_sites    K=10000  logreg   FPR=0.0111 detection=0.9943
+
+  [E5S] seed 42 fold 3 other_sites    K=10000  cnn1d    FPR=0.0022 detection=0.9987
+
+  [E5S] seed 42 fold 3 diversity_S1   K=1000   xgboost  FPR=0.0239 detection=0.9978
+
+  [E5S] seed 42 fold 3 diversity_S1   K=1000   logreg   FPR=0.1022 detection=0.9962
+
+  [E5S] seed 42 fold 3 diversity_S1   K=1000   cnn1d    FPR=0.0430 detection=0.9999
+
+  [E5S] seed 42 fold 3 diversity_S5   K=1000   xgboost  FPR=0.0211 detection=0.9977
+
+  [E5S] seed 42 fold 3 diversity_S5   K=1000   logreg   FPR=0.1124 detection=0.9963
+
+  [E5S] seed 42 fold 3 diversity_S5   K=1000   cnn1d    FPR=0.0151 detection=0.9997
+
+  [E5S] seed 42 fold 3 diversity_S25  K=1000   xgboost  FPR=0.0138 detection=0.9975
+
+  [E5S] seed 42 fold 3 diversity_S25  K=1000   logreg   FPR=0.0945 detection=0.9963
+
+  [E5S] seed 42 fold 3 diversity_S25  K=1000   cnn1d    FPR=0.0268 detection=0.9999
+
+  [E5S] seed 42 fold 4 same_sites     K=100    xgboost  FPR=0.0720 detection=0.9988
+
+  [E5S] seed 42 fold 4 same_sites     K=100    logreg   FPR=0.2301 detection=0.9972
+
+  [E5S] seed 42 fold 4 same_sites     K=100    cnn1d    FPR=0.0304 detection=0.9997
+
+  [E5S] seed 42 fold 4 same_sites     K=1000   xgboost  FPR=0.0081 detection=0.9974
+
+  [E5S] seed 42 fold 4 same_sites     K=1000   logreg   FPR=0.0678 detection=0.9962
+
+  [E5S] seed 42 fold 4 same_sites     K=1000   cnn1d    FPR=0.0073 detection=0.9996
+
+  [E5S] seed 42 fold 4 same_sites     K=10000  xgboost  FPR=0.0009 detection=0.9939
+
+  [E5S] seed 42 fold 4 same_sites     K=10000  logreg   FPR=0.0076 detection=0.9942
+
+  [E5S] seed 42 fold 4 same_sites     K=10000  cnn1d    FPR=0.0010 detection=0.9990
+
+  [E5S] seed 42 fold 4 other_sites    K=100    xgboost  FPR=0.0886 detection=0.9986
+
+  [E5S] seed 42 fold 4 other_sites    K=100    logreg   FPR=0.2244 detection=0.9973
+
+  [E5S] seed 42 fold 4 other_sites    K=100    cnn1d    FPR=0.0303 detection=0.9998
+
+  [E5S] seed 42 fold 4 other_sites    K=1000   xgboost  FPR=0.0092 detection=0.9973
+
+  [E5S] seed 42 fold 4 other_sites    K=1000   logreg   FPR=0.0690 detection=0.9962
+
+  [E5S] seed 42 fold 4 other_sites    K=1000   cnn1d    FPR=0.0060 detection=0.9993
+
+  [E5S] seed 42 fold 4 other_sites    K=10000  xgboost  FPR=0.0014 detection=0.9943
+
+  [E5S] seed 42 fold 4 other_sites    K=10000  logreg   FPR=0.0096 detection=0.9943
+
+  [E5S] seed 42 fold 4 other_sites    K=10000  cnn1d    FPR=0.0029 detection=0.9979
+
+  [E5S] seed 42 fold 4 diversity_S1   K=1000   xgboost  FPR=0.0379 detection=0.9984
+
+  [E5S] seed 42 fold 4 diversity_S1   K=1000   logreg   FPR=0.1013 detection=0.9968
+
+  [E5S] seed 42 fold 4 diversity_S1   K=1000   cnn1d    FPR=0.0261 detection=0.9999
+
+  [E5S] seed 42 fold 4 diversity_S5   K=1000   xgboost  FPR=0.0342 detection=0.9977
+
+  [E5S] seed 42 fold 4 diversity_S5   K=1000   logreg   FPR=0.1011 detection=0.9966
+
+  [E5S] seed 42 fold 4 diversity_S5   K=1000   cnn1d    FPR=0.0301 detection=0.9999
+
+  [E5S] seed 42 fold 4 diversity_S25  K=1000   xgboost  FPR=0.0147 detection=0.9969
+
+  [E5S] seed 42 fold 4 diversity_S25  K=1000   logreg   FPR=0.0740 detection=0.9963
+
+  [E5S] seed 42 fold 4 diversity_S25  K=1000   cnn1d    FPR=0.0228 detection=0.9999
+
+  [E5S] seed 43 K=0 xgboost trained
+
+  [E5S] seed 43 K=0 logreg trained
+
+  [E5S] seed 43 K=0 cnn1d trained
+
+  [E5S] seed 43 fold 0 same_sites     K=100    xgboost  FPR=0.0671 detection=0.9988
+
+  [E5S] seed 43 fold 0 same_sites     K=100    logreg   FPR=0.2310 detection=0.9971
+
+  [E5S] seed 43 fold 0 same_sites     K=100    cnn1d    FPR=0.0452 detection=1.0000
+
+  [E5S] seed 43 fold 0 same_sites     K=1000   xgboost  FPR=0.0072 detection=0.9977
+
+  [E5S] seed 43 fold 0 same_sites     K=1000   logreg   FPR=0.0498 detection=0.9963
+
+  [E5S] seed 43 fold 0 same_sites     K=1000   cnn1d    FPR=0.0070 detection=0.9998
+
+  [E5S] seed 43 fold 0 same_sites     K=10000  xgboost  FPR=0.0008 detection=0.9950
+
+  [E5S] seed 43 fold 0 same_sites     K=10000  logreg   FPR=0.0089 detection=0.9945
+
+  [E5S] seed 43 fold 0 same_sites     K=10000  cnn1d    FPR=0.0018 detection=0.9990
+
+  [E5S] seed 43 fold 0 other_sites    K=100    xgboost  FPR=0.0555 detection=0.9987
+
+  [E5S] seed 43 fold 0 other_sites    K=100    logreg   FPR=0.2154 detection=0.9970
+
+  [E5S] seed 43 fold 0 other_sites    K=100    cnn1d    FPR=0.0590 detection=1.0000
+
+  [E5S] seed 43 fold 0 other_sites    K=1000   xgboost  FPR=0.0057 detection=0.9973
+
+  [E5S] seed 43 fold 0 other_sites    K=1000   logreg   FPR=0.0493 detection=0.9962
+
+  [E5S] seed 43 fold 0 other_sites    K=1000   cnn1d    FPR=0.0094 detection=1.0000
+
+  [E5S] seed 43 fold 0 other_sites    K=10000  xgboost  FPR=0.0010 detection=0.9951
+
+  [E5S] seed 43 fold 0 other_sites    K=10000  logreg   FPR=0.0080 detection=0.9943
+
+  [E5S] seed 43 fold 0 other_sites    K=10000  cnn1d    FPR=0.0005 detection=0.9982
+
+  [E5S] seed 43 fold 0 diversity_S1   K=1000   xgboost  FPR=0.0218 detection=0.9973
+
+  [E5S] seed 43 fold 0 diversity_S1   K=1000   logreg   FPR=0.0689 detection=0.9963
+
+  [E5S] seed 43 fold 0 diversity_S1   K=1000   cnn1d    FPR=0.0337 detection=1.0000
+
+  [E5S] seed 43 fold 0 diversity_S5   K=1000   xgboost  FPR=0.0103 detection=0.9975
+
+  [E5S] seed 43 fold 0 diversity_S5   K=1000   logreg   FPR=0.0649 detection=0.9963
+
+  [E5S] seed 43 fold 0 diversity_S5   K=1000   cnn1d    FPR=0.0180 detection=1.0000
+
+  [E5S] seed 43 fold 0 diversity_S25  K=1000   xgboost  FPR=0.0073 detection=0.9972
+
+  [E5S] seed 43 fold 0 diversity_S25  K=1000   logreg   FPR=0.0539 detection=0.9963
+
+  [E5S] seed 43 fold 0 diversity_S25  K=1000   cnn1d    FPR=0.0221 detection=1.0000
+
+  [E5S] seed 43 fold 1 same_sites     K=100    xgboost  FPR=0.0670 detection=0.9988
+
+  [E5S] seed 43 fold 1 same_sites     K=100    logreg   FPR=0.2316 detection=0.9970
+
+  [E5S] seed 43 fold 1 same_sites     K=100    cnn1d    FPR=0.0491 detection=1.0000
+
+  [E5S] seed 43 fold 1 same_sites     K=1000   xgboost  FPR=0.0092 detection=0.9977
+
+  [E5S] seed 43 fold 1 same_sites     K=1000   logreg   FPR=0.0680 detection=0.9963
+
+  [E5S] seed 43 fold 1 same_sites     K=1000   cnn1d    FPR=0.0137 detection=1.0000
+
+  [E5S] seed 43 fold 1 same_sites     K=10000  xgboost  FPR=0.0008 detection=0.9951
+
+  [E5S] seed 43 fold 1 same_sites     K=10000  logreg   FPR=0.0143 detection=0.9943
+
+  [E5S] seed 43 fold 1 same_sites     K=10000  cnn1d    FPR=0.0003 detection=0.9983
+
+  [E5S] seed 43 fold 1 other_sites    K=100    xgboost  FPR=0.0692 detection=0.9989
+
+  [E5S] seed 43 fold 1 other_sites    K=100    logreg   FPR=0.2371 detection=0.9970
+
+  [E5S] seed 43 fold 1 other_sites    K=100    cnn1d    FPR=0.0533 detection=1.0000
+
+  [E5S] seed 43 fold 1 other_sites    K=1000   xgboost  FPR=0.0078 detection=0.9972
+
+  [E5S] seed 43 fold 1 other_sites    K=1000   logreg   FPR=0.0737 detection=0.9962
+
+  [E5S] seed 43 fold 1 other_sites    K=1000   cnn1d    FPR=0.0151 detection=0.9999
+
+  [E5S] seed 43 fold 1 other_sites    K=10000  xgboost  FPR=0.0010 detection=0.9951
+
+  [E5S] seed 43 fold 1 other_sites    K=10000  logreg   FPR=0.0142 detection=0.9943
+
+  [E5S] seed 43 fold 1 other_sites    K=10000  cnn1d    FPR=0.0010 detection=0.9993
+
+  [E5S] seed 43 fold 1 diversity_S1   K=1000   xgboost  FPR=0.0558 detection=0.9985
+
+  [E5S] seed 43 fold 1 diversity_S1   K=1000   logreg   FPR=0.1567 detection=0.9967
+
+  [E5S] seed 43 fold 1 diversity_S1   K=1000   cnn1d    FPR=0.0499 detection=1.0000
+
+  [E5S] seed 43 fold 1 diversity_S5   K=1000   xgboost  FPR=0.0143 detection=0.9976
+
+  [E5S] seed 43 fold 1 diversity_S5   K=1000   logreg   FPR=0.0842 detection=0.9963
+
+  [E5S] seed 43 fold 1 diversity_S5   K=1000   cnn1d    FPR=0.0268 detection=1.0000
+
+  [E5S] seed 43 fold 1 diversity_S25  K=1000   xgboost  FPR=0.0089 detection=0.9978
+
+  [E5S] seed 43 fold 1 diversity_S25  K=1000   logreg   FPR=0.0767 detection=0.9963
+
+  [E5S] seed 43 fold 1 diversity_S25  K=1000   cnn1d    FPR=0.0157 detection=0.9999
+
+  [E5S] seed 43 fold 2 same_sites     K=100    xgboost  FPR=0.0740 detection=0.9988
+
+  [E5S] seed 43 fold 2 same_sites     K=100    logreg   FPR=0.2405 detection=0.9970
+
+  [E5S] seed 43 fold 2 same_sites     K=100    cnn1d    FPR=0.0473 detection=1.0000
+
+  [E5S] seed 43 fold 2 same_sites     K=1000   xgboost  FPR=0.0100 detection=0.9971
+
+  [E5S] seed 43 fold 2 same_sites     K=1000   logreg   FPR=0.0742 detection=0.9963
+
+  [E5S] seed 43 fold 2 same_sites     K=1000   cnn1d    FPR=0.0168 detection=1.0000
+
+  [E5S] seed 43 fold 2 same_sites     K=10000  xgboost  FPR=0.0007 detection=0.9954
+
+  [E5S] seed 43 fold 2 same_sites     K=10000  logreg   FPR=0.0099 detection=0.9945
+
+  [E5S] seed 43 fold 2 same_sites     K=10000  cnn1d    FPR=0.0007 detection=0.9997
+
+  [E5S] seed 43 fold 2 other_sites    K=100    xgboost  FPR=0.0782 detection=0.9989
+
+  [E5S] seed 43 fold 2 other_sites    K=100    logreg   FPR=0.2521 detection=0.9970
+
+  [E5S] seed 43 fold 2 other_sites    K=100    cnn1d    FPR=0.0270 detection=1.0000
+
+  [E5S] seed 43 fold 2 other_sites    K=1000   xgboost  FPR=0.0112 detection=0.9972
+
+  [E5S] seed 43 fold 2 other_sites    K=1000   logreg   FPR=0.0787 detection=0.9963
+
+  [E5S] seed 43 fold 2 other_sites    K=1000   cnn1d    FPR=0.0077 detection=0.9996
+
+  [E5S] seed 43 fold 2 other_sites    K=10000  xgboost  FPR=0.0014 detection=0.9953
+
+  [E5S] seed 43 fold 2 other_sites    K=10000  logreg   FPR=0.0104 detection=0.9942
+
+  [E5S] seed 43 fold 2 other_sites    K=10000  cnn1d    FPR=0.0009 detection=0.9997
+
+  [E5S] seed 43 fold 2 diversity_S1   K=1000   xgboost  FPR=0.0239 detection=0.9980
+
+  [E5S] seed 43 fold 2 diversity_S1   K=1000   logreg   FPR=0.0862 detection=0.9965
+
+  [E5S] seed 43 fold 2 diversity_S1   K=1000   cnn1d    FPR=0.0231 detection=0.9999
+
+  [E5S] seed 43 fold 2 diversity_S5   K=1000   xgboost  FPR=0.0202 detection=0.9979
+
+  [E5S] seed 43 fold 2 diversity_S5   K=1000   logreg   FPR=0.0966 detection=0.9964
+
+  [E5S] seed 43 fold 2 diversity_S5   K=1000   cnn1d    FPR=0.0242 detection=0.9999
+
+  [E5S] seed 43 fold 2 diversity_S25  K=1000   xgboost  FPR=0.0130 detection=0.9974
+
+  [E5S] seed 43 fold 2 diversity_S25  K=1000   logreg   FPR=0.0815 detection=0.9963
+
+  [E5S] seed 43 fold 2 diversity_S25  K=1000   cnn1d    FPR=0.0104 detection=1.0000
+
+  [E5S] seed 43 fold 3 same_sites     K=100    xgboost  FPR=0.0807 detection=0.9988
+
+  [E5S] seed 43 fold 3 same_sites     K=100    logreg   FPR=0.2613 detection=0.9970
+
+  [E5S] seed 43 fold 3 same_sites     K=100    cnn1d    FPR=0.0743 detection=1.0000
+
+  [E5S] seed 43 fold 3 same_sites     K=1000   xgboost  FPR=0.0075 detection=0.9974
+
+  [E5S] seed 43 fold 3 same_sites     K=1000   logreg   FPR=0.0731 detection=0.9963
+
+  [E5S] seed 43 fold 3 same_sites     K=1000   cnn1d    FPR=0.0102 detection=0.9997
+
+  [E5S] seed 43 fold 3 same_sites     K=10000  xgboost  FPR=0.0011 detection=0.9949
+
+  [E5S] seed 43 fold 3 same_sites     K=10000  logreg   FPR=0.0081 detection=0.9946
+
+  [E5S] seed 43 fold 3 same_sites     K=10000  cnn1d    FPR=0.0005 detection=0.9998
+
+  [E5S] seed 43 fold 3 other_sites    K=100    xgboost  FPR=0.0754 detection=0.9988
+
+  [E5S] seed 43 fold 3 other_sites    K=100    logreg   FPR=0.2735 detection=0.9970
+
+  [E5S] seed 43 fold 3 other_sites    K=100    cnn1d    FPR=0.0189 detection=0.9996
+
+  [E5S] seed 43 fold 3 other_sites    K=1000   xgboost  FPR=0.0114 detection=0.9977
+
+  [E5S] seed 43 fold 3 other_sites    K=1000   logreg   FPR=0.0850 detection=0.9963
+
+  [E5S] seed 43 fold 3 other_sites    K=1000   cnn1d    FPR=0.0125 detection=0.9999
+
+  [E5S] seed 43 fold 3 other_sites    K=10000  xgboost  FPR=0.0010 detection=0.9948
+
+  [E5S] seed 43 fold 3 other_sites    K=10000  logreg   FPR=0.0108 detection=0.9942
+
+  [E5S] seed 43 fold 3 other_sites    K=10000  cnn1d    FPR=0.0027 detection=0.9996
+
+  [E5S] seed 43 fold 3 diversity_S1   K=1000   xgboost  FPR=0.0199 detection=0.9979
+
+  [E5S] seed 43 fold 3 diversity_S1   K=1000   logreg   FPR=0.1054 detection=0.9963
+
+  [E5S] seed 43 fold 3 diversity_S1   K=1000   cnn1d    FPR=0.0277 detection=0.9999
+
+  [E5S] seed 43 fold 3 diversity_S5   K=1000   xgboost  FPR=0.0142 detection=0.9974
+
+  [E5S] seed 43 fold 3 diversity_S5   K=1000   logreg   FPR=0.1013 detection=0.9963
+
+  [E5S] seed 43 fold 3 diversity_S5   K=1000   cnn1d    FPR=0.0131 detection=1.0000
+
+  [E5S] seed 43 fold 3 diversity_S25  K=1000   xgboost  FPR=0.0122 detection=0.9973
+
+  [E5S] seed 43 fold 3 diversity_S25  K=1000   logreg   FPR=0.0889 detection=0.9963
+
+  [E5S] seed 43 fold 3 diversity_S25  K=1000   cnn1d    FPR=0.0141 detection=1.0000
+
+  [E5S] seed 43 fold 4 same_sites     K=100    xgboost  FPR=0.0820 detection=0.9987
+
+  [E5S] seed 43 fold 4 same_sites     K=100    logreg   FPR=0.2441 detection=0.9969
+
+  [E5S] seed 43 fold 4 same_sites     K=100    cnn1d    FPR=0.0962 detection=1.0000
+
+  [E5S] seed 43 fold 4 same_sites     K=1000   xgboost  FPR=0.0075 detection=0.9973
+
+  [E5S] seed 43 fold 4 same_sites     K=1000   logreg   FPR=0.0684 detection=0.9962
+
+  [E5S] seed 43 fold 4 same_sites     K=1000   cnn1d    FPR=0.0089 detection=1.0000
+
+  [E5S] seed 43 fold 4 same_sites     K=10000  xgboost  FPR=0.0009 detection=0.9949
+
+  [E5S] seed 43 fold 4 same_sites     K=10000  logreg   FPR=0.0070 detection=0.9941
+
+  [E5S] seed 43 fold 4 same_sites     K=10000  cnn1d    FPR=0.0021 detection=0.9993
+
+  [E5S] seed 43 fold 4 other_sites    K=100    xgboost  FPR=0.0760 detection=0.9988
+
+  [E5S] seed 43 fold 4 other_sites    K=100    logreg   FPR=0.2288 detection=0.9970
+
+  [E5S] seed 43 fold 4 other_sites    K=100    cnn1d    FPR=0.0572 detection=1.0000
+
+  [E5S] seed 43 fold 4 other_sites    K=1000   xgboost  FPR=0.0122 detection=0.9974
+
+  [E5S] seed 43 fold 4 other_sites    K=1000   logreg   FPR=0.0713 detection=0.9963
+
+  [E5S] seed 43 fold 4 other_sites    K=1000   cnn1d    FPR=0.0241 detection=0.9998
+
+  [E5S] seed 43 fold 4 other_sites    K=10000  xgboost  FPR=0.0011 detection=0.9951
+
+  [E5S] seed 43 fold 4 other_sites    K=10000  logreg   FPR=0.0094 detection=0.9943
+
+  [E5S] seed 43 fold 4 other_sites    K=10000  cnn1d    FPR=0.0012 detection=0.9995
+
+  [E5S] seed 43 fold 4 diversity_S1   K=1000   xgboost  FPR=0.0274 detection=0.9978
+
+  [E5S] seed 43 fold 4 diversity_S1   K=1000   logreg   FPR=0.0921 detection=0.9964
+
+  [E5S] seed 43 fold 4 diversity_S1   K=1000   cnn1d    FPR=0.0349 detection=1.0000
+
+  [E5S] seed 43 fold 4 diversity_S5   K=1000   xgboost  FPR=0.0220 detection=0.9979
+
+  [E5S] seed 43 fold 4 diversity_S5   K=1000   logreg   FPR=0.0810 detection=0.9963
+
+  [E5S] seed 43 fold 4 diversity_S5   K=1000   cnn1d    FPR=0.0294 detection=1.0000
+
+  [E5S] seed 43 fold 4 diversity_S25  K=1000   xgboost  FPR=0.0120 detection=0.9976
+
+  [E5S] seed 43 fold 4 diversity_S25  K=1000   logreg   FPR=0.0796 detection=0.9963
+
+  [E5S] seed 43 fold 4 diversity_S25  K=1000   cnn1d    FPR=0.0083 detection=0.9997
+
+  [E5S] seed 44 K=0 xgboost trained
+
+  [E5S] seed 44 K=0 logreg trained
+
+  [E5S] seed 44 K=0 cnn1d trained
+
+  [E5S] seed 44 fold 0 same_sites     K=100    xgboost  FPR=0.0638 detection=0.9987
+
+  [E5S] seed 44 fold 0 same_sites     K=100    logreg   FPR=0.2419 detection=0.9972
+
+  [E5S] seed 44 fold 0 same_sites     K=100    cnn1d    FPR=0.0385 detection=0.9997
+
+  [E5S] seed 44 fold 0 same_sites     K=1000   xgboost  FPR=0.0073 detection=0.9972
+
+  [E5S] seed 44 fold 0 same_sites     K=1000   logreg   FPR=0.0489 detection=0.9964
+
+  [E5S] seed 44 fold 0 same_sites     K=1000   cnn1d    FPR=0.0098 detection=0.9995
+
+  [E5S] seed 44 fold 0 same_sites     K=10000  xgboost  FPR=0.0007 detection=0.9926
+
+  [E5S] seed 44 fold 0 same_sites     K=10000  logreg   FPR=0.0089 detection=0.9942
+
+  [E5S] seed 44 fold 0 same_sites     K=10000  cnn1d    FPR=0.0007 detection=0.9969
+
+  [E5S] seed 44 fold 0 other_sites    K=100    xgboost  FPR=0.0657 detection=0.9988
+
+  [E5S] seed 44 fold 0 other_sites    K=100    logreg   FPR=0.2408 detection=0.9973
+
+  [E5S] seed 44 fold 0 other_sites    K=100    cnn1d    FPR=0.0516 detection=0.9997
+
+  [E5S] seed 44 fold 0 other_sites    K=1000   xgboost  FPR=0.0061 detection=0.9967
+
+  [E5S] seed 44 fold 0 other_sites    K=1000   logreg   FPR=0.0458 detection=0.9963
+
+  [E5S] seed 44 fold 0 other_sites    K=1000   cnn1d    FPR=0.0117 detection=0.9997
+
+  [E5S] seed 44 fold 0 other_sites    K=10000  xgboost  FPR=0.0006 detection=0.9929
+
+  [E5S] seed 44 fold 0 other_sites    K=10000  logreg   FPR=0.0077 detection=0.9942
+
+  [E5S] seed 44 fold 0 other_sites    K=10000  cnn1d    FPR=0.0007 detection=0.9983
+
+  [E5S] seed 44 fold 0 diversity_S1   K=1000   xgboost  FPR=0.0439 detection=0.9978
+
+  [E5S] seed 44 fold 0 diversity_S1   K=1000   logreg   FPR=0.0739 detection=0.9966
+
+  [E5S] seed 44 fold 0 diversity_S1   K=1000   cnn1d    FPR=0.1211 detection=0.9998
+
+  [E5S] seed 44 fold 0 diversity_S5   K=1000   xgboost  FPR=0.0171 detection=0.9970
+
+  [E5S] seed 44 fold 0 diversity_S5   K=1000   logreg   FPR=0.0643 detection=0.9966
+
+  [E5S] seed 44 fold 0 diversity_S5   K=1000   cnn1d    FPR=0.0374 detection=0.9998
+
+  [E5S] seed 44 fold 0 diversity_S25  K=1000   xgboost  FPR=0.0089 detection=0.9964
+
+  [E5S] seed 44 fold 0 diversity_S25  K=1000   logreg   FPR=0.0525 detection=0.9963
+
+  [E5S] seed 44 fold 0 diversity_S25  K=1000   cnn1d    FPR=0.0264 detection=0.9997
+
+  [E5S] seed 44 fold 1 same_sites     K=100    xgboost  FPR=0.0746 detection=0.9990
+
+  [E5S] seed 44 fold 1 same_sites     K=100    logreg   FPR=0.2456 detection=0.9972
+
+  [E5S] seed 44 fold 1 same_sites     K=100    cnn1d    FPR=0.0523 detection=0.9999
+
+  [E5S] seed 44 fold 1 same_sites     K=1000   xgboost  FPR=0.0097 detection=0.9968
+
+  [E5S] seed 44 fold 1 same_sites     K=1000   logreg   FPR=0.0666 detection=0.9964
+
+  [E5S] seed 44 fold 1 same_sites     K=1000   cnn1d    FPR=0.0127 detection=0.9991
+
+  [E5S] seed 44 fold 1 same_sites     K=10000  xgboost  FPR=0.0007 detection=0.9935
+
+  [E5S] seed 44 fold 1 same_sites     K=10000  logreg   FPR=0.0131 detection=0.9944
+
+  [E5S] seed 44 fold 1 same_sites     K=10000  cnn1d    FPR=0.0009 detection=0.9986
+
+  [E5S] seed 44 fold 1 other_sites    K=100    xgboost  FPR=0.0874 detection=0.9987
+
+  [E5S] seed 44 fold 1 other_sites    K=100    logreg   FPR=0.2418 detection=0.9972
+
+  [E5S] seed 44 fold 1 other_sites    K=100    cnn1d    FPR=0.0868 detection=0.9999
+
+  [E5S] seed 44 fold 1 other_sites    K=1000   xgboost  FPR=0.0100 detection=0.9966
+
+  [E5S] seed 44 fold 1 other_sites    K=1000   logreg   FPR=0.0721 detection=0.9964
+
+  [E5S] seed 44 fold 1 other_sites    K=1000   cnn1d    FPR=0.0090 detection=0.9990
+
+  [E5S] seed 44 fold 1 other_sites    K=10000  xgboost  FPR=0.0007 detection=0.9916
+
+  [E5S] seed 44 fold 1 other_sites    K=10000  logreg   FPR=0.0139 detection=0.9942
+
+  [E5S] seed 44 fold 1 other_sites    K=10000  cnn1d    FPR=0.0007 detection=0.9987
+
+  [E5S] seed 44 fold 1 diversity_S1   K=1000   xgboost  FPR=0.0135 detection=0.9967
+
+  [E5S] seed 44 fold 1 diversity_S1   K=1000   logreg   FPR=0.0902 detection=0.9961
+
+  [E5S] seed 44 fold 1 diversity_S1   K=1000   cnn1d    FPR=0.0256 detection=0.9994
+
+  [E5S] seed 44 fold 1 diversity_S5   K=1000   xgboost  FPR=0.0256 detection=0.9971
+
+  [E5S] seed 44 fold 1 diversity_S5   K=1000   logreg   FPR=0.0948 detection=0.9967
+
+  [E5S] seed 44 fold 1 diversity_S5   K=1000   cnn1d    FPR=0.0373 detection=0.9996
+
+  [E5S] seed 44 fold 1 diversity_S25  K=1000   xgboost  FPR=0.0132 detection=0.9972
+
+  [E5S] seed 44 fold 1 diversity_S25  K=1000   logreg   FPR=0.0766 detection=0.9964
+
+  [E5S] seed 44 fold 1 diversity_S25  K=1000   cnn1d    FPR=0.0176 detection=0.9994
+
+  [E5S] seed 44 fold 2 same_sites     K=100    xgboost  FPR=0.0909 detection=0.9985
+
+  [E5S] seed 44 fold 2 same_sites     K=100    logreg   FPR=0.2502 detection=0.9972
+
+  [E5S] seed 44 fold 2 same_sites     K=100    cnn1d    FPR=0.0560 detection=0.9998
+
+  [E5S] seed 44 fold 2 same_sites     K=1000   xgboost  FPR=0.0100 detection=0.9967
+
+  [E5S] seed 44 fold 2 same_sites     K=1000   logreg   FPR=0.0671 detection=0.9964
+
+  [E5S] seed 44 fold 2 same_sites     K=1000   cnn1d    FPR=0.0131 detection=0.9996
+
+  [E5S] seed 44 fold 2 same_sites     K=10000  xgboost  FPR=0.0008 detection=0.9905
+
+  [E5S] seed 44 fold 2 same_sites     K=10000  logreg   FPR=0.0082 detection=0.9943
+
+  [E5S] seed 44 fold 2 same_sites     K=10000  cnn1d    FPR=0.0008 detection=0.9992
+
+  [E5S] seed 44 fold 2 other_sites    K=100    xgboost  FPR=0.0865 detection=0.9987
+
+  [E5S] seed 44 fold 2 other_sites    K=100    logreg   FPR=0.2537 detection=0.9972
+
+  [E5S] seed 44 fold 2 other_sites    K=100    cnn1d    FPR=0.0634 detection=0.9997
+
+  [E5S] seed 44 fold 2 other_sites    K=1000   xgboost  FPR=0.0099 detection=0.9970
+
+  [E5S] seed 44 fold 2 other_sites    K=1000   logreg   FPR=0.0747 detection=0.9964
+
+  [E5S] seed 44 fold 2 other_sites    K=1000   cnn1d    FPR=0.0102 detection=0.9994
+
+  [E5S] seed 44 fold 2 other_sites    K=10000  xgboost  FPR=0.0010 detection=0.9918
+
+  [E5S] seed 44 fold 2 other_sites    K=10000  logreg   FPR=0.0107 detection=0.9943
+
+  [E5S] seed 44 fold 2 other_sites    K=10000  cnn1d    FPR=0.0009 detection=0.9972
+
+  [E5S] seed 44 fold 2 diversity_S1   K=1000   xgboost  FPR=0.0474 detection=0.9978
+
+  [E5S] seed 44 fold 2 diversity_S1   K=1000   logreg   FPR=0.1480 detection=0.9967
+
+  [E5S] seed 44 fold 2 diversity_S1   K=1000   cnn1d    FPR=0.0490 detection=0.9998
+
+  [E5S] seed 44 fold 2 diversity_S5   K=1000   xgboost  FPR=0.0265 detection=0.9971
+
+  [E5S] seed 44 fold 2 diversity_S5   K=1000   logreg   FPR=0.1055 detection=0.9965
+
+  [E5S] seed 44 fold 2 diversity_S5   K=1000   cnn1d    FPR=0.0120 detection=0.9991
+
+  [E5S] seed 44 fold 2 diversity_S25  K=1000   xgboost  FPR=0.0136 detection=0.9970
+
+  [E5S] seed 44 fold 2 diversity_S25  K=1000   logreg   FPR=0.0843 detection=0.9963
+
+  [E5S] seed 44 fold 2 diversity_S25  K=1000   cnn1d    FPR=0.0231 detection=0.9994
+
+  [E5S] seed 44 fold 3 same_sites     K=100    xgboost  FPR=0.0714 detection=0.9989
+
+  [E5S] seed 44 fold 3 same_sites     K=100    logreg   FPR=0.2638 detection=0.9972
+
+  [E5S] seed 44 fold 3 same_sites     K=100    cnn1d    FPR=0.0401 detection=0.9999
+
+  [E5S] seed 44 fold 3 same_sites     K=1000   xgboost  FPR=0.0089 detection=0.9969
+
+  [E5S] seed 44 fold 3 same_sites     K=1000   logreg   FPR=0.0735 detection=0.9964
+
+  [E5S] seed 44 fold 3 same_sites     K=1000   cnn1d    FPR=0.0055 detection=0.9988
+
+  [E5S] seed 44 fold 3 same_sites     K=10000  xgboost  FPR=0.0010 detection=0.9931
+
+  [E5S] seed 44 fold 3 same_sites     K=10000  logreg   FPR=0.0074 detection=0.9945
+
+  [E5S] seed 44 fold 3 same_sites     K=10000  cnn1d    FPR=0.0005 detection=0.9981
+
+  [E5S] seed 44 fold 3 other_sites    K=100    xgboost  FPR=0.0979 detection=0.9986
+
+  [E5S] seed 44 fold 3 other_sites    K=100    logreg   FPR=0.2798 detection=0.9972
+
+  [E5S] seed 44 fold 3 other_sites    K=100    cnn1d    FPR=0.0612 detection=1.0000
+
+  [E5S] seed 44 fold 3 other_sites    K=1000   xgboost  FPR=0.0110 detection=0.9963
+
+  [E5S] seed 44 fold 3 other_sites    K=1000   logreg   FPR=0.0882 detection=0.9963
+
+  [E5S] seed 44 fold 3 other_sites    K=1000   cnn1d    FPR=0.0099 detection=0.9997
+
+  [E5S] seed 44 fold 3 other_sites    K=10000  xgboost  FPR=0.0012 detection=0.9933
+
+  [E5S] seed 44 fold 3 other_sites    K=10000  logreg   FPR=0.0096 detection=0.9943
+
+  [E5S] seed 44 fold 3 other_sites    K=10000  cnn1d    FPR=0.0019 detection=0.9979
+
+  [E5S] seed 44 fold 3 diversity_S1   K=1000   xgboost  FPR=0.0574 detection=0.9982
+
+  [E5S] seed 44 fold 3 diversity_S1   K=1000   logreg   FPR=0.1782 detection=0.9969
+
+  [E5S] seed 44 fold 3 diversity_S1   K=1000   cnn1d    FPR=0.0598 detection=0.9996
+
+  [E5S] seed 44 fold 3 diversity_S5   K=1000   xgboost  FPR=0.0256 detection=0.9970
+
+  [E5S] seed 44 fold 3 diversity_S5   K=1000   logreg   FPR=0.1199 detection=0.9967
+
+  [E5S] seed 44 fold 3 diversity_S5   K=1000   cnn1d    FPR=0.0328 detection=0.9997
+
+  [E5S] seed 44 fold 3 diversity_S25  K=1000   xgboost  FPR=0.0104 detection=0.9967
+
+  [E5S] seed 44 fold 3 diversity_S25  K=1000   logreg   FPR=0.0936 detection=0.9963
+
+  [E5S] seed 44 fold 3 diversity_S25  K=1000   cnn1d    FPR=0.0130 detection=0.9996
+
+  [E5S] seed 44 fold 4 same_sites     K=100    xgboost  FPR=0.0990 detection=0.9987
+
+  [E5S] seed 44 fold 4 same_sites     K=100    logreg   FPR=0.2364 detection=0.9972
+
+  [E5S] seed 44 fold 4 same_sites     K=100    cnn1d    FPR=0.0518 detection=0.9998
+
+  [E5S] seed 44 fold 4 same_sites     K=1000   xgboost  FPR=0.0087 detection=0.9968
+
+  [E5S] seed 44 fold 4 same_sites     K=1000   logreg   FPR=0.0698 detection=0.9963
+
+  [E5S] seed 44 fold 4 same_sites     K=1000   cnn1d    FPR=0.0092 detection=0.9988
+
+  [E5S] seed 44 fold 4 same_sites     K=10000  xgboost  FPR=0.0008 detection=0.9938
+
+  [E5S] seed 44 fold 4 same_sites     K=10000  logreg   FPR=0.0080 detection=0.9941
+
+  [E5S] seed 44 fold 4 same_sites     K=10000  cnn1d    FPR=0.0018 detection=0.9993
+
+  [E5S] seed 44 fold 4 other_sites    K=100    xgboost  FPR=0.0823 detection=0.9988
+
+  [E5S] seed 44 fold 4 other_sites    K=100    logreg   FPR=0.2502 detection=0.9972
+
+  [E5S] seed 44 fold 4 other_sites    K=100    cnn1d    FPR=0.0529 detection=0.9997
+
+  [E5S] seed 44 fold 4 other_sites    K=1000   xgboost  FPR=0.0130 detection=0.9970
+
+  [E5S] seed 44 fold 4 other_sites    K=1000   logreg   FPR=0.0730 detection=0.9963
+
+  [E5S] seed 44 fold 4 other_sites    K=1000   cnn1d    FPR=0.0173 detection=0.9997
+
+  [E5S] seed 44 fold 4 other_sites    K=10000  xgboost  FPR=0.0012 detection=0.9932
+
+  [E5S] seed 44 fold 4 other_sites    K=10000  logreg   FPR=0.0096 detection=0.9943
+
+  [E5S] seed 44 fold 4 other_sites    K=10000  cnn1d    FPR=0.0020 detection=0.9988
+
+  [E5S] seed 44 fold 4 diversity_S1   K=1000   xgboost  FPR=0.2388 detection=0.9991
+
+  [E5S] seed 44 fold 4 diversity_S1   K=1000   logreg   FPR=0.2023 detection=0.9972
+
+  [E5S] seed 44 fold 4 diversity_S1   K=1000   cnn1d    FPR=0.1190 detection=0.9999
+
+  [E5S] seed 44 fold 4 diversity_S5   K=1000   xgboost  FPR=0.0144 detection=0.9966
+
+  [E5S] seed 44 fold 4 diversity_S5   K=1000   logreg   FPR=0.0883 detection=0.9961
+
+  [E5S] seed 44 fold 4 diversity_S5   K=1000   cnn1d    FPR=0.0410 detection=0.9996
+
+  [E5S] seed 44 fold 4 diversity_S25  K=1000   xgboost  FPR=0.0092 detection=0.9967
+
+  [E5S] seed 44 fold 4 diversity_S25  K=1000   logreg   FPR=0.0673 detection=0.9963
+
+  [E5S] seed 44 fold 4 diversity_S25  K=1000   cnn1d    FPR=0.0172 detection=0.9993
+
+  [E5S] seed 45 K=0 xgboost trained
+
+  [E5S] seed 45 K=0 logreg trained
+
+  [E5S] seed 45 K=0 cnn1d trained
+
+  [E5S] seed 45 fold 0 same_sites     K=100    xgboost  FPR=0.0563 detection=0.9986
+
+  [E5S] seed 45 fold 0 same_sites     K=100    logreg   FPR=0.2380 detection=0.9972
+
+  [E5S] seed 45 fold 0 same_sites     K=100    cnn1d    FPR=0.0588 detection=0.9999
+
+  [E5S] seed 45 fold 0 same_sites     K=1000   xgboost  FPR=0.0078 detection=0.9968
+
+  [E5S] seed 45 fold 0 same_sites     K=1000   logreg   FPR=0.0518 detection=0.9964
+
+  [E5S] seed 45 fold 0 same_sites     K=1000   cnn1d    FPR=0.0072 detection=0.9993
+
+  [E5S] seed 45 fold 0 same_sites     K=10000  xgboost  FPR=0.0008 detection=0.9939
+
+  [E5S] seed 45 fold 0 same_sites     K=10000  logreg   FPR=0.0097 detection=0.9943
+
+  [E5S] seed 45 fold 0 same_sites     K=10000  cnn1d    FPR=0.0013 detection=0.9986
+
+  [E5S] seed 45 fold 0 other_sites    K=100    xgboost  FPR=0.0616 detection=0.9985
+
+  [E5S] seed 45 fold 0 other_sites    K=100    logreg   FPR=0.2197 detection=0.9972
+
+  [E5S] seed 45 fold 0 other_sites    K=100    cnn1d    FPR=0.0238 detection=0.9997
+
+  [E5S] seed 45 fold 0 other_sites    K=1000   xgboost  FPR=0.0082 detection=0.9970
+
+  [E5S] seed 45 fold 0 other_sites    K=1000   logreg   FPR=0.0483 detection=0.9963
+
+  [E5S] seed 45 fold 0 other_sites    K=1000   cnn1d    FPR=0.0141 detection=0.9996
+
+  [E5S] seed 45 fold 0 other_sites    K=10000  xgboost  FPR=0.0009 detection=0.9940
+
+  [E5S] seed 45 fold 0 other_sites    K=10000  logreg   FPR=0.0087 detection=0.9943
+
+  [E5S] seed 45 fold 0 other_sites    K=10000  cnn1d    FPR=0.0014 detection=0.9979
+
+  [E5S] seed 45 fold 0 diversity_S1   K=1000   xgboost  FPR=0.0826 detection=0.9988
+
+  [E5S] seed 45 fold 0 diversity_S1   K=1000   logreg   FPR=0.1657 detection=0.9970
+
+  [E5S] seed 45 fold 0 diversity_S1   K=1000   cnn1d    FPR=0.0524 detection=0.9998
+
+  [E5S] seed 45 fold 0 diversity_S5   K=1000   xgboost  FPR=0.0168 detection=0.9978
+
+  [E5S] seed 45 fold 0 diversity_S5   K=1000   logreg   FPR=0.0599 detection=0.9964
+
+  [E5S] seed 45 fold 0 diversity_S5   K=1000   cnn1d    FPR=0.0337 detection=0.9997
+
+  [E5S] seed 45 fold 0 diversity_S25  K=1000   xgboost  FPR=0.0094 detection=0.9968
+
+  [E5S] seed 45 fold 0 diversity_S25  K=1000   logreg   FPR=0.0562 detection=0.9963
+
+  [E5S] seed 45 fold 0 diversity_S25  K=1000   cnn1d    FPR=0.0136 detection=0.9996
+
+  [E5S] seed 45 fold 1 same_sites     K=100    xgboost  FPR=0.0748 detection=0.9985
+
+  [E5S] seed 45 fold 1 same_sites     K=100    logreg   FPR=0.2583 detection=0.9972
+
+  [E5S] seed 45 fold 1 same_sites     K=100    cnn1d    FPR=0.0277 detection=0.9998
+
+  [E5S] seed 45 fold 1 same_sites     K=1000   xgboost  FPR=0.0109 detection=0.9972
+
+  [E5S] seed 45 fold 1 same_sites     K=1000   logreg   FPR=0.0658 detection=0.9963
+
+  [E5S] seed 45 fold 1 same_sites     K=1000   cnn1d    FPR=0.0171 detection=0.9996
+
+  [E5S] seed 45 fold 1 same_sites     K=10000  xgboost  FPR=0.0008 detection=0.9939
+
+  [E5S] seed 45 fold 1 same_sites     K=10000  logreg   FPR=0.0121 detection=0.9943
+
+  [E5S] seed 45 fold 1 same_sites     K=10000  cnn1d    FPR=0.0006 detection=0.9979
+
+  [E5S] seed 45 fold 1 other_sites    K=100    xgboost  FPR=0.0797 detection=0.9985
+
+  [E5S] seed 45 fold 1 other_sites    K=100    logreg   FPR=0.2549 detection=0.9972
+
+  [E5S] seed 45 fold 1 other_sites    K=100    cnn1d    FPR=0.0491 detection=0.9998
+
+  [E5S] seed 45 fold 1 other_sites    K=1000   xgboost  FPR=0.0087 detection=0.9972
+
+  [E5S] seed 45 fold 1 other_sites    K=1000   logreg   FPR=0.0714 detection=0.9963
+
+  [E5S] seed 45 fold 1 other_sites    K=1000   cnn1d    FPR=0.0105 detection=0.9996
+
+  [E5S] seed 45 fold 1 other_sites    K=10000  xgboost  FPR=0.0010 detection=0.9944
+
+  [E5S] seed 45 fold 1 other_sites    K=10000  logreg   FPR=0.0142 detection=0.9943
+
+  [E5S] seed 45 fold 1 other_sites    K=10000  cnn1d    FPR=0.0011 detection=0.9982
+
+  [E5S] seed 45 fold 1 diversity_S1   K=1000   xgboost  FPR=0.0360 detection=0.9978
+
+  [E5S] seed 45 fold 1 diversity_S1   K=1000   logreg   FPR=0.1327 detection=0.9968
+
+  [E5S] seed 45 fold 1 diversity_S1   K=1000   cnn1d    FPR=0.0244 detection=0.9994
+
+  [E5S] seed 45 fold 1 diversity_S5   K=1000   xgboost  FPR=0.0169 detection=0.9973
+
+  [E5S] seed 45 fold 1 diversity_S5   K=1000   logreg   FPR=0.0937 detection=0.9965
+
+  [E5S] seed 45 fold 1 diversity_S5   K=1000   cnn1d    FPR=0.0120 detection=0.9994
+
+  [E5S] seed 45 fold 1 diversity_S25  K=1000   xgboost  FPR=0.0099 detection=0.9970
+
+  [E5S] seed 45 fold 1 diversity_S25  K=1000   logreg   FPR=0.0754 detection=0.9962
+
+  [E5S] seed 45 fold 1 diversity_S25  K=1000   cnn1d    FPR=0.0179 detection=0.9998
+
+  [E5S] seed 45 fold 2 same_sites     K=100    xgboost  FPR=0.0857 detection=0.9985
+
+  [E5S] seed 45 fold 2 same_sites     K=100    logreg   FPR=0.2486 detection=0.9972
+
+  [E5S] seed 45 fold 2 same_sites     K=100    cnn1d    FPR=0.0202 detection=0.9996
+
+  [E5S] seed 45 fold 2 same_sites     K=1000   xgboost  FPR=0.0100 detection=0.9965
+
+  [E5S] seed 45 fold 2 same_sites     K=1000   logreg   FPR=0.0668 detection=0.9963
+
+  [E5S] seed 45 fold 2 same_sites     K=1000   cnn1d    FPR=0.0086 detection=0.9991
+
+  [E5S] seed 45 fold 2 same_sites     K=10000  xgboost  FPR=0.0007 detection=0.9946
+
+  [E5S] seed 45 fold 2 same_sites     K=10000  logreg   FPR=0.0098 detection=0.9944
+
+  [E5S] seed 45 fold 2 same_sites     K=10000  cnn1d    FPR=0.0005 detection=0.9978
+
+  [E5S] seed 45 fold 2 other_sites    K=100    xgboost  FPR=0.0949 detection=0.9985
+
+  [E5S] seed 45 fold 2 other_sites    K=100    logreg   FPR=0.2600 detection=0.9972
+
+  [E5S] seed 45 fold 2 other_sites    K=100    cnn1d    FPR=0.0282 detection=0.9998
+
+  [E5S] seed 45 fold 2 other_sites    K=1000   xgboost  FPR=0.0102 detection=0.9969
+
+  [E5S] seed 45 fold 2 other_sites    K=1000   logreg   FPR=0.0755 detection=0.9962
+
+  [E5S] seed 45 fold 2 other_sites    K=1000   cnn1d    FPR=0.0120 detection=0.9998
+
+  [E5S] seed 45 fold 2 other_sites    K=10000  xgboost  FPR=0.0011 detection=0.9939
+
+  [E5S] seed 45 fold 2 other_sites    K=10000  logreg   FPR=0.0116 detection=0.9944
+
+  [E5S] seed 45 fold 2 other_sites    K=10000  cnn1d    FPR=0.0008 detection=0.9974
+
+  [E5S] seed 45 fold 2 diversity_S1   K=1000   xgboost  FPR=0.1049 detection=0.9986
+
+  [E5S] seed 45 fold 2 diversity_S1   K=1000   logreg   FPR=0.1659 detection=0.9969
+
+  [E5S] seed 45 fold 2 diversity_S1   K=1000   cnn1d    FPR=0.0992 detection=0.9999
+
+  [E5S] seed 45 fold 2 diversity_S5   K=1000   xgboost  FPR=0.0258 detection=0.9972
+
+  [E5S] seed 45 fold 2 diversity_S5   K=1000   logreg   FPR=0.0894 detection=0.9965
+
+  [E5S] seed 45 fold 2 diversity_S5   K=1000   cnn1d    FPR=0.0113 detection=0.9990
+
+  [E5S] seed 45 fold 2 diversity_S25  K=1000   xgboost  FPR=0.0117 detection=0.9968
+
+  [E5S] seed 45 fold 2 diversity_S25  K=1000   logreg   FPR=0.0775 detection=0.9963
+
+  [E5S] seed 45 fold 2 diversity_S25  K=1000   cnn1d    FPR=0.0084 detection=0.9991
+
+  [E5S] seed 45 fold 3 same_sites     K=100    xgboost  FPR=0.0754 detection=0.9987
+
+  [E5S] seed 45 fold 3 same_sites     K=100    logreg   FPR=0.2764 detection=0.9972
+
+  [E5S] seed 45 fold 3 same_sites     K=100    cnn1d    FPR=0.0376 detection=0.9998
+
+  [E5S] seed 45 fold 3 same_sites     K=1000   xgboost  FPR=0.0083 detection=0.9971
+
+  [E5S] seed 45 fold 3 same_sites     K=1000   logreg   FPR=0.0771 detection=0.9963
+
+  [E5S] seed 45 fold 3 same_sites     K=1000   cnn1d    FPR=0.0093 detection=0.9993
+
+  [E5S] seed 45 fold 3 same_sites     K=10000  xgboost  FPR=0.0008 detection=0.9942
+
+  [E5S] seed 45 fold 3 same_sites     K=10000  logreg   FPR=0.0078 detection=0.9945
+
+  [E5S] seed 45 fold 3 same_sites     K=10000  cnn1d    FPR=0.0013 detection=0.9985
+
+  [E5S] seed 45 fold 3 other_sites    K=100    xgboost  FPR=0.0770 detection=0.9986
+
+  [E5S] seed 45 fold 3 other_sites    K=100    logreg   FPR=0.2902 detection=0.9972
+
+  [E5S] seed 45 fold 3 other_sites    K=100    cnn1d    FPR=0.0338 detection=0.9998
+
+  [E5S] seed 45 fold 3 other_sites    K=1000   xgboost  FPR=0.0122 detection=0.9970
+
+  [E5S] seed 45 fold 3 other_sites    K=1000   logreg   FPR=0.0860 detection=0.9961
+
+  [E5S] seed 45 fold 3 other_sites    K=1000   cnn1d    FPR=0.0106 detection=0.9994
+
+  [E5S] seed 45 fold 3 other_sites    K=10000  xgboost  FPR=0.0011 detection=0.9940
+
+  [E5S] seed 45 fold 3 other_sites    K=10000  logreg   FPR=0.0118 detection=0.9942
+
+  [E5S] seed 45 fold 3 other_sites    K=10000  cnn1d    FPR=0.0017 detection=0.9981
+
+  [E5S] seed 45 fold 3 diversity_S1   K=1000   xgboost  FPR=0.1562 detection=0.9989
+
+  [E5S] seed 45 fold 3 diversity_S1   K=1000   logreg   FPR=0.2043 detection=0.9971
+
+  [E5S] seed 45 fold 3 diversity_S1   K=1000   cnn1d    FPR=0.1199 detection=1.0000
+
+  [E5S] seed 45 fold 3 diversity_S5   K=1000   xgboost  FPR=0.0183 detection=0.9973
+
+  [E5S] seed 45 fold 3 diversity_S5   K=1000   logreg   FPR=0.1018 detection=0.9964
+
+  [E5S] seed 45 fold 3 diversity_S5   K=1000   cnn1d    FPR=0.0278 detection=0.9999
+
+  [E5S] seed 45 fold 3 diversity_S25  K=1000   xgboost  FPR=0.0150 detection=0.9970
+
+  [E5S] seed 45 fold 3 diversity_S25  K=1000   logreg   FPR=0.0992 detection=0.9965
+
+  [E5S] seed 45 fold 3 diversity_S25  K=1000   cnn1d    FPR=0.0082 detection=0.9996
+
+  [E5S] seed 45 fold 4 same_sites     K=100    xgboost  FPR=0.0712 detection=0.9986
+
+  [E5S] seed 45 fold 4 same_sites     K=100    logreg   FPR=0.2481 detection=0.9972
+
+  [E5S] seed 45 fold 4 same_sites     K=100    cnn1d    FPR=0.0492 detection=1.0000
+
+  [E5S] seed 45 fold 4 same_sites     K=1000   xgboost  FPR=0.0088 detection=0.9969
+
+  [E5S] seed 45 fold 4 same_sites     K=1000   logreg   FPR=0.0669 detection=0.9962
+
+  [E5S] seed 45 fold 4 same_sites     K=1000   cnn1d    FPR=0.0079 detection=0.9991
+
+  [E5S] seed 45 fold 4 same_sites     K=10000  xgboost  FPR=0.0009 detection=0.9939
+
+  [E5S] seed 45 fold 4 same_sites     K=10000  logreg   FPR=0.0088 detection=0.9941
+
+  [E5S] seed 45 fold 4 same_sites     K=10000  cnn1d    FPR=0.0017 detection=0.9969
+
+  [E5S] seed 45 fold 4 other_sites    K=100    xgboost  FPR=0.0826 detection=0.9987
+
+  [E5S] seed 45 fold 4 other_sites    K=100    logreg   FPR=0.2535 detection=0.9972
+
+  [E5S] seed 45 fold 4 other_sites    K=100    cnn1d    FPR=0.0253 detection=0.9995
+
+  [E5S] seed 45 fold 4 other_sites    K=1000   xgboost  FPR=0.0131 detection=0.9972
+
+  [E5S] seed 45 fold 4 other_sites    K=1000   logreg   FPR=0.0715 detection=0.9963
+
+  [E5S] seed 45 fold 4 other_sites    K=1000   cnn1d    FPR=0.0207 detection=0.9996
+
+  [E5S] seed 45 fold 4 other_sites    K=10000  xgboost  FPR=0.0011 detection=0.9934
+
+  [E5S] seed 45 fold 4 other_sites    K=10000  logreg   FPR=0.0102 detection=0.9943
+
+  [E5S] seed 45 fold 4 other_sites    K=10000  cnn1d    FPR=0.0021 detection=0.9987
+
+  [E5S] seed 45 fold 4 diversity_S1   K=1000   xgboost  FPR=0.1368 detection=0.9986
+
+  [E5S] seed 45 fold 4 diversity_S1   K=1000   logreg   FPR=0.1716 detection=0.9970
+
+  [E5S] seed 45 fold 4 diversity_S1   K=1000   cnn1d    FPR=0.0555 detection=0.9999
+
+  [E5S] seed 45 fold 4 diversity_S5   K=1000   xgboost  FPR=0.0172 detection=0.9972
+
+  [E5S] seed 45 fold 4 diversity_S5   K=1000   logreg   FPR=0.0871 detection=0.9964
+
+  [E5S] seed 45 fold 4 diversity_S5   K=1000   cnn1d    FPR=0.0197 detection=0.9998
+
+  [E5S] seed 45 fold 4 diversity_S25  K=1000   xgboost  FPR=0.0143 detection=0.9971
+
+  [E5S] seed 45 fold 4 diversity_S25  K=1000   logreg   FPR=0.0733 detection=0.9963
+
+  [E5S] seed 45 fold 4 diversity_S25  K=1000   cnn1d    FPR=0.0137 detection=0.9996
+
+  [E5S] seed 46 K=0 xgboost trained
+
+  [E5S] seed 46 K=0 logreg trained
+
+  [E5S] seed 46 K=0 cnn1d trained
+
+  [E5S] seed 46 fold 0 same_sites     K=100    xgboost  FPR=0.0631 detection=0.9983
+
+  [E5S] seed 46 fold 0 same_sites     K=100    logreg   FPR=0.2231 detection=0.9971
+
+  [E5S] seed 46 fold 0 same_sites     K=100    cnn1d    FPR=0.0555 detection=0.9999
+
+  [E5S] seed 46 fold 0 same_sites     K=1000   xgboost  FPR=0.0079 detection=0.9970
+
+  [E5S] seed 46 fold 0 same_sites     K=1000   logreg   FPR=0.0479 detection=0.9962
+
+  [E5S] seed 46 fold 0 same_sites     K=1000   cnn1d    FPR=0.0039 detection=0.9998
+
+  [E5S] seed 46 fold 0 same_sites     K=10000  xgboost  FPR=0.0008 detection=0.9941
+
+  [E5S] seed 46 fold 0 same_sites     K=10000  logreg   FPR=0.0096 detection=0.9942
+
+  [E5S] seed 46 fold 0 same_sites     K=10000  cnn1d    FPR=0.0009 detection=0.9986
+
+  [E5S] seed 46 fold 0 other_sites    K=100    xgboost  FPR=0.0510 detection=0.9979
+
+  [E5S] seed 46 fold 0 other_sites    K=100    logreg   FPR=0.2249 detection=0.9970
+
+  [E5S] seed 46 fold 0 other_sites    K=100    cnn1d    FPR=0.0894 detection=1.0000
+
+  [E5S] seed 46 fold 0 other_sites    K=1000   xgboost  FPR=0.0065 detection=0.9964
+
+  [E5S] seed 46 fold 0 other_sites    K=1000   logreg   FPR=0.0482 detection=0.9961
+
+  [E5S] seed 46 fold 0 other_sites    K=1000   cnn1d    FPR=0.0086 detection=0.9995
+
+  [E5S] seed 46 fold 0 other_sites    K=10000  xgboost  FPR=0.0007 detection=0.9939
+
+  [E5S] seed 46 fold 0 other_sites    K=10000  logreg   FPR=0.0082 detection=0.9941
+
+  [E5S] seed 46 fold 0 other_sites    K=10000  cnn1d    FPR=0.0010 detection=0.9987
+
+  [E5S] seed 46 fold 0 diversity_S1   K=1000   xgboost  FPR=0.0211 detection=0.9974
+
+  [E5S] seed 46 fold 0 diversity_S1   K=1000   logreg   FPR=0.0813 detection=0.9966
+
+  [E5S] seed 46 fold 0 diversity_S1   K=1000   cnn1d    FPR=0.0161 detection=0.9998
+
+  [E5S] seed 46 fold 0 diversity_S5   K=1000   xgboost  FPR=0.0114 detection=0.9972
+
+  [E5S] seed 46 fold 0 diversity_S5   K=1000   logreg   FPR=0.0566 detection=0.9963
+
+  [E5S] seed 46 fold 0 diversity_S5   K=1000   cnn1d    FPR=0.0129 detection=0.9998
+
+  [E5S] seed 46 fold 0 diversity_S25  K=1000   xgboost  FPR=0.0092 detection=0.9967
+
+  [E5S] seed 46 fold 0 diversity_S25  K=1000   logreg   FPR=0.0555 detection=0.9963
+
+  [E5S] seed 46 fold 0 diversity_S25  K=1000   cnn1d    FPR=0.0059 detection=0.9998
+
+  [E5S] seed 46 fold 1 same_sites     K=100    xgboost  FPR=0.0571 detection=0.9981
+
+  [E5S] seed 46 fold 1 same_sites     K=100    logreg   FPR=0.2468 detection=0.9971
+
+  [E5S] seed 46 fold 1 same_sites     K=100    cnn1d    FPR=0.0359 detection=0.9999
+
+  [E5S] seed 46 fold 1 same_sites     K=1000   xgboost  FPR=0.0089 detection=0.9965
+
+  [E5S] seed 46 fold 1 same_sites     K=1000   logreg   FPR=0.0642 detection=0.9961
+
+  [E5S] seed 46 fold 1 same_sites     K=1000   cnn1d    FPR=0.0071 detection=0.9996
+
+  [E5S] seed 46 fold 1 same_sites     K=10000  xgboost  FPR=0.0009 detection=0.9944
+
+  [E5S] seed 46 fold 1 same_sites     K=10000  logreg   FPR=0.0125 detection=0.9942
+
+  [E5S] seed 46 fold 1 same_sites     K=10000  cnn1d    FPR=0.0012 detection=0.9992
+
+  [E5S] seed 46 fold 1 other_sites    K=100    xgboost  FPR=0.0699 detection=0.9981
+
+  [E5S] seed 46 fold 1 other_sites    K=100    logreg   FPR=0.2485 detection=0.9970
+
+  [E5S] seed 46 fold 1 other_sites    K=100    cnn1d    FPR=0.0519 detection=0.9999
+
+  [E5S] seed 46 fold 1 other_sites    K=1000   xgboost  FPR=0.0116 detection=0.9968
+
+  [E5S] seed 46 fold 1 other_sites    K=1000   logreg   FPR=0.0698 detection=0.9961
+
+  [E5S] seed 46 fold 1 other_sites    K=1000   cnn1d    FPR=0.0128 detection=0.9994
+
+  [E5S] seed 46 fold 1 other_sites    K=10000  xgboost  FPR=0.0010 detection=0.9939
+
+  [E5S] seed 46 fold 1 other_sites    K=10000  logreg   FPR=0.0127 detection=0.9942
+
+  [E5S] seed 46 fold 1 other_sites    K=10000  cnn1d    FPR=0.0011 detection=0.9994
+
+  [E5S] seed 46 fold 1 diversity_S1   K=1000   xgboost  FPR=0.1328 detection=0.9984
+
+  [E5S] seed 46 fold 1 diversity_S1   K=1000   logreg   FPR=0.1694 detection=0.9970
+
+  [E5S] seed 46 fold 1 diversity_S1   K=1000   cnn1d    FPR=0.0594 detection=0.9999
+
+  [E5S] seed 46 fold 1 diversity_S5   K=1000   xgboost  FPR=0.0170 detection=0.9970
+
+  [E5S] seed 46 fold 1 diversity_S5   K=1000   logreg   FPR=0.0869 detection=0.9962
+
+  [E5S] seed 46 fold 1 diversity_S5   K=1000   cnn1d    FPR=0.0247 detection=0.9999
+
+  [E5S] seed 46 fold 1 diversity_S25  K=1000   xgboost  FPR=0.0133 detection=0.9968
+
+  [E5S] seed 46 fold 1 diversity_S25  K=1000   logreg   FPR=0.0798 detection=0.9963
+
+  [E5S] seed 46 fold 1 diversity_S25  K=1000   cnn1d    FPR=0.0181 detection=0.9997
+
+  [E5S] seed 46 fold 2 same_sites     K=100    xgboost  FPR=0.0713 detection=0.9981
+
+  [E5S] seed 46 fold 2 same_sites     K=100    logreg   FPR=0.2305 detection=0.9970
+
+  [E5S] seed 46 fold 2 same_sites     K=100    cnn1d    FPR=0.0317 detection=0.9998
+
+  [E5S] seed 46 fold 2 same_sites     K=1000   xgboost  FPR=0.0077 detection=0.9967
+
+  [E5S] seed 46 fold 2 same_sites     K=1000   logreg   FPR=0.0593 detection=0.9962
+
+  [E5S] seed 46 fold 2 same_sites     K=1000   cnn1d    FPR=0.0086 detection=0.9999
+
+  [E5S] seed 46 fold 2 same_sites     K=10000  xgboost  FPR=0.0009 detection=0.9946
+
+  [E5S] seed 46 fold 2 same_sites     K=10000  logreg   FPR=0.0100 detection=0.9942
+
+  [E5S] seed 46 fold 2 same_sites     K=10000  cnn1d    FPR=0.0015 detection=0.9997
+
+  [E5S] seed 46 fold 2 other_sites    K=100    xgboost  FPR=0.0728 detection=0.9980
+
+  [E5S] seed 46 fold 2 other_sites    K=100    logreg   FPR=0.2204 detection=0.9971
+
+  [E5S] seed 46 fold 2 other_sites    K=100    cnn1d    FPR=0.0588 detection=0.9999
+
+  [E5S] seed 46 fold 2 other_sites    K=1000   xgboost  FPR=0.0118 detection=0.9972
+
+  [E5S] seed 46 fold 2 other_sites    K=1000   logreg   FPR=0.0660 detection=0.9962
+
+  [E5S] seed 46 fold 2 other_sites    K=1000   cnn1d    FPR=0.0198 detection=0.9998
+
+  [E5S] seed 46 fold 2 other_sites    K=10000  xgboost  FPR=0.0010 detection=0.9942
+
+  [E5S] seed 46 fold 2 other_sites    K=10000  logreg   FPR=0.0107 detection=0.9943
+
+  [E5S] seed 46 fold 2 other_sites    K=10000  cnn1d    FPR=0.0012 detection=0.9998
+
+  [E5S] seed 46 fold 2 diversity_S1   K=1000   xgboost  FPR=0.0345 detection=0.9973
+
+  [E5S] seed 46 fold 2 diversity_S1   K=1000   logreg   FPR=0.0973 detection=0.9964
+
+  [E5S] seed 46 fold 2 diversity_S1   K=1000   cnn1d    FPR=0.0147 detection=0.9998
+
+  [E5S] seed 46 fold 2 diversity_S5   K=1000   xgboost  FPR=0.0157 detection=0.9966
+
+  [E5S] seed 46 fold 2 diversity_S5   K=1000   logreg   FPR=0.0774 detection=0.9963
+
+  [E5S] seed 46 fold 2 diversity_S5   K=1000   cnn1d    FPR=0.0108 detection=0.9999
+
+  [E5S] seed 46 fold 2 diversity_S25  K=1000   xgboost  FPR=0.0143 detection=0.9975
+
+  [E5S] seed 46 fold 2 diversity_S25  K=1000   logreg   FPR=0.0813 detection=0.9964
+
+  [E5S] seed 46 fold 2 diversity_S25  K=1000   cnn1d    FPR=0.0107 detection=0.9998
+
+  [E5S] seed 46 fold 3 same_sites     K=100    xgboost  FPR=0.0768 detection=0.9981
+
+  [E5S] seed 46 fold 3 same_sites     K=100    logreg   FPR=0.2601 detection=0.9971
+
+  [E5S] seed 46 fold 3 same_sites     K=100    cnn1d    FPR=0.0824 detection=1.0000
+
+  [E5S] seed 46 fold 3 same_sites     K=1000   xgboost  FPR=0.0072 detection=0.9968
+
+  [E5S] seed 46 fold 3 same_sites     K=1000   logreg   FPR=0.0745 detection=0.9962
+
+  [E5S] seed 46 fold 3 same_sites     K=1000   cnn1d    FPR=0.0072 detection=0.9999
+
+  [E5S] seed 46 fold 3 same_sites     K=10000  xgboost  FPR=0.0006 detection=0.9941
+
+  [E5S] seed 46 fold 3 same_sites     K=10000  logreg   FPR=0.0074 detection=0.9943
+
+  [E5S] seed 46 fold 3 same_sites     K=10000  cnn1d    FPR=0.0011 detection=0.9988
+
+  [E5S] seed 46 fold 3 other_sites    K=100    xgboost  FPR=0.0796 detection=0.9981
+
+  [E5S] seed 46 fold 3 other_sites    K=100    logreg   FPR=0.2814 detection=0.9970
+
+  [E5S] seed 46 fold 3 other_sites    K=100    cnn1d    FPR=0.0900 detection=1.0000
+
+  [E5S] seed 46 fold 3 other_sites    K=1000   xgboost  FPR=0.0097 detection=0.9969
+
+  [E5S] seed 46 fold 3 other_sites    K=1000   logreg   FPR=0.0919 detection=0.9962
+
+  [E5S] seed 46 fold 3 other_sites    K=1000   cnn1d    FPR=0.0129 detection=0.9999
+
+  [E5S] seed 46 fold 3 other_sites    K=10000  xgboost  FPR=0.0011 detection=0.9942
+
+  [E5S] seed 46 fold 3 other_sites    K=10000  logreg   FPR=0.0123 detection=0.9941
+
+  [E5S] seed 46 fold 3 other_sites    K=10000  cnn1d    FPR=0.0018 detection=0.9988
+
+  [E5S] seed 46 fold 3 diversity_S1   K=1000   xgboost  FPR=0.0301 detection=0.9976
+
+  [E5S] seed 46 fold 3 diversity_S1   K=1000   logreg   FPR=0.1565 detection=0.9966
+
+  [E5S] seed 46 fold 3 diversity_S1   K=1000   cnn1d    FPR=0.0200 detection=0.9998
+
+  [E5S] seed 46 fold 3 diversity_S5   K=1000   xgboost  FPR=0.0271 detection=0.9972
+
+  [E5S] seed 46 fold 3 diversity_S5   K=1000   logreg   FPR=0.1182 detection=0.9963
+
+  [E5S] seed 46 fold 3 diversity_S5   K=1000   cnn1d    FPR=0.0209 detection=1.0000
+
+  [E5S] seed 46 fold 3 diversity_S25  K=1000   xgboost  FPR=0.0138 detection=0.9969
+
+  [E5S] seed 46 fold 3 diversity_S25  K=1000   logreg   FPR=0.1023 detection=0.9963
+
+  [E5S] seed 46 fold 3 diversity_S25  K=1000   cnn1d    FPR=0.0111 detection=0.9998
+
+  [E5S] seed 46 fold 4 same_sites     K=100    xgboost  FPR=0.0851 detection=0.9982
+
+  [E5S] seed 46 fold 4 same_sites     K=100    logreg   FPR=0.2290 detection=0.9971
+
+  [E5S] seed 46 fold 4 same_sites     K=100    cnn1d    FPR=0.1744 detection=0.9999
+
+  [E5S] seed 46 fold 4 same_sites     K=1000   xgboost  FPR=0.0077 detection=0.9963
+
+  [E5S] seed 46 fold 4 same_sites     K=1000   logreg   FPR=0.0717 detection=0.9961
+
+  [E5S] seed 46 fold 4 same_sites     K=1000   cnn1d    FPR=0.0152 detection=0.9997
+
+  [E5S] seed 46 fold 4 same_sites     K=10000  xgboost  FPR=0.0010 detection=0.9938
+
+  [E5S] seed 46 fold 4 same_sites     K=10000  logreg   FPR=0.0081 detection=0.9939
+
+  [E5S] seed 46 fold 4 same_sites     K=10000  cnn1d    FPR=0.0010 detection=0.9993
+
+  [E5S] seed 46 fold 4 other_sites    K=100    xgboost  FPR=0.0814 detection=0.9983
+
+  [E5S] seed 46 fold 4 other_sites    K=100    logreg   FPR=0.2410 detection=0.9971
+
+  [E5S] seed 46 fold 4 other_sites    K=100    cnn1d    FPR=0.0437 detection=0.9998
+
+  [E5S] seed 46 fold 4 other_sites    K=1000   xgboost  FPR=0.0107 detection=0.9968
+
+  [E5S] seed 46 fold 4 other_sites    K=1000   logreg   FPR=0.0714 detection=0.9961
+
+  [E5S] seed 46 fold 4 other_sites    K=1000   cnn1d    FPR=0.0087 detection=0.9998
+
+  [E5S] seed 46 fold 4 other_sites    K=10000  xgboost  FPR=0.0011 detection=0.9936
+
+  [E5S] seed 46 fold 4 other_sites    K=10000  logreg   FPR=0.0091 detection=0.9941
+
+  [E5S] seed 46 fold 4 other_sites    K=10000  cnn1d    FPR=0.0016 detection=0.9975
+
+  [E5S] seed 46 fold 4 diversity_S1   K=1000   xgboost  FPR=0.0529 detection=0.9978
+
+  [E5S] seed 46 fold 4 diversity_S1   K=1000   logreg   FPR=0.1555 detection=0.9968
+
+  [E5S] seed 46 fold 4 diversity_S1   K=1000   cnn1d    FPR=0.1182 detection=1.0000
+
+  [E5S] seed 46 fold 4 diversity_S5   K=1000   xgboost  FPR=0.0234 detection=0.9972
+
+  [E5S] seed 46 fold 4 diversity_S5   K=1000   logreg   FPR=0.0869 detection=0.9963
+
+  [E5S] seed 46 fold 4 diversity_S5   K=1000   cnn1d    FPR=0.0260 detection=0.9998
+
+  [E5S] seed 46 fold 4 diversity_S25  K=1000   xgboost  FPR=0.0154 detection=0.9969
+
+  [E5S] seed 46 fold 4 diversity_S25  K=1000   logreg   FPR=0.0702 detection=0.9963
+
+  [E5S] seed 46 fold 4 diversity_S25  K=1000   cnn1d    FPR=0.0134 detection=0.9997
+
+E5S mean over seeds × site-folds (FPR and detection, %):
+                                             det                   fpr               
+model                                      cnn1d logreg xgboost  cnn1d logreg xgboost
+condition     dose   method                                                          
+K0            0      retrain              100.00  99.73   99.93  38.67  36.86   49.21
+diversity_S1  1000   retrain               99.98  99.67   99.81   6.42  13.37    6.65
+                     threshold FPR=0.001   95.61  82.20   89.43   1.33   2.07    1.00
+                     threshold FPR=0.01    97.72  91.30   97.55   3.21   3.83    2.78
+diversity_S25 1000   retrain               99.97  99.63   99.71   1.46   7.57    1.20
+                     threshold FPR=0.001   88.06  52.67   83.30   0.29   0.24    0.21
+                     threshold FPR=0.01    96.97  87.28   95.80   1.02   1.06    1.05
+diversity_S5  1000   retrain               99.97  99.64   99.74   2.32   8.82    1.96
+                     threshold FPR=0.001   93.04  62.86   83.64   0.46   0.32    0.31
+                     threshold FPR=0.01    97.80  86.52   96.93   1.49   1.24    1.47
+other_sites   100    retrain               99.98  99.71   99.85   5.05  24.77    7.58
+                     threshold FPR=0.001   96.15  79.01   92.26   0.92   0.85    1.08
+                     threshold FPR=0.01    98.78  94.52   97.13   1.82   1.79    1.98
+              1000   retrain               99.95  99.63   99.70   1.19   7.02    0.98
+                     threshold FPR=0.001   89.41  53.04   85.02   0.27   0.20    0.25
+                     threshold FPR=0.01    98.65  92.13   96.64   1.23   1.12    1.19
+              10000  retrain               99.86  99.43   99.37   0.15   1.07    0.10
+                     threshold FPR=0.001   82.10  50.21   78.96   0.12   0.13    0.12
+                     threshold FPR=0.01    98.47  93.22   96.50   1.01   1.01    1.02
+same_sites    100    retrain               99.99  99.71   99.86   5.94  24.45    7.34
+                     threshold FPR=0.001   94.61  84.20   95.57   1.11   1.47    1.21
+                     threshold FPR=0.01    98.59  93.52   97.73   1.89   2.41    2.25
+              1000   retrain               99.95  99.63   99.70   0.95   6.49    0.85
+                     threshold FPR=0.001   86.78  57.43   83.58   0.21   0.21    0.19
+                     threshold FPR=0.01    98.47  91.88   96.54   1.06   1.04    1.06
+              10000  retrain               99.87  99.43   99.41   0.12   0.95    0.08
+                     threshold FPR=0.001   83.52  50.65   80.86   0.12   0.12    0.12
+                     threshold FPR=0.01    98.49  92.98   96.63   1.04   1.04    1.05
+whole_P_out   568079 threshold FPR=0.001   82.41  49.82   77.78   0.14   0.15    0.08
+                     threshold FPR=0.01    98.56  93.87   96.46   1.26   1.36    0.94
+              568081 threshold FPR=0.001   80.28  49.52   79.00   0.06   0.07    0.11
+                     threshold FPR=0.01    98.41  92.68   96.60   0.84   0.65    1.22
+              568090 threshold FPR=0.001   79.37  49.76   77.35   0.02   0.13    0.06
+                     threshold FPR=0.01    98.37  93.24   96.29   0.65   0.93    0.66
+              568091 threshold FPR=0.001   82.84  49.56   79.04   0.15   0.09    0.14
+                     threshold FPR=0.01    98.50  93.41   96.56   1.15   1.06    1.14
+
+Ending Cell 24-----------------------------------------
+Executing Cell 25--------------------------------------
+Ending Cell 25-----------------------------------------
+Executing Cell 26--------------------------------------
+  model             comparison     metric  mean_delta  min_delta  max_delta
+  cnn1d D2 → D2 non-Latin 0.20   macro_f1    0.000186   0.000001   0.000386
+  cnn1d D2 → D2 non-Latin 0.20 fpr_benign   -0.000033  -0.000350   0.000150
+ logreg D2 → D2 non-Latin 0.20   macro_f1    0.000148  -0.000055   0.000274
+ logreg D2 → D2 non-Latin 0.20 fpr_benign    0.000583   0.000250   0.000950
+xgboost D2 → D2 non-Latin 0.20   macro_f1   -0.000012  -0.000164   0.000155
+xgboost D2 → D2 non-Latin 0.20 fpr_benign   -0.000067  -0.000400   0.000150
+  cnn1d D2 → D2 non-Latin 0.40   macro_f1    0.000006  -0.000019   0.000030
+  cnn1d D2 → D2 non-Latin 0.40 fpr_benign   -0.000033  -0.000300   0.000150
+ logreg D2 → D2 non-Latin 0.40   macro_f1    0.000187   0.000180   0.000200
+ logreg D2 → D2 non-Latin 0.40 fpr_benign   -0.000183  -0.000350  -0.000050
+xgboost D2 → D2 non-Latin 0.40   macro_f1    0.000031  -0.000050   0.000141
+xgboost D2 → D2 non-Latin 0.40 fpr_benign   -0.000183  -0.000400   0.000000
+  cnn1d D2 → D2 non-Latin 0.60   macro_f1    0.000042  -0.000192   0.000233
+  cnn1d D2 → D2 non-Latin 0.60 fpr_benign   -0.000050  -0.000400   0.000400
+ logreg D2 → D2 non-Latin 0.60   macro_f1    0.000111   0.000057   0.000200
+ logreg D2 → D2 non-Latin 0.60 fpr_benign    0.000000  -0.000100   0.000100
+xgboost D2 → D2 non-Latin 0.60   macro_f1   -0.000067  -0.000110  -0.000043
+xgboost D2 → D2 non-Latin 0.60 fpr_benign    0.000033  -0.000050   0.000150
+
+Ending Cell 26-----------------------------------------
+Executing Cell 27--------------------------------------
+Ending Cell 27-----------------------------------------
+Executing Cell 28--------------------------------------
+E7: 52 families evaluated — per class: {'cmd_exec': 7, 'path_traversal': 5, 'sql_injection': 18, 'xss': 22}
+
+
+══ E7 seed 42 | protocols ['lofo', 'gkfold'] | per-class training size {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 12443, 'path_traversal': 39178, 'benign': 100000}
+
+  [seen] seed 42 xgboost  (50s)
+
+  [seen] seed 42 logreg   (3s)
+
+  [seen] seed 42 cnn1d    (37s)
+
+  [lofo] seed 42 cmd_exec:932150                              xgboost  (83s, total 0.1 h)
+
+  [lofo] seed 42 cmd_exec:932150                              logreg   (3s, total 0.1 h)
+
+  [lofo] seed 42 cmd_exec:932150                              cnn1d    (32s, total 0.1 h)
+
+  [lofo] seed 42 cmd_exec:932110                              xgboost  (80s, total 0.1 h)
+
+  [lofo] seed 42 cmd_exec:932110                              logreg   (3s, total 0.1 h)
+
+  [lofo] seed 42 cmd_exec:932110                              cnn1d    (24s, total 0.1 h)
+
+  [lofo] seed 42 cmd_exec:932115                              xgboost  (80s, total 0.1 h)
+
+  [lofo] seed 42 cmd_exec:932115                              logreg   (3s, total 0.1 h)
+
+  [lofo] seed 42 cmd_exec:932115                              cnn1d    (28s, total 0.1 h)
+
+  [lofo] seed 42 cmd_exec:932160                              xgboost  (81s, total 0.1 h)
+
+  [lofo] seed 42 cmd_exec:932160                              logreg   (3s, total 0.1 h)
+
+  [lofo] seed 42 cmd_exec:932160                              cnn1d    (28s, total 0.2 h)
+
+  [lofo] seed 42 cmd_exec:bez_pravila_gola_komanda            xgboost  (63s, total 0.2 h)
+
+  [lofo] seed 42 cmd_exec:bez_pravila_gola_komanda            logreg   (3s, total 0.2 h)
+
+  [lofo] seed 42 cmd_exec:bez_pravila_gola_komanda            cnn1d    (32s, total 0.2 h)
+
+  [lofo] seed 42 cmd_exec:932200                              xgboost  (85s, total 0.2 h)
+
+  [lofo] seed 42 cmd_exec:932200                              logreg   (3s, total 0.2 h)
+
+  [lofo] seed 42 cmd_exec:932200                              cnn1d    (28s, total 0.2 h)
+
+  [lofo] seed 42 cmd_exec:932105                              xgboost  (58s, total 0.2 h)
+
+  [lofo] seed 42 cmd_exec:932105                              logreg   (3s, total 0.2 h)
+
+  [lofo] seed 42 cmd_exec:932105                              cnn1d    (32s, total 0.2 h)
+
+  [lofo] seed 42 path_traversal:930100                        xgboost  (62s, total 0.3 h)
+
+  [lofo] seed 42 path_traversal:930100                        logreg   (3s, total 0.3 h)
+
+  [lofo] seed 42 path_traversal:930100                        cnn1d    (32s, total 0.3 h)
+
+  [lofo] seed 42 path_traversal:930110                        xgboost  (76s, total 0.3 h)
+
+  [lofo] seed 42 path_traversal:930110                        logreg   (3s, total 0.3 h)
+
+  [lofo] seed 42 path_traversal:930110                        cnn1d    (28s, total 0.3 h)
+
+  [lofo] seed 42 path_traversal:930120                        xgboost  (62s, total 0.3 h)
+
+  [lofo] seed 42 path_traversal:930120                        logreg   (3s, total 0.3 h)
+
+  [lofo] seed 42 path_traversal:930120                        cnn1d    (36s, total 0.3 h)
+
+  [lofo] seed 42 path_traversal:bez_pravila_apsolutna_putanja xgboost  (79s, total 0.4 h)
+
+  [lofo] seed 42 path_traversal:bez_pravila_apsolutna_putanja logreg   (3s, total 0.4 h)
+
+  [lofo] seed 42 path_traversal:bez_pravila_apsolutna_putanja cnn1d    (32s, total 0.4 h)
+
+  [lofo] seed 42 path_traversal:bez_pravila_enkodovani_traversal xgboost  (62s, total 0.4 h)
+
+  [lofo] seed 42 path_traversal:bez_pravila_enkodovani_traversal logreg   (3s, total 0.4 h)
+
+  [lofo] seed 42 path_traversal:bez_pravila_enkodovani_traversal cnn1d    (28s, total 0.4 h)
+
+  [lofo] seed 42 sql_injection:942190                         xgboost  (70s, total 0.4 h)
+
+  [lofo] seed 42 sql_injection:942190                         logreg   (3s, total 0.4 h)
+
+  [lofo] seed 42 sql_injection:942190                         cnn1d    (33s, total 0.4 h)
+
+  [lofo] seed 42 sql_injection:942160                         xgboost  (113s, total 0.5 h)
+
+  [lofo] seed 42 sql_injection:942160                         logreg   (3s, total 0.5 h)
+
+  [lofo] seed 42 sql_injection:942160                         cnn1d    (37s, total 0.5 h)
+
+  [lofo] seed 42 sql_injection:942380                         xgboost  (95s, total 0.5 h)
+
+  [lofo] seed 42 sql_injection:942380                         logreg   (3s, total 0.5 h)
+
+  [lofo] seed 42 sql_injection:942380                         cnn1d    (36s, total 0.5 h)
+
+  [lofo] seed 42 sql_injection:942140                         xgboost  (58s, total 0.5 h)
+
+  [lofo] seed 42 sql_injection:942140                         logreg   (3s, total 0.5 h)
+
+  [lofo] seed 42 sql_injection:942140                         cnn1d    (24s, total 0.5 h)
+
+  [lofo] seed 42 sql_injection:942120                         xgboost  (74s, total 0.5 h)
+
+  [lofo] seed 42 sql_injection:942120                         logreg   (3s, total 0.5 h)
+
+  [lofo] seed 42 sql_injection:942120                         cnn1d    (32s, total 0.6 h)
+
+  [lofo] seed 42 sql_injection:942110                         xgboost  (71s, total 0.6 h)
+
+  [lofo] seed 42 sql_injection:942110                         logreg   (3s, total 0.6 h)
+
+  [lofo] seed 42 sql_injection:942110                         cnn1d    (28s, total 0.6 h)
+
+  [lofo] seed 42 sql_injection:942340                         xgboost  (75s, total 0.6 h)
+
+  [lofo] seed 42 sql_injection:942340                         logreg   (3s, total 0.6 h)
+
+  [lofo] seed 42 sql_injection:942340                         cnn1d    (28s, total 0.6 h)
+
+  [lofo] seed 42 sql_injection:942210                         xgboost  (75s, total 0.6 h)
+
+  [lofo] seed 42 sql_injection:942210                         logreg   (3s, total 0.6 h)
+
+  [lofo] seed 42 sql_injection:942210                         cnn1d    (24s, total 0.6 h)
+
+  [lofo] seed 42 sql_injection:942400                         xgboost  (94s, total 0.7 h)
+
+  [lofo] seed 42 sql_injection:942400                         logreg   (3s, total 0.7 h)
+
+  [lofo] seed 42 sql_injection:942400                         cnn1d    (28s, total 0.7 h)
+
+  [lofo] seed 42 sql_injection:942330                         xgboost  (91s, total 0.7 h)
+
+  [lofo] seed 42 sql_injection:942330                         logreg   (3s, total 0.7 h)
+
+  [lofo] seed 42 sql_injection:942330                         cnn1d    (28s, total 0.7 h)
+
+  [lofo] seed 42 sql_injection:942350                         xgboost  (92s, total 0.7 h)
+
+  [lofo] seed 42 sql_injection:942350                         logreg   (3s, total 0.7 h)
+
+  [lofo] seed 42 sql_injection:942350                         cnn1d    (24s, total 0.7 h)
+
+  [lofo] seed 42 sql_injection:942280                         xgboost  (69s, total 0.8 h)
+
+  [lofo] seed 42 sql_injection:942280                         logreg   (3s, total 0.8 h)
+
+  [lofo] seed 42 sql_injection:942280                         cnn1d    (36s, total 0.8 h)
+
+  [lofo] seed 42 sql_injection:942360                         xgboost  (95s, total 0.8 h)
+
+  [lofo] seed 42 sql_injection:942360                         logreg   (3s, total 0.8 h)
+
+  [lofo] seed 42 sql_injection:942360                         cnn1d    (24s, total 0.8 h)
+
+  [lofo] seed 42 sql_injection:942370                         xgboost  (79s, total 0.8 h)
+
+  [lofo] seed 42 sql_injection:942370                         logreg   (3s, total 0.8 h)
+
+  [lofo] seed 42 sql_injection:942370                         cnn1d    (28s, total 0.8 h)
+
+  [lofo] seed 42 sql_injection:942390                         xgboost  (74s, total 0.9 h)
+
+  [lofo] seed 42 sql_injection:942390                         logreg   (3s, total 0.9 h)
+
+  [lofo] seed 42 sql_injection:942390                         cnn1d    (32s, total 0.9 h)
+
+  [lofo] seed 42 sql_injection:942450                         xgboost  (61s, total 0.9 h)
+
+  [lofo] seed 42 sql_injection:942450                         logreg   (3s, total 0.9 h)
+
+  [lofo] seed 42 sql_injection:942450                         cnn1d    (28s, total 0.9 h)
+
+  [lofo] seed 42 sql_injection:942240                         xgboost  (60s, total 0.9 h)
+
+  [lofo] seed 42 sql_injection:942240                         logreg   (3s, total 0.9 h)
+
+  [lofo] seed 42 sql_injection:942240                         cnn1d    (24s, total 0.9 h)
+
+  [lofo] seed 42 sql_injection:942180                         xgboost  (119s, total 1.0 h)
+
+  [lofo] seed 42 sql_injection:942180                         logreg   (3s, total 1.0 h)
+
+  [lofo] seed 42 sql_injection:942180                         cnn1d    (28s, total 1.0 h)
+
+  [lofo] seed 42 xss:941170                                   xgboost  (87s, total 1.0 h)
+
+  [lofo] seed 42 xss:941170                                   logreg   (3s, total 1.0 h)
+
+  [lofo] seed 42 xss:941170                                   cnn1d    (28s, total 1.0 h)
+
+  [lofo] seed 42 xss:941120                                   xgboost  (86s, total 1.0 h)
+
+  [lofo] seed 42 xss:941120                                   logreg   (2s, total 1.0 h)
+
+  [lofo] seed 42 xss:941120                                   cnn1d    (32s, total 1.0 h)
+
+  [lofo] seed 42 xss:941110                                   xgboost  (52s, total 1.1 h)
+
+  [lofo] seed 42 xss:941110                                   logreg   (2s, total 1.1 h)
+
+  [lofo] seed 42 xss:941110                                   cnn1d    (32s, total 1.1 h)
+
+  [lofo] seed 42 xss:941210                                   xgboost  (53s, total 1.1 h)
+
+  [lofo] seed 42 xss:941210                                   logreg   (2s, total 1.1 h)
+
+  [lofo] seed 42 xss:941210                                   cnn1d    (32s, total 1.1 h)
+
+  [lofo] seed 42 xss:941160                                   xgboost  (88s, total 1.1 h)
+
+  [lofo] seed 42 xss:941160                                   logreg   (3s, total 1.1 h)
+
+  [lofo] seed 42 xss:941160                                   cnn1d    (32s, total 1.1 h)
+
+  [lofo] seed 42 xss:941130                                   xgboost  (64s, total 1.1 h)
+
+  [lofo] seed 42 xss:941130                                   logreg   (3s, total 1.1 h)
+
+  [lofo] seed 42 xss:941130                                   cnn1d    (28s, total 1.1 h)
+
+  [lofo] seed 42 xss:941180                                   xgboost  (57s, total 1.2 h)
+
+  [lofo] seed 42 xss:941180                                   logreg   (2s, total 1.2 h)
+
+  [lofo] seed 42 xss:941180                                   cnn1d    (36s, total 1.2 h)
+
+  [lofo] seed 42 xss:941190                                   xgboost  (74s, total 1.2 h)
+
+  [lofo] seed 42 xss:941190                                   logreg   (3s, total 1.2 h)
+
+  [lofo] seed 42 xss:941190                                   cnn1d    (28s, total 1.2 h)
+
+  [lofo] seed 42 xss:941250                                   xgboost  (84s, total 1.2 h)
+
+  [lofo] seed 42 xss:941250                                   logreg   (2s, total 1.2 h)
+
+  [lofo] seed 42 xss:941250                                   cnn1d    (19s, total 1.2 h)
+
+  [lofo] seed 42 xss:941300                                   xgboost  (50s, total 1.3 h)
+
+  [lofo] seed 42 xss:941300                                   logreg   (2s, total 1.3 h)
+
+  [lofo] seed 42 xss:941300                                   cnn1d    (24s, total 1.3 h)
+
+  [lofo] seed 42 xss:941290                                   xgboost  (70s, total 1.3 h)
+
+  [lofo] seed 42 xss:941290                                   logreg   (2s, total 1.3 h)
+
+  [lofo] seed 42 xss:941290                                   cnn1d    (36s, total 1.3 h)
+
+  [lofo] seed 42 xss:941140                                   xgboost  (50s, total 1.3 h)
+
+  [lofo] seed 42 xss:941140                                   logreg   (3s, total 1.3 h)
+
+  [lofo] seed 42 xss:941140                                   cnn1d    (32s, total 1.3 h)
+
+  [lofo] seed 42 xss:941280                                   xgboost  (59s, total 1.3 h)
+
+  [lofo] seed 42 xss:941280                                   logreg   (3s, total 1.3 h)
+
+  [lofo] seed 42 xss:941280                                   cnn1d    (36s, total 1.3 h)
+
+  [lofo] seed 42 xss:941320                                   xgboost  (88s, total 1.4 h)
+
+  [lofo] seed 42 xss:941320                                   logreg   (2s, total 1.4 h)
+
+  [lofo] seed 42 xss:941320                                   cnn1d    (28s, total 1.4 h)
+
+  [lofo] seed 42 xss:bez_pravila_ton_sonda_hes                xgboost  (69s, total 1.4 h)
+
+  [lofo] seed 42 xss:bez_pravila_ton_sonda_hes                logreg   (3s, total 1.4 h)
+
+  [lofo] seed 42 xss:bez_pravila_ton_sonda_hes                cnn1d    (28s, total 1.4 h)
+
+  [lofo] seed 42 xss:941270                                   xgboost  (51s, total 1.4 h)
+
+  [lofo] seed 42 xss:941270                                   logreg   (2s, total 1.4 h)
+
+  [lofo] seed 42 xss:941270                                   cnn1d    (28s, total 1.4 h)
+
+  [lofo] seed 42 xss:941230                                   xgboost  (59s, total 1.4 h)
+
+  [lofo] seed 42 xss:941230                                   logreg   (2s, total 1.4 h)
+
+  [lofo] seed 42 xss:941230                                   cnn1d    (32s, total 1.5 h)
+
+  [lofo] seed 42 xss:941260                                   xgboost  (61s, total 1.5 h)
+
+  [lofo] seed 42 xss:941260                                   logreg   (3s, total 1.5 h)
+
+  [lofo] seed 42 xss:941260                                   cnn1d    (32s, total 1.5 h)
+
+  [lofo] seed 42 xss:941150                                   xgboost  (52s, total 1.5 h)
+
+  [lofo] seed 42 xss:941150                                   logreg   (2s, total 1.5 h)
+
+  [lofo] seed 42 xss:941150                                   cnn1d    (28s, total 1.5 h)
+
+  [lofo] seed 42 xss:941220                                   xgboost  (53s, total 1.5 h)
+
+  [lofo] seed 42 xss:941220                                   logreg   (3s, total 1.5 h)
+
+  [lofo] seed 42 xss:941220                                   cnn1d    (28s, total 1.5 h)
+
+  [lofo] seed 42 xss:libinjection                             xgboost  (56s, total 1.5 h)
+
+  [lofo] seed 42 xss:libinjection                             logreg   (3s, total 1.5 h)
+
+  [lofo] seed 42 xss:libinjection                             cnn1d    (32s, total 1.6 h)
+
+  [lofo] seed 42 xss:bez_pravila_utf7                         xgboost  (53s, total 1.6 h)
+
+  [lofo] seed 42 xss:bez_pravila_utf7                         logreg   (2s, total 1.6 h)
+
+  [lofo] seed 42 xss:bez_pravila_utf7                         cnn1d    (32s, total 1.6 h)
+
+  [gkfold] seed 42 fold 0 (11 fam.)                             xgboost  (76s, total 1.6 h)
+
+  [gkfold] seed 42 fold 0 (11 fam.)                             logreg   (2s, total 1.6 h)
+
+  [gkfold] seed 42 fold 0 (11 fam.)                             cnn1d    (24s, total 1.6 h)
+
+  [gkfold] seed 42 fold 1 (11 fam.)                             xgboost  (78s, total 1.6 h)
+
+  [gkfold] seed 42 fold 1 (11 fam.)                             logreg   (3s, total 1.6 h)
+
+  [gkfold] seed 42 fold 1 (11 fam.)                             cnn1d    (28s, total 1.6 h)
+
+  [gkfold] seed 42 fold 2 (10 fam.)                             xgboost  (90s, total 1.7 h)
+
+  [gkfold] seed 42 fold 2 (10 fam.)                             logreg   (2s, total 1.7 h)
+
+  [gkfold] seed 42 fold 2 (10 fam.)                             cnn1d    (28s, total 1.7 h)
+
+  [gkfold] seed 42 fold 3 (10 fam.)                             xgboost  (59s, total 1.7 h)
+
+  [gkfold] seed 42 fold 3 (10 fam.)                             logreg   (2s, total 1.7 h)
+
+  [gkfold] seed 42 fold 3 (10 fam.)                             cnn1d    (32s, total 1.7 h)
+
+  [gkfold] seed 42 fold 4 (10 fam.)                             xgboost  (99s, total 1.7 h)
+
+  [gkfold] seed 42 fold 4 (10 fam.)                             logreg   (3s, total 1.7 h)
+
+  [gkfold] seed 42 fold 4 (10 fam.)                             cnn1d    (19s, total 1.7 h)
+
+
+══ E7 seed 43 | protocols ['lofo', 'gkfold'] | per-class training size {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 12443, 'path_traversal': 39178, 'benign': 100000}
+
+  [seen] seed 43 xgboost  (79s)
+
+  [seen] seed 43 logreg   (3s)
+
+  [seen] seed 43 cnn1d    (32s)
+
+  [lofo] seed 43 cmd_exec:932150                              xgboost  (72s, total 1.8 h)
+
+  [lofo] seed 43 cmd_exec:932150                              logreg   (2s, total 1.8 h)
+
+  [lofo] seed 43 cmd_exec:932150                              cnn1d    (28s, total 1.8 h)
+
+  [lofo] seed 43 cmd_exec:932110                              xgboost  (76s, total 1.8 h)
+
+  [lofo] seed 43 cmd_exec:932110                              logreg   (2s, total 1.8 h)
+
+  [lofo] seed 43 cmd_exec:932110                              cnn1d    (24s, total 1.8 h)
+
+  [lofo] seed 43 cmd_exec:932115                              xgboost  (83s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:932115                              logreg   (2s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:932115                              cnn1d    (36s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:932160                              xgboost  (71s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:932160                              logreg   (2s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:932160                              cnn1d    (24s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:bez_pravila_gola_komanda            xgboost  (58s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:bez_pravila_gola_komanda            logreg   (2s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:bez_pravila_gola_komanda            cnn1d    (36s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:932200                              xgboost  (66s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:932200                              logreg   (2s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:932200                              cnn1d    (36s, total 1.9 h)
+
+  [lofo] seed 43 cmd_exec:932105                              xgboost  (57s, total 2.0 h)
+
+  [lofo] seed 43 cmd_exec:932105                              logreg   (3s, total 2.0 h)
+
+  [lofo] seed 43 cmd_exec:932105                              cnn1d    (36s, total 2.0 h)
+
+  [lofo] seed 43 path_traversal:930100                        xgboost  (63s, total 2.0 h)
+
+  [lofo] seed 43 path_traversal:930100                        logreg   (2s, total 2.0 h)
+
+  [lofo] seed 43 path_traversal:930100                        cnn1d    (36s, total 2.0 h)
+
+  [lofo] seed 43 path_traversal:930110                        xgboost  (65s, total 2.0 h)
+
+  [lofo] seed 43 path_traversal:930110                        logreg   (2s, total 2.0 h)
+
+  [lofo] seed 43 path_traversal:930110                        cnn1d    (28s, total 2.0 h)
+
+  [lofo] seed 43 path_traversal:930120                        xgboost  (60s, total 2.0 h)
+
+  [lofo] seed 43 path_traversal:930120                        logreg   (2s, total 2.1 h)
+
+  [lofo] seed 43 path_traversal:930120                        cnn1d    (24s, total 2.1 h)
+
+  [lofo] seed 43 path_traversal:bez_pravila_apsolutna_putanja xgboost  (65s, total 2.1 h)
+
+  [lofo] seed 43 path_traversal:bez_pravila_apsolutna_putanja logreg   (2s, total 2.1 h)
+
+  [lofo] seed 43 path_traversal:bez_pravila_apsolutna_putanja cnn1d    (36s, total 2.1 h)
+
+  [lofo] seed 43 path_traversal:bez_pravila_enkodovani_traversal xgboost  (62s, total 2.1 h)
+
+  [lofo] seed 43 path_traversal:bez_pravila_enkodovani_traversal logreg   (2s, total 2.1 h)
+
+  [lofo] seed 43 path_traversal:bez_pravila_enkodovani_traversal cnn1d    (36s, total 2.1 h)
+
+  [lofo] seed 43 sql_injection:942190                         xgboost  (59s, total 2.1 h)
+
+  [lofo] seed 43 sql_injection:942190                         logreg   (3s, total 2.1 h)
+
+  [lofo] seed 43 sql_injection:942190                         cnn1d    (28s, total 2.1 h)
+
+  [lofo] seed 43 sql_injection:942160                         xgboost  (81s, total 2.2 h)
+
+  [lofo] seed 43 sql_injection:942160                         logreg   (3s, total 2.2 h)
+
+  [lofo] seed 43 sql_injection:942160                         cnn1d    (36s, total 2.2 h)
+
+  [lofo] seed 43 sql_injection:942380                         xgboost  (64s, total 2.2 h)
+
+  [lofo] seed 43 sql_injection:942380                         logreg   (3s, total 2.2 h)
+
+  [lofo] seed 43 sql_injection:942380                         cnn1d    (28s, total 2.2 h)
+
+  [lofo] seed 43 sql_injection:942140                         xgboost  (63s, total 2.2 h)
+
+  [lofo] seed 43 sql_injection:942140                         logreg   (2s, total 2.2 h)
+
+  [lofo] seed 43 sql_injection:942140                         cnn1d    (28s, total 2.2 h)
+
+  [lofo] seed 43 sql_injection:942120                         xgboost  (71s, total 2.2 h)
+
+  [lofo] seed 43 sql_injection:942120                         logreg   (2s, total 2.2 h)
+
+  [lofo] seed 43 sql_injection:942120                         cnn1d    (36s, total 2.3 h)
+
+  [lofo] seed 43 sql_injection:942110                         xgboost  (67s, total 2.3 h)
+
+  [lofo] seed 43 sql_injection:942110                         logreg   (3s, total 2.3 h)
+
+  [lofo] seed 43 sql_injection:942110                         cnn1d    (32s, total 2.3 h)
+
+  [lofo] seed 43 sql_injection:942340                         xgboost  (74s, total 2.3 h)
+
+  [lofo] seed 43 sql_injection:942340                         logreg   (2s, total 2.3 h)
+
+  [lofo] seed 43 sql_injection:942340                         cnn1d    (24s, total 2.3 h)
+
+  [lofo] seed 43 sql_injection:942210                         xgboost  (59s, total 2.3 h)
+
+  [lofo] seed 43 sql_injection:942210                         logreg   (2s, total 2.3 h)
+
+  [lofo] seed 43 sql_injection:942210                         cnn1d    (24s, total 2.3 h)
+
+  [lofo] seed 43 sql_injection:942400                         xgboost  (65s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942400                         logreg   (2s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942400                         cnn1d    (24s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942330                         xgboost  (61s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942330                         logreg   (2s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942330                         cnn1d    (24s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942350                         xgboost  (61s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942350                         logreg   (2s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942350                         cnn1d    (28s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942280                         xgboost  (71s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942280                         logreg   (2s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942280                         cnn1d    (28s, total 2.4 h)
+
+  [lofo] seed 43 sql_injection:942360                         xgboost  (62s, total 2.5 h)
+
+  [lofo] seed 43 sql_injection:942360                         logreg   (3s, total 2.5 h)
+
+  [lofo] seed 43 sql_injection:942360                         cnn1d    (28s, total 2.5 h)
+
+  [lofo] seed 43 sql_injection:942370                         xgboost  (67s, total 2.5 h)
+
+  [lofo] seed 43 sql_injection:942370                         logreg   (2s, total 2.5 h)
+
+  [lofo] seed 43 sql_injection:942370                         cnn1d    (24s, total 2.5 h)
+
+  [lofo] seed 43 sql_injection:942390                         xgboost  (61s, total 2.5 h)
+
+  [lofo] seed 43 sql_injection:942390                         logreg   (2s, total 2.5 h)
+
+  [lofo] seed 43 sql_injection:942390                         cnn1d    (36s, total 2.5 h)
+
+  [lofo] seed 43 sql_injection:942450                         xgboost  (62s, total 2.5 h)
+
+  [lofo] seed 43 sql_injection:942450                         logreg   (2s, total 2.5 h)
+
+  [lofo] seed 43 sql_injection:942450                         cnn1d    (36s, total 2.6 h)
+
+  [lofo] seed 43 sql_injection:942240                         xgboost  (56s, total 2.6 h)
+
+  [lofo] seed 43 sql_injection:942240                         logreg   (2s, total 2.6 h)
+
+  [lofo] seed 43 sql_injection:942240                         cnn1d    (32s, total 2.6 h)
+
+  [lofo] seed 43 sql_injection:942180                         xgboost  (77s, total 2.6 h)
+
+  [lofo] seed 43 sql_injection:942180                         logreg   (2s, total 2.6 h)
+
+  [lofo] seed 43 sql_injection:942180                         cnn1d    (36s, total 2.6 h)
+
+  [lofo] seed 43 xss:941170                                   xgboost  (66s, total 2.6 h)
+
+  [lofo] seed 43 xss:941170                                   logreg   (2s, total 2.6 h)
+
+  [lofo] seed 43 xss:941170                                   cnn1d    (28s, total 2.6 h)
+
+  [lofo] seed 43 xss:941120                                   xgboost  (55s, total 2.7 h)
+
+  [lofo] seed 43 xss:941120                                   logreg   (2s, total 2.7 h)
+
+  [lofo] seed 43 xss:941120                                   cnn1d    (36s, total 2.7 h)
+
+  [lofo] seed 43 xss:941110                                   xgboost  (58s, total 2.7 h)
+
+  [lofo] seed 43 xss:941110                                   logreg   (2s, total 2.7 h)
+
+  [lofo] seed 43 xss:941110                                   cnn1d    (28s, total 2.7 h)
+
+  [lofo] seed 43 xss:941210                                   xgboost  (79s, total 2.7 h)
+
+  [lofo] seed 43 xss:941210                                   logreg   (2s, total 2.7 h)
+
+  [lofo] seed 43 xss:941210                                   cnn1d    (28s, total 2.7 h)
+
+  [lofo] seed 43 xss:941160                                   xgboost  (78s, total 2.7 h)
+
+  [lofo] seed 43 xss:941160                                   logreg   (2s, total 2.7 h)
+
+  [lofo] seed 43 xss:941160                                   cnn1d    (28s, total 2.8 h)
+
+  [lofo] seed 43 xss:941130                                   xgboost  (51s, total 2.8 h)
+
+  [lofo] seed 43 xss:941130                                   logreg   (2s, total 2.8 h)
+
+  [lofo] seed 43 xss:941130                                   cnn1d    (32s, total 2.8 h)
+
+  [lofo] seed 43 xss:941180                                   xgboost  (56s, total 2.8 h)
+
+  [lofo] seed 43 xss:941180                                   logreg   (2s, total 2.8 h)
+
+  [lofo] seed 43 xss:941180                                   cnn1d    (32s, total 2.8 h)
+
+  [lofo] seed 43 xss:941190                                   xgboost  (64s, total 2.8 h)
+
+  [lofo] seed 43 xss:941190                                   logreg   (2s, total 2.8 h)
+
+  [lofo] seed 43 xss:941190                                   cnn1d    (28s, total 2.8 h)
+
+  [lofo] seed 43 xss:941250                                   xgboost  (49s, total 2.8 h)
+
+  [lofo] seed 43 xss:941250                                   logreg   (2s, total 2.8 h)
+
+  [lofo] seed 43 xss:941250                                   cnn1d    (19s, total 2.9 h)
+
+  [lofo] seed 43 xss:941300                                   xgboost  (77s, total 2.9 h)
+
+  [lofo] seed 43 xss:941300                                   logreg   (2s, total 2.9 h)
+
+  [lofo] seed 43 xss:941300                                   cnn1d    (24s, total 2.9 h)
+
+  [lofo] seed 43 xss:941290                                   xgboost  (79s, total 2.9 h)
+
+  [lofo] seed 43 xss:941290                                   logreg   (3s, total 2.9 h)
+
+  [lofo] seed 43 xss:941290                                   cnn1d    (36s, total 2.9 h)
+
+  [lofo] seed 43 xss:941140                                   xgboost  (75s, total 2.9 h)
+
+  [lofo] seed 43 xss:941140                                   logreg   (2s, total 2.9 h)
+
+  [lofo] seed 43 xss:941140                                   cnn1d    (28s, total 2.9 h)
+
+  [lofo] seed 43 xss:941280                                   xgboost  (84s, total 3.0 h)
+
+  [lofo] seed 43 xss:941280                                   logreg   (4s, total 3.0 h)
+
+  [lofo] seed 43 xss:941280                                   cnn1d    (32s, total 3.0 h)
+
+  [lofo] seed 43 xss:941320                                   xgboost  (65s, total 3.0 h)
+
+  [lofo] seed 43 xss:941320                                   logreg   (2s, total 3.0 h)
+
+  [lofo] seed 43 xss:941320                                   cnn1d    (32s, total 3.0 h)
+
+  [lofo] seed 43 xss:bez_pravila_ton_sonda_hes                xgboost  (96s, total 3.0 h)
+
+  [lofo] seed 43 xss:bez_pravila_ton_sonda_hes                logreg   (3s, total 3.0 h)
+
+  [lofo] seed 43 xss:bez_pravila_ton_sonda_hes                cnn1d    (28s, total 3.0 h)
+
+  [lofo] seed 43 xss:941270                                   xgboost  (55s, total 3.1 h)
+
+  [lofo] seed 43 xss:941270                                   logreg   (2s, total 3.1 h)
+
+  [lofo] seed 43 xss:941270                                   cnn1d    (32s, total 3.1 h)
+
+  [lofo] seed 43 xss:941230                                   xgboost  (64s, total 3.1 h)
+
+  [lofo] seed 43 xss:941230                                   logreg   (3s, total 3.1 h)
+
+  [lofo] seed 43 xss:941230                                   cnn1d    (36s, total 3.1 h)
+
+  [lofo] seed 43 xss:941260                                   xgboost  (56s, total 3.1 h)
+
+  [lofo] seed 43 xss:941260                                   logreg   (3s, total 3.1 h)
+
+  [lofo] seed 43 xss:941260                                   cnn1d    (36s, total 3.1 h)
+
+  [lofo] seed 43 xss:941150                                   xgboost  (66s, total 3.1 h)
+
+  [lofo] seed 43 xss:941150                                   logreg   (2s, total 3.1 h)
+
+  [lofo] seed 43 xss:941150                                   cnn1d    (28s, total 3.2 h)
+
+  [lofo] seed 43 xss:941220                                   xgboost  (50s, total 3.2 h)
+
+  [lofo] seed 43 xss:941220                                   logreg   (2s, total 3.2 h)
+
+  [lofo] seed 43 xss:941220                                   cnn1d    (28s, total 3.2 h)
+
+  [lofo] seed 43 xss:libinjection                             xgboost  (79s, total 3.2 h)
+
+  [lofo] seed 43 xss:libinjection                             logreg   (3s, total 3.2 h)
+
+  [lofo] seed 43 xss:libinjection                             cnn1d    (19s, total 3.2 h)
+
+  [lofo] seed 43 xss:bez_pravila_utf7                         xgboost  (76s, total 3.2 h)
+
+  [lofo] seed 43 xss:bez_pravila_utf7                         logreg   (2s, total 3.2 h)
+
+  [lofo] seed 43 xss:bez_pravila_utf7                         cnn1d    (32s, total 3.2 h)
+
+  [gkfold] seed 43 fold 0 (11 fam.)                             xgboost  (64s, total 3.3 h)
+
+  [gkfold] seed 43 fold 0 (11 fam.)                             logreg   (2s, total 3.3 h)
+
+  [gkfold] seed 43 fold 0 (11 fam.)                             cnn1d    (28s, total 3.3 h)
+
+  [gkfold] seed 43 fold 1 (11 fam.)                             xgboost  (61s, total 3.3 h)
+
+  [gkfold] seed 43 fold 1 (11 fam.)                             logreg   (2s, total 3.3 h)
+
+  [gkfold] seed 43 fold 1 (11 fam.)                             cnn1d    (36s, total 3.3 h)
+
+  [gkfold] seed 43 fold 2 (10 fam.)                             xgboost  (77s, total 3.3 h)
+
+  [gkfold] seed 43 fold 2 (10 fam.)                             logreg   (3s, total 3.3 h)
+
+  [gkfold] seed 43 fold 2 (10 fam.)                             cnn1d    (28s, total 3.3 h)
+
+  [gkfold] seed 43 fold 3 (10 fam.)                             xgboost  (60s, total 3.3 h)
+
+  [gkfold] seed 43 fold 3 (10 fam.)                             logreg   (3s, total 3.3 h)
+
+  [gkfold] seed 43 fold 3 (10 fam.)                             cnn1d    (36s, total 3.4 h)
+
+  [gkfold] seed 43 fold 4 (10 fam.)                             xgboost  (68s, total 3.4 h)
+
+  [gkfold] seed 43 fold 4 (10 fam.)                             logreg   (4s, total 3.4 h)
+
+  [gkfold] seed 43 fold 4 (10 fam.)                             cnn1d    (28s, total 3.4 h)
+
+
+══ E7 seed 44 | protocols ['lofo', 'gkfold'] | per-class training size {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 12443, 'path_traversal': 39178, 'benign': 100000}
+
+  [seen] seed 44 xgboost  (69s)
+
+  [seen] seed 44 logreg   (3s)
+
+  [seen] seed 44 cnn1d    (19s)
+
+  [lofo] seed 44 cmd_exec:932150                              xgboost  (86s, total 3.4 h)
+
+  [lofo] seed 44 cmd_exec:932150                              logreg   (2s, total 3.4 h)
+
+  [lofo] seed 44 cmd_exec:932150                              cnn1d    (28s, total 3.4 h)
+
+  [lofo] seed 44 cmd_exec:932110                              xgboost  (69s, total 3.5 h)
+
+  [lofo] seed 44 cmd_exec:932110                              logreg   (2s, total 3.5 h)
+
+  [lofo] seed 44 cmd_exec:932110                              cnn1d    (36s, total 3.5 h)
+
+  [lofo] seed 44 cmd_exec:932115                              xgboost  (63s, total 3.5 h)
+
+  [lofo] seed 44 cmd_exec:932115                              logreg   (2s, total 3.5 h)
+
+  [lofo] seed 44 cmd_exec:932115                              cnn1d    (32s, total 3.5 h)
+
+  [lofo] seed 44 cmd_exec:932160                              xgboost  (93s, total 3.5 h)
+
+  [lofo] seed 44 cmd_exec:932160                              logreg   (2s, total 3.5 h)
+
+  [lofo] seed 44 cmd_exec:932160                              cnn1d    (28s, total 3.5 h)
+
+  [lofo] seed 44 cmd_exec:bez_pravila_gola_komanda            xgboost  (67s, total 3.6 h)
+
+  [lofo] seed 44 cmd_exec:bez_pravila_gola_komanda            logreg   (2s, total 3.6 h)
+
+  [lofo] seed 44 cmd_exec:bez_pravila_gola_komanda            cnn1d    (32s, total 3.6 h)
+
+  [lofo] seed 44 cmd_exec:932200                              xgboost  (82s, total 3.6 h)
+
+  [lofo] seed 44 cmd_exec:932200                              logreg   (2s, total 3.6 h)
+
+  [lofo] seed 44 cmd_exec:932200                              cnn1d    (32s, total 3.6 h)
+
+  [lofo] seed 44 cmd_exec:932105                              xgboost  (83s, total 3.6 h)
+
+  [lofo] seed 44 cmd_exec:932105                              logreg   (2s, total 3.6 h)
+
+  [lofo] seed 44 cmd_exec:932105                              cnn1d    (32s, total 3.6 h)
+
+  [lofo] seed 44 path_traversal:930100                        xgboost  (86s, total 3.7 h)
+
+  [lofo] seed 44 path_traversal:930100                        logreg   (2s, total 3.7 h)
+
+  [lofo] seed 44 path_traversal:930100                        cnn1d    (32s, total 3.7 h)
+
+  [lofo] seed 44 path_traversal:930110                        xgboost  (64s, total 3.7 h)
+
+  [lofo] seed 44 path_traversal:930110                        logreg   (2s, total 3.7 h)
+
+  [lofo] seed 44 path_traversal:930110                        cnn1d    (24s, total 3.7 h)
+
+  [lofo] seed 44 path_traversal:930120                        xgboost  (86s, total 3.7 h)
+
+  [lofo] seed 44 path_traversal:930120                        logreg   (3s, total 3.7 h)
+
+  [lofo] seed 44 path_traversal:930120                        cnn1d    (36s, total 3.7 h)
+
+  [lofo] seed 44 path_traversal:bez_pravila_apsolutna_putanja xgboost  (72s, total 3.7 h)
+
+  [lofo] seed 44 path_traversal:bez_pravila_apsolutna_putanja logreg   (3s, total 3.7 h)
+
+  [lofo] seed 44 path_traversal:bez_pravila_apsolutna_putanja cnn1d    (32s, total 3.8 h)
+
+  [lofo] seed 44 path_traversal:bez_pravila_enkodovani_traversal xgboost  (78s, total 3.8 h)
+
+  [lofo] seed 44 path_traversal:bez_pravila_enkodovani_traversal logreg   (3s, total 3.8 h)
+
+  [lofo] seed 44 path_traversal:bez_pravila_enkodovani_traversal cnn1d    (32s, total 3.8 h)
+
+  [lofo] seed 44 sql_injection:942190                         xgboost  (69s, total 3.8 h)
+
+  [lofo] seed 44 sql_injection:942190                         logreg   (2s, total 3.8 h)
+
+  [lofo] seed 44 sql_injection:942190                         cnn1d    (32s, total 3.8 h)
+
+  [lofo] seed 44 sql_injection:942160                         xgboost  (86s, total 3.8 h)
+
+  [lofo] seed 44 sql_injection:942160                         logreg   (3s, total 3.8 h)
+
+  [lofo] seed 44 sql_injection:942160                         cnn1d    (36s, total 3.9 h)
+
+  [lofo] seed 44 sql_injection:942380                         xgboost  (58s, total 3.9 h)
+
+  [lofo] seed 44 sql_injection:942380                         logreg   (3s, total 3.9 h)
+
+  [lofo] seed 44 sql_injection:942380                         cnn1d    (24s, total 3.9 h)
+
+  [lofo] seed 44 sql_injection:942140                         xgboost  (85s, total 3.9 h)
+
+  [lofo] seed 44 sql_injection:942140                         logreg   (4s, total 3.9 h)
+
+  [lofo] seed 44 sql_injection:942140                         cnn1d    (28s, total 3.9 h)
+
+  [lofo] seed 44 sql_injection:942120                         xgboost  (79s, total 3.9 h)
+
+  [lofo] seed 44 sql_injection:942120                         logreg   (2s, total 3.9 h)
+
+  [lofo] seed 44 sql_injection:942120                         cnn1d    (32s, total 3.9 h)
+
+  [lofo] seed 44 sql_injection:942110                         xgboost  (68s, total 4.0 h)
+
+  [lofo] seed 44 sql_injection:942110                         logreg   (3s, total 4.0 h)
+
+  [lofo] seed 44 sql_injection:942110                         cnn1d    (32s, total 4.0 h)
+
+  [lofo] seed 44 sql_injection:942340                         xgboost  (64s, total 4.0 h)
+
+  [lofo] seed 44 sql_injection:942340                         logreg   (3s, total 4.0 h)
+
+  [lofo] seed 44 sql_injection:942340                         cnn1d    (32s, total 4.0 h)
+
+  [lofo] seed 44 sql_injection:942210                         xgboost  (70s, total 4.0 h)
+
+  [lofo] seed 44 sql_injection:942210                         logreg   (3s, total 4.0 h)
+
+  [lofo] seed 44 sql_injection:942210                         cnn1d    (32s, total 4.0 h)
+
+  [lofo] seed 44 sql_injection:942400                         xgboost  (70s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942400                         logreg   (3s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942400                         cnn1d    (28s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942330                         xgboost  (71s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942330                         logreg   (3s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942330                         cnn1d    (32s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942350                         xgboost  (59s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942350                         logreg   (3s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942350                         cnn1d    (24s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942280                         xgboost  (74s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942280                         logreg   (2s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942280                         cnn1d    (28s, total 4.1 h)
+
+  [lofo] seed 44 sql_injection:942360                         xgboost  (85s, total 4.2 h)
+
+  [lofo] seed 44 sql_injection:942360                         logreg   (4s, total 4.2 h)
+
+  [lofo] seed 44 sql_injection:942360                         cnn1d    (28s, total 4.2 h)
+
+  [lofo] seed 44 sql_injection:942370                         xgboost  (56s, total 4.2 h)
+
+  [lofo] seed 44 sql_injection:942370                         logreg   (3s, total 4.2 h)
+
+  [lofo] seed 44 sql_injection:942370                         cnn1d    (28s, total 4.2 h)
+
+  [lofo] seed 44 sql_injection:942390                         xgboost  (74s, total 4.2 h)
+
+  [lofo] seed 44 sql_injection:942390                         logreg   (3s, total 4.2 h)
+
+  [lofo] seed 44 sql_injection:942390                         cnn1d    (32s, total 4.2 h)
+
+  [lofo] seed 44 sql_injection:942450                         xgboost  (85s, total 4.3 h)
+
+  [lofo] seed 44 sql_injection:942450                         logreg   (3s, total 4.3 h)
+
+  [lofo] seed 44 sql_injection:942450                         cnn1d    (28s, total 4.3 h)
+
+  [lofo] seed 44 sql_injection:942240                         xgboost  (70s, total 4.3 h)
+
+  [lofo] seed 44 sql_injection:942240                         logreg   (2s, total 4.3 h)
+
+  [lofo] seed 44 sql_injection:942240                         cnn1d    (32s, total 4.3 h)
+
+  [lofo] seed 44 sql_injection:942180                         xgboost  (70s, total 4.3 h)
+
+  [lofo] seed 44 sql_injection:942180                         logreg   (2s, total 4.3 h)
+
+  [lofo] seed 44 sql_injection:942180                         cnn1d    (32s, total 4.3 h)
+
+  [lofo] seed 44 xss:941170                                   xgboost  (115s, total 4.4 h)
+
+  [lofo] seed 44 xss:941170                                   logreg   (3s, total 4.4 h)
+
+  [lofo] seed 44 xss:941170                                   cnn1d    (36s, total 4.4 h)
+
+  [lofo] seed 44 xss:941120                                   xgboost  (72s, total 4.4 h)
+
+  [lofo] seed 44 xss:941120                                   logreg   (2s, total 4.4 h)
+
+  [lofo] seed 44 xss:941120                                   cnn1d    (24s, total 4.4 h)
+
+  [lofo] seed 44 xss:941110                                   xgboost  (66s, total 4.4 h)
+
+  [lofo] seed 44 xss:941110                                   logreg   (3s, total 4.4 h)
+
+  [lofo] seed 44 xss:941110                                   cnn1d    (32s, total 4.4 h)
+
+  [lofo] seed 44 xss:941210                                   xgboost  (80s, total 4.4 h)
+
+  [lofo] seed 44 xss:941210                                   logreg   (3s, total 4.4 h)
+
+  [lofo] seed 44 xss:941210                                   cnn1d    (24s, total 4.5 h)
+
+  [lofo] seed 44 xss:941160                                   xgboost  (62s, total 4.5 h)
+
+  [lofo] seed 44 xss:941160                                   logreg   (3s, total 4.5 h)
+
+  [lofo] seed 44 xss:941160                                   cnn1d    (28s, total 4.5 h)
+
+  [lofo] seed 44 xss:941130                                   xgboost  (75s, total 4.5 h)
+
+  [lofo] seed 44 xss:941130                                   logreg   (2s, total 4.5 h)
+
+  [lofo] seed 44 xss:941130                                   cnn1d    (32s, total 4.5 h)
+
+  [lofo] seed 44 xss:941180                                   xgboost  (52s, total 4.5 h)
+
+  [lofo] seed 44 xss:941180                                   logreg   (3s, total 4.5 h)
+
+  [lofo] seed 44 xss:941180                                   cnn1d    (32s, total 4.5 h)
+
+  [lofo] seed 44 xss:941190                                   xgboost  (61s, total 4.6 h)
+
+  [lofo] seed 44 xss:941190                                   logreg   (3s, total 4.6 h)
+
+  [lofo] seed 44 xss:941190                                   cnn1d    (19s, total 4.6 h)
+
+  [lofo] seed 44 xss:941250                                   xgboost  (62s, total 4.6 h)
+
+  [lofo] seed 44 xss:941250                                   logreg   (3s, total 4.6 h)
+
+  [lofo] seed 44 xss:941250                                   cnn1d    (28s, total 4.6 h)
+
+  [lofo] seed 44 xss:941300                                   xgboost  (76s, total 4.6 h)
+
+  [lofo] seed 44 xss:941300                                   logreg   (3s, total 4.6 h)
+
+  [lofo] seed 44 xss:941300                                   cnn1d    (28s, total 4.6 h)
+
+  [lofo] seed 44 xss:941290                                   xgboost  (72s, total 4.6 h)
+
+  [lofo] seed 44 xss:941290                                   logreg   (3s, total 4.6 h)
+
+  [lofo] seed 44 xss:941290                                   cnn1d    (36s, total 4.6 h)
+
+  [lofo] seed 44 xss:941140                                   xgboost  (68s, total 4.7 h)
+
+  [lofo] seed 44 xss:941140                                   logreg   (3s, total 4.7 h)
+
+  [lofo] seed 44 xss:941140                                   cnn1d    (28s, total 4.7 h)
+
+  [lofo] seed 44 xss:941280                                   xgboost  (59s, total 4.7 h)
+
+  [lofo] seed 44 xss:941280                                   logreg   (2s, total 4.7 h)
+
+  [lofo] seed 44 xss:941280                                   cnn1d    (24s, total 4.7 h)
+
+  [lofo] seed 44 xss:941320                                   xgboost  (60s, total 4.7 h)
+
+  [lofo] seed 44 xss:941320                                   logreg   (3s, total 4.7 h)
+
+  [lofo] seed 44 xss:941320                                   cnn1d    (36s, total 4.7 h)
+
+  [lofo] seed 44 xss:bez_pravila_ton_sonda_hes                xgboost  (55s, total 4.7 h)
+
+  [lofo] seed 44 xss:bez_pravila_ton_sonda_hes                logreg   (3s, total 4.7 h)
+
+  [lofo] seed 44 xss:bez_pravila_ton_sonda_hes                cnn1d    (32s, total 4.8 h)
+
+  [lofo] seed 44 xss:941270                                   xgboost  (55s, total 4.8 h)
+
+  [lofo] seed 44 xss:941270                                   logreg   (2s, total 4.8 h)
+
+  [lofo] seed 44 xss:941270                                   cnn1d    (24s, total 4.8 h)
+
+  [lofo] seed 44 xss:941230                                   xgboost  (71s, total 4.8 h)
+
+  [lofo] seed 44 xss:941230                                   logreg   (2s, total 4.8 h)
+
+  [lofo] seed 44 xss:941230                                   cnn1d    (36s, total 4.8 h)
+
+  [lofo] seed 44 xss:941260                                   xgboost  (61s, total 4.8 h)
+
+  [lofo] seed 44 xss:941260                                   logreg   (2s, total 4.8 h)
+
+  [lofo] seed 44 xss:941260                                   cnn1d    (28s, total 4.8 h)
+
+  [lofo] seed 44 xss:941150                                   xgboost  (68s, total 4.9 h)
+
+  [lofo] seed 44 xss:941150                                   logreg   (3s, total 4.9 h)
+
+  [lofo] seed 44 xss:941150                                   cnn1d    (36s, total 4.9 h)
+
+  [lofo] seed 44 xss:941220                                   xgboost  (60s, total 4.9 h)
+
+  [lofo] seed 44 xss:941220                                   logreg   (3s, total 4.9 h)
+
+  [lofo] seed 44 xss:941220                                   cnn1d    (32s, total 4.9 h)
+
+  [lofo] seed 44 xss:libinjection                             xgboost  (56s, total 4.9 h)
+
+  [lofo] seed 44 xss:libinjection                             logreg   (2s, total 4.9 h)
+
+  [lofo] seed 44 xss:libinjection                             cnn1d    (32s, total 4.9 h)
+
+  [lofo] seed 44 xss:bez_pravila_utf7                         xgboost  (74s, total 4.9 h)
+
+  [lofo] seed 44 xss:bez_pravila_utf7                         logreg   (3s, total 4.9 h)
+
+  [lofo] seed 44 xss:bez_pravila_utf7                         cnn1d    (36s, total 5.0 h)
+
+  [gkfold] seed 44 fold 0 (11 fam.)                             xgboost  (68s, total 5.0 h)
+
+  [gkfold] seed 44 fold 0 (11 fam.)                             logreg   (3s, total 5.0 h)
+
+  [gkfold] seed 44 fold 0 (11 fam.)                             cnn1d    (24s, total 5.0 h)
+
+  [gkfold] seed 44 fold 1 (11 fam.)                             xgboost  (71s, total 5.0 h)
+
+  [gkfold] seed 44 fold 1 (11 fam.)                             logreg   (4s, total 5.0 h)
+
+  [gkfold] seed 44 fold 1 (11 fam.)                             cnn1d    (28s, total 5.0 h)
+
+  [gkfold] seed 44 fold 2 (10 fam.)                             xgboost  (70s, total 5.0 h)
+
+  [gkfold] seed 44 fold 2 (10 fam.)                             logreg   (3s, total 5.0 h)
+
+  [gkfold] seed 44 fold 2 (10 fam.)                             cnn1d    (24s, total 5.0 h)
+
+  [gkfold] seed 44 fold 3 (10 fam.)                             xgboost  (68s, total 5.1 h)
+
+  [gkfold] seed 44 fold 3 (10 fam.)                             logreg   (2s, total 5.1 h)
+
+  [gkfold] seed 44 fold 3 (10 fam.)                             cnn1d    (32s, total 5.1 h)
+
+  [gkfold] seed 44 fold 4 (10 fam.)                             xgboost  (66s, total 5.1 h)
+
+  [gkfold] seed 44 fold 4 (10 fam.)                             logreg   (3s, total 5.1 h)
+
+  [gkfold] seed 44 fold 4 (10 fam.)                             cnn1d    (28s, total 5.1 h)
+
+
+══ E7 seed 45 | protocols ['lofo', 'gkfold'] | per-class training size {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 12443, 'path_traversal': 39178, 'benign': 100000}
+
+  [seen] seed 45 xgboost  (55s)
+
+  [seen] seed 45 logreg   (3s)
+
+  [seen] seed 45 cnn1d    (32s)
+
+  [lofo] seed 45 cmd_exec:932150                              xgboost  (57s, total 5.1 h)
+
+  [lofo] seed 45 cmd_exec:932150                              logreg   (3s, total 5.1 h)
+
+  [lofo] seed 45 cmd_exec:932150                              cnn1d    (24s, total 5.1 h)
+
+  [lofo] seed 45 cmd_exec:932110                              xgboost  (63s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:932110                              logreg   (3s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:932110                              cnn1d    (36s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:932115                              xgboost  (57s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:932115                              logreg   (3s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:932115                              cnn1d    (36s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:932160                              xgboost  (50s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:932160                              logreg   (3s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:932160                              cnn1d    (19s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:bez_pravila_gola_komanda            xgboost  (49s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:bez_pravila_gola_komanda            logreg   (3s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:bez_pravila_gola_komanda            cnn1d    (24s, total 5.2 h)
+
+  [lofo] seed 45 cmd_exec:932200                              xgboost  (64s, total 5.3 h)
+
+  [lofo] seed 45 cmd_exec:932200                              logreg   (3s, total 5.3 h)
+
+  [lofo] seed 45 cmd_exec:932200                              cnn1d    (32s, total 5.3 h)
+
+  [lofo] seed 45 cmd_exec:932105                              xgboost  (54s, total 5.3 h)
+
+  [lofo] seed 45 cmd_exec:932105                              logreg   (3s, total 5.3 h)
+
+  [lofo] seed 45 cmd_exec:932105                              cnn1d    (19s, total 5.3 h)
+
+  [lofo] seed 45 path_traversal:930100                        xgboost  (54s, total 5.3 h)
+
+  [lofo] seed 45 path_traversal:930100                        logreg   (3s, total 5.3 h)
+
+  [lofo] seed 45 path_traversal:930100                        cnn1d    (36s, total 5.3 h)
+
+  [lofo] seed 45 path_traversal:930110                        xgboost  (64s, total 5.3 h)
+
+  [lofo] seed 45 path_traversal:930110                        logreg   (2s, total 5.3 h)
+
+  [lofo] seed 45 path_traversal:930110                        cnn1d    (24s, total 5.3 h)
+
+  [lofo] seed 45 path_traversal:930120                        xgboost  (54s, total 5.4 h)
+
+  [lofo] seed 45 path_traversal:930120                        logreg   (2s, total 5.4 h)
+
+  [lofo] seed 45 path_traversal:930120                        cnn1d    (28s, total 5.4 h)
+
+  [lofo] seed 45 path_traversal:bez_pravila_apsolutna_putanja xgboost  (51s, total 5.4 h)
+
+  [lofo] seed 45 path_traversal:bez_pravila_apsolutna_putanja logreg   (3s, total 5.4 h)
+
+  [lofo] seed 45 path_traversal:bez_pravila_apsolutna_putanja cnn1d    (28s, total 5.4 h)
+
+  [lofo] seed 45 path_traversal:bez_pravila_enkodovani_traversal xgboost  (63s, total 5.4 h)
+
+  [lofo] seed 45 path_traversal:bez_pravila_enkodovani_traversal logreg   (3s, total 5.4 h)
+
+  [lofo] seed 45 path_traversal:bez_pravila_enkodovani_traversal cnn1d    (28s, total 5.4 h)
+
+  [lofo] seed 45 sql_injection:942190                         xgboost  (66s, total 5.4 h)
+
+  [lofo] seed 45 sql_injection:942190                         logreg   (3s, total 5.4 h)
+
+  [lofo] seed 45 sql_injection:942190                         cnn1d    (32s, total 5.4 h)
+
+  [lofo] seed 45 sql_injection:942160                         xgboost  (60s, total 5.5 h)
+
+  [lofo] seed 45 sql_injection:942160                         logreg   (4s, total 5.5 h)
+
+  [lofo] seed 45 sql_injection:942160                         cnn1d    (19s, total 5.5 h)
+
+  [lofo] seed 45 sql_injection:942380                         xgboost  (65s, total 5.5 h)
+
+  [lofo] seed 45 sql_injection:942380                         logreg   (3s, total 5.5 h)
+
+  [lofo] seed 45 sql_injection:942380                         cnn1d    (32s, total 5.5 h)
+
+  [lofo] seed 45 sql_injection:942140                         xgboost  (75s, total 5.5 h)
+
+  [lofo] seed 45 sql_injection:942140                         logreg   (2s, total 5.5 h)
+
+  [lofo] seed 45 sql_injection:942140                         cnn1d    (28s, total 5.5 h)
+
+  [lofo] seed 45 sql_injection:942120                         xgboost  (81s, total 5.6 h)
+
+  [lofo] seed 45 sql_injection:942120                         logreg   (2s, total 5.6 h)
+
+  [lofo] seed 45 sql_injection:942120                         cnn1d    (36s, total 5.6 h)
+
+  [lofo] seed 45 sql_injection:942110                         xgboost  (76s, total 5.6 h)
+
+  [lofo] seed 45 sql_injection:942110                         logreg   (4s, total 5.6 h)
+
+  [lofo] seed 45 sql_injection:942110                         cnn1d    (36s, total 5.6 h)
+
+  [lofo] seed 45 sql_injection:942340                         xgboost  (60s, total 5.6 h)
+
+  [lofo] seed 45 sql_injection:942340                         logreg   (2s, total 5.6 h)
+
+  [lofo] seed 45 sql_injection:942340                         cnn1d    (36s, total 5.6 h)
+
+  [lofo] seed 45 sql_injection:942210                         xgboost  (101s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942210                         logreg   (3s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942210                         cnn1d    (28s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942400                         xgboost  (71s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942400                         logreg   (3s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942400                         cnn1d    (32s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942330                         xgboost  (55s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942330                         logreg   (2s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942330                         cnn1d    (32s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942350                         xgboost  (54s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942350                         logreg   (2s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942350                         cnn1d    (28s, total 5.7 h)
+
+  [lofo] seed 45 sql_injection:942280                         xgboost  (56s, total 5.8 h)
+
+  [lofo] seed 45 sql_injection:942280                         logreg   (2s, total 5.8 h)
+
+  [lofo] seed 45 sql_injection:942280                         cnn1d    (32s, total 5.8 h)
+
+  [lofo] seed 45 sql_injection:942360                         xgboost  (65s, total 5.8 h)
+
+  [lofo] seed 45 sql_injection:942360                         logreg   (2s, total 5.8 h)
+
+  [lofo] seed 45 sql_injection:942360                         cnn1d    (32s, total 5.8 h)
+
+  [lofo] seed 45 sql_injection:942370                         xgboost  (72s, total 5.8 h)
+
+  [lofo] seed 45 sql_injection:942370                         logreg   (4s, total 5.8 h)
+
+  [lofo] seed 45 sql_injection:942370                         cnn1d    (36s, total 5.8 h)
+
+  [lofo] seed 45 sql_injection:942390                         xgboost  (56s, total 5.8 h)
+
+  [lofo] seed 45 sql_injection:942390                         logreg   (3s, total 5.8 h)
+
+  [lofo] seed 45 sql_injection:942390                         cnn1d    (24s, total 5.9 h)
+
+  [lofo] seed 45 sql_injection:942450                         xgboost  (62s, total 5.9 h)
+
+  [lofo] seed 45 sql_injection:942450                         logreg   (4s, total 5.9 h)
+
+  [lofo] seed 45 sql_injection:942450                         cnn1d    (32s, total 5.9 h)
+
+  [lofo] seed 45 sql_injection:942240                         xgboost  (61s, total 5.9 h)
+
+  [lofo] seed 45 sql_injection:942240                         logreg   (2s, total 5.9 h)
+
+  [lofo] seed 45 sql_injection:942240                         cnn1d    (19s, total 5.9 h)
+
+  [lofo] seed 45 sql_injection:942180                         xgboost  (54s, total 5.9 h)
+
+  [lofo] seed 45 sql_injection:942180                         logreg   (2s, total 5.9 h)
+
+  [lofo] seed 45 sql_injection:942180                         cnn1d    (28s, total 5.9 h)
+
+  [lofo] seed 45 xss:941170                                   xgboost  (76s, total 5.9 h)
+
+  [lofo] seed 45 xss:941170                                   logreg   (2s, total 6.0 h)
+
+  [lofo] seed 45 xss:941170                                   cnn1d    (24s, total 6.0 h)
+
+  [lofo] seed 45 xss:941120                                   xgboost  (59s, total 6.0 h)
+
+  [lofo] seed 45 xss:941120                                   logreg   (3s, total 6.0 h)
+
+  [lofo] seed 45 xss:941120                                   cnn1d    (24s, total 6.0 h)
+
+  [lofo] seed 45 xss:941110                                   xgboost  (57s, total 6.0 h)
+
+  [lofo] seed 45 xss:941110                                   logreg   (2s, total 6.0 h)
+
+  [lofo] seed 45 xss:941110                                   cnn1d    (24s, total 6.0 h)
+
+  [lofo] seed 45 xss:941210                                   xgboost  (65s, total 6.0 h)
+
+  [lofo] seed 45 xss:941210                                   logreg   (4s, total 6.0 h)
+
+  [lofo] seed 45 xss:941210                                   cnn1d    (24s, total 6.0 h)
+
+  [lofo] seed 45 xss:941160                                   xgboost  (76s, total 6.1 h)
+
+  [lofo] seed 45 xss:941160                                   logreg   (3s, total 6.1 h)
+
+  [lofo] seed 45 xss:941160                                   cnn1d    (32s, total 6.1 h)
+
+  [lofo] seed 45 xss:941130                                   xgboost  (71s, total 6.1 h)
+
+  [lofo] seed 45 xss:941130                                   logreg   (3s, total 6.1 h)
+
+  [lofo] seed 45 xss:941130                                   cnn1d    (32s, total 6.1 h)
+
+  [lofo] seed 45 xss:941180                                   xgboost  (60s, total 6.1 h)
+
+  [lofo] seed 45 xss:941180                                   logreg   (2s, total 6.1 h)
+
+  [lofo] seed 45 xss:941180                                   cnn1d    (28s, total 6.1 h)
+
+  [lofo] seed 45 xss:941190                                   xgboost  (56s, total 6.1 h)
+
+  [lofo] seed 45 xss:941190                                   logreg   (3s, total 6.1 h)
+
+  [lofo] seed 45 xss:941190                                   cnn1d    (24s, total 6.1 h)
+
+  [lofo] seed 45 xss:941250                                   xgboost  (64s, total 6.2 h)
+
+  [lofo] seed 45 xss:941250                                   logreg   (4s, total 6.2 h)
+
+  [lofo] seed 45 xss:941250                                   cnn1d    (28s, total 6.2 h)
+
+  [lofo] seed 45 xss:941300                                   xgboost  (52s, total 6.2 h)
+
+  [lofo] seed 45 xss:941300                                   logreg   (2s, total 6.2 h)
+
+  [lofo] seed 45 xss:941300                                   cnn1d    (24s, total 6.2 h)
+
+  [lofo] seed 45 xss:941290                                   xgboost  (75s, total 6.2 h)
+
+  [lofo] seed 45 xss:941290                                   logreg   (2s, total 6.2 h)
+
+  [lofo] seed 45 xss:941290                                   cnn1d    (36s, total 6.2 h)
+
+  [lofo] seed 45 xss:941140                                   xgboost  (70s, total 6.2 h)
+
+  [lofo] seed 45 xss:941140                                   logreg   (3s, total 6.2 h)
+
+  [lofo] seed 45 xss:941140                                   cnn1d    (19s, total 6.3 h)
+
+  [lofo] seed 45 xss:941280                                   xgboost  (57s, total 6.3 h)
+
+  [lofo] seed 45 xss:941280                                   logreg   (2s, total 6.3 h)
+
+  [lofo] seed 45 xss:941280                                   cnn1d    (20s, total 6.3 h)
+
+  [lofo] seed 45 xss:941320                                   xgboost  (56s, total 6.3 h)
+
+  [lofo] seed 45 xss:941320                                   logreg   (2s, total 6.3 h)
+
+  [lofo] seed 45 xss:941320                                   cnn1d    (36s, total 6.3 h)
+
+  [lofo] seed 45 xss:bez_pravila_ton_sonda_hes                xgboost  (52s, total 6.3 h)
+
+  [lofo] seed 45 xss:bez_pravila_ton_sonda_hes                logreg   (4s, total 6.3 h)
+
+  [lofo] seed 45 xss:bez_pravila_ton_sonda_hes                cnn1d    (32s, total 6.3 h)
+
+  [lofo] seed 45 xss:941270                                   xgboost  (57s, total 6.3 h)
+
+  [lofo] seed 45 xss:941270                                   logreg   (3s, total 6.3 h)
+
+  [lofo] seed 45 xss:941270                                   cnn1d    (19s, total 6.3 h)
+
+  [lofo] seed 45 xss:941230                                   xgboost  (66s, total 6.4 h)
+
+  [lofo] seed 45 xss:941230                                   logreg   (3s, total 6.4 h)
+
+  [lofo] seed 45 xss:941230                                   cnn1d    (36s, total 6.4 h)
+
+  [lofo] seed 45 xss:941260                                   xgboost  (84s, total 6.4 h)
+
+  [lofo] seed 45 xss:941260                                   logreg   (3s, total 6.4 h)
+
+  [lofo] seed 45 xss:941260                                   cnn1d    (32s, total 6.4 h)
+
+  [lofo] seed 45 xss:941150                                   xgboost  (71s, total 6.4 h)
+
+  [lofo] seed 45 xss:941150                                   logreg   (4s, total 6.4 h)
+
+  [lofo] seed 45 xss:941150                                   cnn1d    (36s, total 6.4 h)
+
+  [lofo] seed 45 xss:941220                                   xgboost  (86s, total 6.5 h)
+
+  [lofo] seed 45 xss:941220                                   logreg   (4s, total 6.5 h)
+
+  [lofo] seed 45 xss:941220                                   cnn1d    (36s, total 6.5 h)
+
+  [lofo] seed 45 xss:libinjection                             xgboost  (67s, total 6.5 h)
+
+  [lofo] seed 45 xss:libinjection                             logreg   (3s, total 6.5 h)
+
+  [lofo] seed 45 xss:libinjection                             cnn1d    (32s, total 6.5 h)
+
+  [lofo] seed 45 xss:bez_pravila_utf7                         xgboost  (50s, total 6.5 h)
+
+  [lofo] seed 45 xss:bez_pravila_utf7                         logreg   (3s, total 6.5 h)
+
+  [lofo] seed 45 xss:bez_pravila_utf7                         cnn1d    (28s, total 6.5 h)
+
+  [gkfold] seed 45 fold 0 (11 fam.)                             xgboost  (58s, total 6.5 h)
+
+  [gkfold] seed 45 fold 0 (11 fam.)                             logreg   (4s, total 6.5 h)
+
+  [gkfold] seed 45 fold 0 (11 fam.)                             cnn1d    (24s, total 6.6 h)
+
+  [gkfold] seed 45 fold 1 (11 fam.)                             xgboost  (72s, total 6.6 h)
+
+  [gkfold] seed 45 fold 1 (11 fam.)                             logreg   (3s, total 6.6 h)
+
+  [gkfold] seed 45 fold 1 (11 fam.)                             cnn1d    (36s, total 6.6 h)
+
+  [gkfold] seed 45 fold 2 (10 fam.)                             xgboost  (52s, total 6.6 h)
+
+  [gkfold] seed 45 fold 2 (10 fam.)                             logreg   (4s, total 6.6 h)
+
+  [gkfold] seed 45 fold 2 (10 fam.)                             cnn1d    (24s, total 6.6 h)
+
+  [gkfold] seed 45 fold 3 (10 fam.)                             xgboost  (62s, total 6.6 h)
+
+  [gkfold] seed 45 fold 3 (10 fam.)                             logreg   (3s, total 6.6 h)
+
+  [gkfold] seed 45 fold 3 (10 fam.)                             cnn1d    (28s, total 6.6 h)
+
+  [gkfold] seed 45 fold 4 (10 fam.)                             xgboost  (74s, total 6.7 h)
+
+  [gkfold] seed 45 fold 4 (10 fam.)                             logreg   (2s, total 6.7 h)
+
+  [gkfold] seed 45 fold 4 (10 fam.)                             cnn1d    (32s, total 6.7 h)
+
+
+══ E7 seed 46 | protocols ['lofo', 'gkfold'] | per-class training size {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 12443, 'path_traversal': 39178, 'benign': 100000}
+
+  [seen] seed 46 xgboost  (91s)
+
+  [seen] seed 46 logreg   (3s)
+
+  [seen] seed 46 cnn1d    (32s)
+
+  [lofo] seed 46 cmd_exec:932150                              xgboost  (59s, total 6.7 h)
+
+  [lofo] seed 46 cmd_exec:932150                              logreg   (3s, total 6.7 h)
+
+  [lofo] seed 46 cmd_exec:932150                              cnn1d    (24s, total 6.7 h)
+
+  [lofo] seed 46 cmd_exec:932110                              xgboost  (71s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:932110                              logreg   (3s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:932110                              cnn1d    (24s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:932115                              xgboost  (72s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:932115                              logreg   (4s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:932115                              cnn1d    (24s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:932160                              xgboost  (60s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:932160                              logreg   (2s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:932160                              cnn1d    (24s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:bez_pravila_gola_komanda            xgboost  (56s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:bez_pravila_gola_komanda            logreg   (4s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:bez_pravila_gola_komanda            cnn1d    (32s, total 6.8 h)
+
+  [lofo] seed 46 cmd_exec:932200                              xgboost  (58s, total 6.9 h)
+
+  [lofo] seed 46 cmd_exec:932200                              logreg   (2s, total 6.9 h)
+
+  [lofo] seed 46 cmd_exec:932200                              cnn1d    (32s, total 6.9 h)
+
+  [lofo] seed 46 cmd_exec:932105                              xgboost  (57s, total 6.9 h)
+
+  [lofo] seed 46 cmd_exec:932105                              logreg   (3s, total 6.9 h)
+
+  [lofo] seed 46 cmd_exec:932105                              cnn1d    (32s, total 6.9 h)
+
+  [lofo] seed 46 path_traversal:930100                        xgboost  (54s, total 6.9 h)
+
+  [lofo] seed 46 path_traversal:930100                        logreg   (2s, total 6.9 h)
+
+  [lofo] seed 46 path_traversal:930100                        cnn1d    (24s, total 6.9 h)
+
+  [lofo] seed 46 path_traversal:930110                        xgboost  (61s, total 6.9 h)
+
+  [lofo] seed 46 path_traversal:930110                        logreg   (2s, total 6.9 h)
+
+  [lofo] seed 46 path_traversal:930110                        cnn1d    (24s, total 6.9 h)
+
+  [lofo] seed 46 path_traversal:930120                        xgboost  (55s, total 7.0 h)
+
+  [lofo] seed 46 path_traversal:930120                        logreg   (3s, total 7.0 h)
+
+  [lofo] seed 46 path_traversal:930120                        cnn1d    (32s, total 7.0 h)
+
+  [lofo] seed 46 path_traversal:bez_pravila_apsolutna_putanja xgboost  (61s, total 7.0 h)
+
+  [lofo] seed 46 path_traversal:bez_pravila_apsolutna_putanja logreg   (3s, total 7.0 h)
+
+  [lofo] seed 46 path_traversal:bez_pravila_apsolutna_putanja cnn1d    (32s, total 7.0 h)
+
+  [lofo] seed 46 path_traversal:bez_pravila_enkodovani_traversal xgboost  (53s, total 7.0 h)
+
+  [lofo] seed 46 path_traversal:bez_pravila_enkodovani_traversal logreg   (3s, total 7.0 h)
+
+  [lofo] seed 46 path_traversal:bez_pravila_enkodovani_traversal cnn1d    (28s, total 7.0 h)
+
+  [lofo] seed 46 sql_injection:942190                         xgboost  (75s, total 7.0 h)
+
+  [lofo] seed 46 sql_injection:942190                         logreg   (2s, total 7.0 h)
+
+  [lofo] seed 46 sql_injection:942190                         cnn1d    (32s, total 7.0 h)
+
+  [lofo] seed 46 sql_injection:942160                         xgboost  (59s, total 7.1 h)
+
+  [lofo] seed 46 sql_injection:942160                         logreg   (2s, total 7.1 h)
+
+  [lofo] seed 46 sql_injection:942160                         cnn1d    (24s, total 7.1 h)
+
+  [lofo] seed 46 sql_injection:942380                         xgboost  (63s, total 7.1 h)
+
+  [lofo] seed 46 sql_injection:942380                         logreg   (2s, total 7.1 h)
+
+  [lofo] seed 46 sql_injection:942380                         cnn1d    (24s, total 7.1 h)
+
+  [lofo] seed 46 sql_injection:942140                         xgboost  (75s, total 7.1 h)
+
+  [lofo] seed 46 sql_injection:942140                         logreg   (2s, total 7.1 h)
+
+  [lofo] seed 46 sql_injection:942140                         cnn1d    (36s, total 7.1 h)
+
+  [lofo] seed 46 sql_injection:942120                         xgboost  (57s, total 7.1 h)
+
+  [lofo] seed 46 sql_injection:942120                         logreg   (3s, total 7.1 h)
+
+  [lofo] seed 46 sql_injection:942120                         cnn1d    (28s, total 7.2 h)
+
+  [lofo] seed 46 sql_injection:942110                         xgboost  (60s, total 7.2 h)
+
+  [lofo] seed 46 sql_injection:942110                         logreg   (3s, total 7.2 h)
+
+  [lofo] seed 46 sql_injection:942110                         cnn1d    (36s, total 7.2 h)
+
+  [lofo] seed 46 sql_injection:942340                         xgboost  (59s, total 7.2 h)
+
+  [lofo] seed 46 sql_injection:942340                         logreg   (3s, total 7.2 h)
+
+  [lofo] seed 46 sql_injection:942340                         cnn1d    (32s, total 7.2 h)
+
+  [lofo] seed 46 sql_injection:942210                         xgboost  (54s, total 7.2 h)
+
+  [lofo] seed 46 sql_injection:942210                         logreg   (3s, total 7.2 h)
+
+  [lofo] seed 46 sql_injection:942210                         cnn1d    (28s, total 7.2 h)
+
+  [lofo] seed 46 sql_injection:942400                         xgboost  (67s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942400                         logreg   (3s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942400                         cnn1d    (24s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942330                         xgboost  (59s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942330                         logreg   (3s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942330                         cnn1d    (28s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942350                         xgboost  (59s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942350                         logreg   (3s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942350                         cnn1d    (32s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942280                         xgboost  (69s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942280                         logreg   (2s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942280                         cnn1d    (24s, total 7.3 h)
+
+  [lofo] seed 46 sql_injection:942360                         xgboost  (53s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942360                         logreg   (2s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942360                         cnn1d    (32s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942370                         xgboost  (59s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942370                         logreg   (3s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942370                         cnn1d    (24s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942390                         xgboost  (58s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942390                         logreg   (2s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942390                         cnn1d    (36s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942450                         xgboost  (71s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942450                         logreg   (4s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942450                         cnn1d    (28s, total 7.4 h)
+
+  [lofo] seed 46 sql_injection:942240                         xgboost  (57s, total 7.5 h)
+
+  [lofo] seed 46 sql_injection:942240                         logreg   (2s, total 7.5 h)
+
+  [lofo] seed 46 sql_injection:942240                         cnn1d    (28s, total 7.5 h)
+
+  [lofo] seed 46 sql_injection:942180                         xgboost  (61s, total 7.5 h)
+
+  [lofo] seed 46 sql_injection:942180                         logreg   (3s, total 7.5 h)
+
+  [lofo] seed 46 sql_injection:942180                         cnn1d    (36s, total 7.5 h)
+
+  [lofo] seed 46 xss:941170                                   xgboost  (64s, total 7.5 h)
+
+  [lofo] seed 46 xss:941170                                   logreg   (4s, total 7.5 h)
+
+  [lofo] seed 46 xss:941170                                   cnn1d    (32s, total 7.5 h)
+
+  [lofo] seed 46 xss:941120                                   xgboost  (53s, total 7.5 h)
+
+  [lofo] seed 46 xss:941120                                   logreg   (3s, total 7.5 h)
+
+  [lofo] seed 46 xss:941120                                   cnn1d    (24s, total 7.5 h)
+
+  [lofo] seed 46 xss:941110                                   xgboost  (72s, total 7.6 h)
+
+  [lofo] seed 46 xss:941110                                   logreg   (2s, total 7.6 h)
+
+  [lofo] seed 46 xss:941110                                   cnn1d    (28s, total 7.6 h)
+
+  [lofo] seed 46 xss:941210                                   xgboost  (65s, total 7.6 h)
+
+  [lofo] seed 46 xss:941210                                   logreg   (3s, total 7.6 h)
+
+  [lofo] seed 46 xss:941210                                   cnn1d    (29s, total 7.6 h)
+
+  [lofo] seed 46 xss:941160                                   xgboost  (64s, total 7.6 h)
+
+  [lofo] seed 46 xss:941160                                   logreg   (3s, total 7.6 h)
+
+  [lofo] seed 46 xss:941160                                   cnn1d    (28s, total 7.6 h)
+
+  [lofo] seed 46 xss:941130                                   xgboost  (80s, total 7.7 h)
+
+  [lofo] seed 46 xss:941130                                   logreg   (3s, total 7.7 h)
+
+  [lofo] seed 46 xss:941130                                   cnn1d    (32s, total 7.7 h)
+
+  [lofo] seed 46 xss:941180                                   xgboost  (61s, total 7.7 h)
+
+  [lofo] seed 46 xss:941180                                   logreg   (2s, total 7.7 h)
+
+  [lofo] seed 46 xss:941180                                   cnn1d    (28s, total 7.7 h)
+
+  [lofo] seed 46 xss:941190                                   xgboost  (48s, total 7.7 h)
+
+  [lofo] seed 46 xss:941190                                   logreg   (4s, total 7.7 h)
+
+  [lofo] seed 46 xss:941190                                   cnn1d    (28s, total 7.7 h)
+
+  [lofo] seed 46 xss:941250                                   xgboost  (64s, total 7.7 h)
+
+  [lofo] seed 46 xss:941250                                   logreg   (2s, total 7.7 h)
+
+  [lofo] seed 46 xss:941250                                   cnn1d    (32s, total 7.7 h)
+
+  [lofo] seed 46 xss:941300                                   xgboost  (62s, total 7.8 h)
+
+  [lofo] seed 46 xss:941300                                   logreg   (2s, total 7.8 h)
+
+  [lofo] seed 46 xss:941300                                   cnn1d    (28s, total 7.8 h)
+
+  [lofo] seed 46 xss:941290                                   xgboost  (64s, total 7.8 h)
+
+  [lofo] seed 46 xss:941290                                   logreg   (3s, total 7.8 h)
+
+  [lofo] seed 46 xss:941290                                   cnn1d    (28s, total 7.8 h)
+
+  [lofo] seed 46 xss:941140                                   xgboost  (64s, total 7.8 h)
+
+  [lofo] seed 46 xss:941140                                   logreg   (3s, total 7.8 h)
+
+  [lofo] seed 46 xss:941140                                   cnn1d    (28s, total 7.8 h)
+
+  [lofo] seed 46 xss:941280                                   xgboost  (58s, total 7.8 h)
+
+  [lofo] seed 46 xss:941280                                   logreg   (3s, total 7.8 h)
+
+  [lofo] seed 46 xss:941280                                   cnn1d    (28s, total 7.8 h)
+
+  [lofo] seed 46 xss:941320                                   xgboost  (59s, total 7.9 h)
+
+  [lofo] seed 46 xss:941320                                   logreg   (3s, total 7.9 h)
+
+  [lofo] seed 46 xss:941320                                   cnn1d    (32s, total 7.9 h)
+
+  [lofo] seed 46 xss:bez_pravila_ton_sonda_hes                xgboost  (91s, total 7.9 h)
+
+  [lofo] seed 46 xss:bez_pravila_ton_sonda_hes                logreg   (3s, total 7.9 h)
+
+  [lofo] seed 46 xss:bez_pravila_ton_sonda_hes                cnn1d    (32s, total 7.9 h)
+
+  [lofo] seed 46 xss:941270                                   xgboost  (67s, total 7.9 h)
+
+  [lofo] seed 46 xss:941270                                   logreg   (3s, total 7.9 h)
+
+  [lofo] seed 46 xss:941270                                   cnn1d    (24s, total 7.9 h)
+
+  [lofo] seed 46 xss:941230                                   xgboost  (79s, total 8.0 h)
+
+  [lofo] seed 46 xss:941230                                   logreg   (2s, total 8.0 h)
+
+  [lofo] seed 46 xss:941230                                   cnn1d    (28s, total 8.0 h)
+
+  [lofo] seed 46 xss:941260                                   xgboost  (78s, total 8.0 h)
+
+  [lofo] seed 46 xss:941260                                   logreg   (2s, total 8.0 h)
+
+  [lofo] seed 46 xss:941260                                   cnn1d    (28s, total 8.0 h)
+
+  [lofo] seed 46 xss:941150                                   xgboost  (54s, total 8.0 h)
+
+  [lofo] seed 46 xss:941150                                   logreg   (3s, total 8.0 h)
+
+  [lofo] seed 46 xss:941150                                   cnn1d    (28s, total 8.0 h)
+
+  [lofo] seed 46 xss:941220                                   xgboost  (84s, total 8.0 h)
+
+  [lofo] seed 46 xss:941220                                   logreg   (5s, total 8.1 h)
+
+  [lofo] seed 46 xss:941220                                   cnn1d    (36s, total 8.1 h)
+
+  [lofo] seed 46 xss:libinjection                             xgboost  (75s, total 8.1 h)
+
+  [lofo] seed 46 xss:libinjection                             logreg   (2s, total 8.1 h)
+
+  [lofo] seed 46 xss:libinjection                             cnn1d    (24s, total 8.1 h)
+
+  [lofo] seed 46 xss:bez_pravila_utf7                         xgboost  (95s, total 8.1 h)
+
+  [lofo] seed 46 xss:bez_pravila_utf7                         logreg   (2s, total 8.1 h)
+
+  [lofo] seed 46 xss:bez_pravila_utf7                         cnn1d    (32s, total 8.1 h)
+
+  [gkfold] seed 46 fold 0 (11 fam.)                             xgboost  (61s, total 8.1 h)
+
+  [gkfold] seed 46 fold 0 (11 fam.)                             logreg   (4s, total 8.1 h)
+
+  [gkfold] seed 46 fold 0 (11 fam.)                             cnn1d    (28s, total 8.2 h)
+
+  [gkfold] seed 46 fold 1 (11 fam.)                             xgboost  (72s, total 8.2 h)
+
+  [gkfold] seed 46 fold 1 (11 fam.)                             logreg   (4s, total 8.2 h)
+
+  [gkfold] seed 46 fold 1 (11 fam.)                             cnn1d    (32s, total 8.2 h)
+
+  [gkfold] seed 46 fold 2 (10 fam.)                             xgboost  (59s, total 8.2 h)
+
+  [gkfold] seed 46 fold 2 (10 fam.)                             logreg   (3s, total 8.2 h)
+
+  [gkfold] seed 46 fold 2 (10 fam.)                             cnn1d    (28s, total 8.2 h)
+
+  [gkfold] seed 46 fold 3 (10 fam.)                             xgboost  (63s, total 8.2 h)
+
+  [gkfold] seed 46 fold 3 (10 fam.)                             logreg   (3s, total 8.2 h)
+
+  [gkfold] seed 46 fold 3 (10 fam.)                             cnn1d    (28s, total 8.2 h)
+
+  [gkfold] seed 46 fold 4 (10 fam.)                             xgboost  (74s, total 8.3 h)
+
+  [gkfold] seed 46 fold 4 (10 fam.)                             logreg   (2s, total 8.3 h)
+
+  [gkfold] seed 46 fold 4 (10 fam.)                             cnn1d    (24s, total 8.3 h)
+
+
+══ E7 seed 47 | protocols ['gkfold'] | per-class training size {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 12443, 'path_traversal': 39178, 'benign': 100000}
+
+  [seen] seed 47 xgboost  (54s)
+
+  [seen] seed 47 logreg   (4s)
+
+  [seen] seed 47 cnn1d    (24s)
+
+  [gkfold] seed 47 fold 0 (11 fam.)                             xgboost  (50s, total 8.3 h)
+
+  [gkfold] seed 47 fold 0 (11 fam.)                             logreg   (3s, total 8.3 h)
+
+  [gkfold] seed 47 fold 0 (11 fam.)                             cnn1d    (28s, total 8.3 h)
+
+  [gkfold] seed 47 fold 1 (11 fam.)                             xgboost  (57s, total 8.3 h)
+
+  [gkfold] seed 47 fold 1 (11 fam.)                             logreg   (3s, total 8.3 h)
+
+  [gkfold] seed 47 fold 1 (11 fam.)                             cnn1d    (24s, total 8.3 h)
+
+  [gkfold] seed 47 fold 2 (10 fam.)                             xgboost  (68s, total 8.4 h)
+
+  [gkfold] seed 47 fold 2 (10 fam.)                             logreg   (3s, total 8.4 h)
+
+  [gkfold] seed 47 fold 2 (10 fam.)                             cnn1d    (32s, total 8.4 h)
+
+  [gkfold] seed 47 fold 3 (10 fam.)                             xgboost  (71s, total 8.4 h)
+
+  [gkfold] seed 47 fold 3 (10 fam.)                             logreg   (3s, total 8.4 h)
+
+  [gkfold] seed 47 fold 3 (10 fam.)                             cnn1d    (36s, total 8.4 h)
+
+  [gkfold] seed 47 fold 4 (10 fam.)                             xgboost  (57s, total 8.4 h)
+
+  [gkfold] seed 47 fold 4 (10 fam.)                             logreg   (3s, total 8.4 h)
+
+  [gkfold] seed 47 fold 4 (10 fam.)                             cnn1d    (32s, total 8.4 h)
+
+
+══ E7 seed 48 | protocols ['gkfold'] | per-class training size {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 12443, 'path_traversal': 39178, 'benign': 100000}
+
+  [seen] seed 48 xgboost  (58s)
+
+  [seen] seed 48 logreg   (3s)
+
+  [seen] seed 48 cnn1d    (32s)
+
+  [gkfold] seed 48 fold 0 (11 fam.)                             xgboost  (50s, total 8.5 h)
+
+  [gkfold] seed 48 fold 0 (11 fam.)                             logreg   (3s, total 8.5 h)
+
+  [gkfold] seed 48 fold 0 (11 fam.)                             cnn1d    (37s, total 8.5 h)
+
+  [gkfold] seed 48 fold 1 (11 fam.)                             xgboost  (63s, total 8.5 h)
+
+  [gkfold] seed 48 fold 1 (11 fam.)                             logreg   (4s, total 8.5 h)
+
+  [gkfold] seed 48 fold 1 (11 fam.)                             cnn1d    (36s, total 8.5 h)
+
+  [gkfold] seed 48 fold 2 (10 fam.)                             xgboost  (57s, total 8.5 h)
+
+  [gkfold] seed 48 fold 2 (10 fam.)                             logreg   (3s, total 8.5 h)
+
+  [gkfold] seed 48 fold 2 (10 fam.)                             cnn1d    (28s, total 8.5 h)
+
+  [gkfold] seed 48 fold 3 (10 fam.)                             xgboost  (78s, total 8.6 h)
+
+  [gkfold] seed 48 fold 3 (10 fam.)                             logreg   (3s, total 8.6 h)
+
+  [gkfold] seed 48 fold 3 (10 fam.)                             cnn1d    (36s, total 8.6 h)
+
+  [gkfold] seed 48 fold 4 (10 fam.)                             xgboost  (64s, total 8.6 h)
+
+  [gkfold] seed 48 fold 4 (10 fam.)                             logreg   (2s, total 8.6 h)
+
+  [gkfold] seed 48 fold 4 (10 fam.)                             cnn1d    (36s, total 8.6 h)
+
+
+══ E7 seed 49 | protocols ['gkfold'] | per-class training size {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 12443, 'path_traversal': 39178, 'benign': 100000}
+
+  [seen] seed 49 xgboost  (80s)
+
+  [seen] seed 49 logreg   (3s)
+
+  [seen] seed 49 cnn1d    (24s)
+
+  [gkfold] seed 49 fold 0 (11 fam.)                             xgboost  (57s, total 8.6 h)
+
+  [gkfold] seed 49 fold 0 (11 fam.)                             logreg   (3s, total 8.6 h)
+
+  [gkfold] seed 49 fold 0 (11 fam.)                             cnn1d    (24s, total 8.7 h)
+
+  [gkfold] seed 49 fold 1 (11 fam.)                             xgboost  (68s, total 8.7 h)
+
+  [gkfold] seed 49 fold 1 (11 fam.)                             logreg   (3s, total 8.7 h)
+
+  [gkfold] seed 49 fold 1 (11 fam.)                             cnn1d    (24s, total 8.7 h)
+
+  [gkfold] seed 49 fold 2 (10 fam.)                             xgboost  (57s, total 8.7 h)
+
+  [gkfold] seed 49 fold 2 (10 fam.)                             logreg   (2s, total 8.7 h)
+
+  [gkfold] seed 49 fold 2 (10 fam.)                             cnn1d    (28s, total 8.7 h)
+
+  [gkfold] seed 49 fold 3 (10 fam.)                             xgboost  (82s, total 8.7 h)
+
+  [gkfold] seed 49 fold 3 (10 fam.)                             logreg   (3s, total 8.7 h)
+
+  [gkfold] seed 49 fold 3 (10 fam.)                             cnn1d    (36s, total 8.7 h)
+
+  [gkfold] seed 49 fold 4 (10 fam.)                             xgboost  (55s, total 8.8 h)
+
+  [gkfold] seed 49 fold 4 (10 fam.)                             logreg   (3s, total 8.8 h)
+
+  [gkfold] seed 49 fold 4 (10 fam.)                             cnn1d    (32s, total 8.8 h)
+
+
+══ E7 seed 50 | protocols ['gkfold'] | per-class training size {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 12443, 'path_traversal': 39178, 'benign': 100000}
+
+  [seen] seed 50 xgboost  (54s)
+
+  [seen] seed 50 logreg   (4s)
+
+  [seen] seed 50 cnn1d    (24s)
+
+  [gkfold] seed 50 fold 0 (11 fam.)                             xgboost  (67s, total 8.8 h)
+
+  [gkfold] seed 50 fold 0 (11 fam.)                             logreg   (3s, total 8.8 h)
+
+  [gkfold] seed 50 fold 0 (11 fam.)                             cnn1d    (28s, total 8.8 h)
+
+  [gkfold] seed 50 fold 1 (11 fam.)                             xgboost  (69s, total 8.8 h)
+
+  [gkfold] seed 50 fold 1 (11 fam.)                             logreg   (3s, total 8.8 h)
+
+  [gkfold] seed 50 fold 1 (11 fam.)                             cnn1d    (32s, total 8.8 h)
+
+  [gkfold] seed 50 fold 2 (10 fam.)                             xgboost  (66s, total 8.9 h)
+
+  [gkfold] seed 50 fold 2 (10 fam.)                             logreg   (3s, total 8.9 h)
+
+  [gkfold] seed 50 fold 2 (10 fam.)                             cnn1d    (28s, total 8.9 h)
+
+  [gkfold] seed 50 fold 3 (10 fam.)                             xgboost  (67s, total 8.9 h)
+
+  [gkfold] seed 50 fold 3 (10 fam.)                             logreg   (2s, total 8.9 h)
+
+  [gkfold] seed 50 fold 3 (10 fam.)                             cnn1d    (36s, total 8.9 h)
+
+  [gkfold] seed 50 fold 4 (10 fam.)                             xgboost  (50s, total 8.9 h)
+
+  [gkfold] seed 50 fold 4 (10 fam.)                             logreg   (3s, total 8.9 h)
+
+  [gkfold] seed 50 fold 4 (10 fam.)                             cnn1d    (36s, total 8.9 h)
+
+
+══ E7 seed 51 | protocols ['gkfold'] | per-class training size {'xss': 100000, 'sql_injection': 100000, 'cmd_exec': 12443, 'path_traversal': 39178, 'benign': 100000}
+
+  [seen] seed 51 xgboost  (56s)
+
+  [seen] seed 51 logreg   (3s)
+
+  [seen] seed 51 cnn1d    (36s)
+
+  [gkfold] seed 51 fold 0 (11 fam.)                             xgboost  (92s, total 9.0 h)
+
+  [gkfold] seed 51 fold 0 (11 fam.)                             logreg   (2s, total 9.0 h)
+
+  [gkfold] seed 51 fold 0 (11 fam.)                             cnn1d    (32s, total 9.0 h)
+
+  [gkfold] seed 51 fold 1 (11 fam.)                             xgboost  (52s, total 9.0 h)
+
+  [gkfold] seed 51 fold 1 (11 fam.)                             logreg   (2s, total 9.0 h)
+
+  [gkfold] seed 51 fold 1 (11 fam.)                             cnn1d    (32s, total 9.0 h)
+
+  [gkfold] seed 51 fold 2 (10 fam.)                             xgboost  (76s, total 9.0 h)
+
+  [gkfold] seed 51 fold 2 (10 fam.)                             logreg   (3s, total 9.0 h)
+
+  [gkfold] seed 51 fold 2 (10 fam.)                             cnn1d    (24s, total 9.0 h)
+
+  [gkfold] seed 51 fold 3 (10 fam.)                             xgboost  (60s, total 9.1 h)
+
+  [gkfold] seed 51 fold 3 (10 fam.)                             logreg   (4s, total 9.1 h)
+
+  [gkfold] seed 51 fold 3 (10 fam.)                             cnn1d    (32s, total 9.1 h)
+
+  [gkfold] seed 51 fold 4 (10 fam.)                             xgboost  (62s, total 9.1 h)
+
+  [gkfold] seed 51 fold 4 (10 fam.)                             logreg   (3s, total 9.1 h)
+
+  [gkfold] seed 51 fold 4 (10 fam.)                             cnn1d    (28s, total 9.1 h)
+
+
+E7 per class, unseen (mean over families), %:
+protocol                    gkfold                  lofo               
+model                        cnn1d logreg xgboost  cnn1d logreg xgboost
+metric       label                                                     
+class_recall cmd_exec        98.61  94.03   95.11  98.42  94.10   95.41
+             path_traversal  99.36  92.40   98.98  98.53  92.48   98.96
+             sql_injection   99.02  98.16   99.19  99.15  98.44   99.25
+             xss             95.42  94.11   95.14  95.32  94.30   95.03
+detection    cmd_exec        99.23  95.21   96.86  99.04  95.31   97.05
+             path_traversal  99.41  92.43   99.05  98.58  92.50   99.05
+             sql_injection   99.83  98.20   99.30  99.89  98.48   99.33
+             xss             95.50  94.13   95.24  95.35  94.33   95.09
+
+E7 per class, unseen − seen (pp):
+protocol                    gkfold                 lofo               
+model                        cnn1d logreg xgboost cnn1d logreg xgboost
+metric       label                                                    
+class_recall cmd_exec        -0.72  -1.52   -3.69 -0.99  -1.45   -3.44
+             path_traversal  -0.57  -6.90   -0.91 -1.41  -6.85   -0.93
+             sql_injection   -0.95  -0.92   -0.76 -0.81  -0.62   -0.69
+             xss             -4.54  -5.48   -4.81 -4.64  -5.27   -4.92
+detection    cmd_exec        -0.32  -1.29   -2.24 -0.54  -1.18   -2.06
+             path_traversal  -0.54  -6.88   -0.86 -1.38  -6.83   -0.86
+             sql_injection   -0.15  -0.91   -0.66 -0.08  -0.61   -0.63
+             xss             -4.47  -5.46   -4.71 -4.62  -5.25   -4.85
+
+Ending Cell 28-----------------------------------------
+Executing Cell 29--------------------------------------
+Ending Cell 29-----------------------------------------
+Executing Cell 30--------------------------------------
+Results in results_v1.0/:
+  E1_corpus.csv                          0.4 KB
+  E1_overlap.csv                         3.1 KB
+  E1_overlap_summary.csv                 1.1 KB
+  E1_paired.csv                          3.7 KB
+  E1_runs.csv                           38.1 KB
+  E1_summary.csv                         7.4 KB
+  E2_overlap.csv                        13.2 KB
+  E2_paired.csv                         10.7 KB
+  E2_runs.csv                           51.3 KB
+  E2_summary.csv                        12.0 KB
+  E3_paired.csv                          5.7 KB
+  E3_runs.csv                           46.9 KB
+  E3_summary.csv                        20.7 KB
+  E4_paired.csv                          4.2 KB
+  E4_runs.csv                            9.6 KB
+  E4_summary.csv                        11.7 KB
+  E5S_runs.csv                         652.5 KB
+  E5S_site_folds_seed42.csv             10.7 KB
+  E5S_site_folds_seed43.csv             10.7 KB
+  E5S_site_folds_seed44.csv             10.7 KB
+  E5S_site_folds_seed45.csv             10.7 KB
+  E5S_site_folds_seed46.csv             10.7 KB
+  E5S_summary.csv                       16.4 KB
+  E5_runs.csv                           15.4 KB
+  E5_summary.csv                        19.8 KB
+  E6_paired.csv                          3.0 KB
+  E6_runs.csv                            9.2 KB
+  E7_class_summary.csv                   4.5 KB
+  E7_families.csv                        2.0 KB
+  E7_folds_seed42.csv                    1.2 KB
+  E7_folds_seed43.csv                    1.2 KB
+  E7_folds_seed44.csv                    1.2 KB
+  E7_folds_seed45.csv                    1.2 KB
+  E7_folds_seed46.csv                    1.2 KB
+  E7_folds_seed47.csv                    1.2 KB
+  E7_folds_seed48.csv                    1.2 KB
+  E7_folds_seed49.csv                    1.2 KB
+  E7_folds_seed50.csv                    1.2 KB
+  E7_folds_seed51.csv                    1.2 KB
+  E7_paired.csv                         83.1 KB
+  E7_runs.csv                          522.9 KB
+  E7_summary.csv                        86.8 KB
+  E7_train_family_counts_seen.csv        2.2 KB
+  hardware.json                          0.6 KB
+  resources_per_run.csv                 22.5 KB
+  resources_samples.csv               1803.9 KB
+
+Ending Cell 30-----------------------------------------

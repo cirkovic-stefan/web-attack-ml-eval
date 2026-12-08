@@ -1,0 +1,67 @@
+file,family,label,kind,rule,pl,n,share_of_class,holdout,crs_msg
+F01_cmd_exec_932150.csv,cmd_exec:932150,cmd_exec,rule,932150,1.0,4118,0.1892,True,Remote Command Execution: Direct Unix Command Execution
+F02_cmd_exec_932110.csv,cmd_exec:932110,cmd_exec,rule,932110,1.0,3351,0.154,True,Remote Command Execution: Windows Command Injection
+F03_cmd_exec_932115.csv,cmd_exec:932115,cmd_exec,rule,932115,1.0,3317,0.1524,True,Remote Command Execution: Windows Command Injection
+F04_cmd_exec_932160.csv,cmd_exec:932160,cmd_exec,rule,932160,1.0,2513,0.1155,True,Remote Command Execution: Unix Shell Code Found
+F05_cmd_exec_crs_nevidljiv.csv,cmd_exec:bez_pravila_gola_komanda,cmd_exec,crs_nevidljiv,,,2273,0.1044,True,
+F06_cmd_exec_konflikt.csv,cmd_exec:konflikt,cmd_exec,konflikt,,,1638,0.0753,False,
+F07_cmd_exec_932200.csv,cmd_exec:932200,cmd_exec,rule,932200,2.0,1587,0.0729,True,RCE Bypass Technique
+F08_cmd_exec_932105.csv,cmd_exec:932105,cmd_exec,rule,932105,1.0,1492,0.0685,True,Remote Command Execution: Unix Command Injection
+F09_cmd_exec_ostalo.csv,cmd_exec:ostalo,cmd_exec,ostalo,,,941,0.0432,False,
+F10_cmd_exec_crs_nevidljiv.csv,cmd_exec:bez_pravila_shell_operator,cmd_exec,crs_nevidljiv,,,536,0.0246,False,
+F11_path_traversal_930100.csv,path_traversal:930100,path_traversal,rule,930100,1.0,23714,0.3395,True,Path Traversal Attack (/../)
+F12_path_traversal_930110.csv,path_traversal:930110,path_traversal,rule,930110,1.0,17971,0.2573,True,Path Traversal Attack (/../)
+F13_path_traversal_930120.csv,path_traversal:930120,path_traversal,rule,930120,1.0,8449,0.121,True,OS File Access Attempt
+F14_path_traversal_crs_nevidljiv.csv,path_traversal:bez_pravila_apsolutna_putanja,path_traversal,crs_nevidljiv,,,8156,0.1168,True,
+F15_path_traversal_crs_nevidljiv.csv,path_traversal:bez_pravila_enkodovani_traversal,path_traversal,crs_nevidljiv,,,6765,0.0969,True,
+F16_path_traversal_konflikt.csv,path_traversal:konflikt,path_traversal,konflikt,,,4224,0.0605,False,
+F17_path_traversal_crs_nevidljiv.csv,path_traversal:bez_pravila_ostalo,path_traversal,crs_nevidljiv,,,346,0.005,False,
+F18_path_traversal_crs_nevidljiv.csv,path_traversal:bez_pravila_neobican_traversal,path_traversal,crs_nevidljiv,,,222,0.0032,False,
+F19_sql_injection_942190.csv,sql_injection:942190,sql_injection,rule,942190,1.0,112964,0.398,True,Detects MSSQL code execution and information gathering attempts
+F20_sql_injection_942160.csv,sql_injection:942160,sql_injection,rule,942160,1.0,18919,0.0667,True,Detects blind sqli tests using sleep() or benchmark()
+F21_sql_injection_942380.csv,sql_injection:942380,sql_injection,rule,942380,2.0,18829,0.0663,True,SQL Injection Attack
+F22_sql_injection_942140.csv,sql_injection:942140,sql_injection,rule,942140,1.0,17221,0.0607,True,SQL Injection Attack: Common DB Names Detected
+F23_sql_injection_942120.csv,sql_injection:942120,sql_injection,rule,942120,2.0,16875,0.0595,True,SQL Injection Attack: SQL Operator Detected
+F24_sql_injection_942110.csv,sql_injection:942110,sql_injection,rule,942110,2.0,14642,0.0516,True,SQL Injection Attack: Common Injection Testing Detected
+F25_sql_injection_942340.csv,sql_injection:942340,sql_injection,rule,942340,2.0,13315,0.0469,True,Detects basic SQL authentication bypass attempts 3/3
+F26_sql_injection_942210.csv,sql_injection:942210,sql_injection,rule,942210,2.0,12743,0.0449,True,Detects chained SQL injection attempts 1/2
+F27_sql_injection_942400.csv,sql_injection:942400,sql_injection,rule,942400,2.0,12299,0.0433,True,SQL Injection Attack
+F28_sql_injection_942330.csv,sql_injection:942330,sql_injection,rule,942330,2.0,10008,0.0353,True,Detects classic SQL injection probings 1/3
+F29_sql_injection_942350.csv,sql_injection:942350,sql_injection,rule,942350,1.0,9158,0.0323,True,Detects MySQL UDF injection and other data/structure manipulation attempts
+F30_sql_injection_942280.csv,sql_injection:942280,sql_injection,rule,942280,1.0,6031,0.0212,True,"Detects Postgres pg_sleep injection, waitfor delay attacks and database shutdown attempts"
+F31_sql_injection_942360.csv,sql_injection:942360,sql_injection,rule,942360,1.0,5392,0.019,True,Detects concatenated basic SQL injection and SQLLFI attempts
+F32_sql_injection_942370.csv,sql_injection:942370,sql_injection,rule,942370,2.0,4654,0.0164,True,Detects classic SQL injection probings 2/3
+F33_sql_injection_942390.csv,sql_injection:942390,sql_injection,rule,942390,2.0,3556,0.0125,True,SQL Injection Attack
+F34_sql_injection_942450.csv,sql_injection:942450,sql_injection,rule,942450,2.0,3037,0.0107,True,SQL Hex Encoding Identified
+F35_sql_injection_942240.csv,sql_injection:942240,sql_injection,rule,942240,1.0,1948,0.0069,True,Detects MySQL charset switch and MSSQL DoS attempts
+F36_sql_injection_942180.csv,sql_injection:942180,sql_injection,rule,942180,2.0,1096,0.0039,True,Detects basic SQL authentication bypass attempts 1/3
+F37_sql_injection_ostalo.csv,sql_injection:ostalo,sql_injection,ostalo,,,697,0.0025,False,
+F38_sql_injection_crs_nevidljiv.csv,sql_injection:bez_pravila_ostalo,sql_injection,crs_nevidljiv,,,419,0.0015,False,
+F39_sql_injection_konflikt.csv,sql_injection:konflikt,sql_injection,konflikt,,,29,0.0001,False,
+F40_sql_injection_libinjection.csv,sql_injection:libinjection,sql_injection,libinjection,,,10,0.0,False,
+F41_xss_941170.csv,xss:941170,xss,rule,941170,1.0,149904,0.2457,True,NoScript XSS InjectionChecker: Attribute Injection
+F42_xss_941120.csv,xss:941120,xss,rule,941120,1.0,110709,0.1814,True,XSS Filter - Category 2: Event Handler Vector
+F43_xss_941110.csv,xss:941110,xss,rule,941110,1.0,98396,0.1612,True,XSS Filter - Category 1: Script Tag Vector
+F44_xss_941210.csv,xss:941210,xss,rule,941210,1.0,55677,0.0912,True,IE XSS Filters - Attack Detected
+F45_xss_941160.csv,xss:941160,xss,rule,941160,1.0,43928,0.072,True,NoScript XSS InjectionChecker: HTML Injection
+F46_xss_941130.csv,xss:941130,xss,rule,941130,1.0,31557,0.0517,True,XSS Filter - Category 3: Attribute Vector
+F47_xss_941180.csv,xss:941180,xss,rule,941180,1.0,28742,0.0471,True,Node-Validator Blacklist Keywords
+F48_xss_941190.csv,xss:941190,xss,rule,941190,1.0,24191,0.0396,True,IE XSS Filters - Attack Detected
+F49_xss_941250.csv,xss:941250,xss,rule,941250,1.0,9539,0.0156,True,IE XSS Filters - Attack Detected
+F50_xss_941300.csv,xss:941300,xss,rule,941300,1.0,8559,0.014,True,IE XSS Filters - Attack Detected
+F51_xss_941290.csv,xss:941290,xss,rule,941290,1.0,7672,0.0126,True,IE XSS Filters - Attack Detected
+F52_xss_konflikt.csv,xss:konflikt,xss,konflikt,,,6000,0.0098,False,
+F53_xss_941140.csv,xss:941140,xss,rule,941140,1.0,5544,0.0091,True,XSS Filter - Category 4: Javascript URI Vector
+F54_xss_941280.csv,xss:941280,xss,rule,941280,1.0,5219,0.0086,True,IE XSS Filters - Attack Detected
+F55_xss_941320.csv,xss:941320,xss,rule,941320,2.0,4461,0.0073,True,Possible XSS Attack Detected - HTML Tag Handler
+F56_xss_crs_nevidljiv.csv,xss:bez_pravila_ton_sonda_hes,xss,crs_nevidljiv,,,4409,0.0072,True,
+F57_xss_941270.csv,xss:941270,xss,rule,941270,1.0,4324,0.0071,True,IE XSS Filters - Attack Detected
+F58_xss_941230.csv,xss:941230,xss,rule,941230,1.0,3188,0.0052,True,IE XSS Filters - Attack Detected
+F59_xss_941260.csv,xss:941260,xss,rule,941260,1.0,3164,0.0052,True,IE XSS Filters - Attack Detected
+F60_xss_941150.csv,xss:941150,xss,rule,941150,2.0,1338,0.0022,True,XSS Filter - Category 5: Disallowed HTML Attributes
+F61_xss_941220.csv,xss:941220,xss,rule,941220,1.0,1152,0.0019,True,IE XSS Filters - Attack Detected
+F62_xss_libinjection.csv,xss:libinjection,xss,libinjection,,,1068,0.0018,True,
+F63_xss_crs_nevidljiv.csv,xss:bez_pravila_utf7,xss,crs_nevidljiv,,,1045,0.0017,True,
+F64_xss_crs_nevidljiv.csv,xss:bez_pravila_ostalo,xss,crs_nevidljiv,,,335,0.0005,False,
+F65_xss_ostalo.csv,xss:ostalo,xss,ostalo,,,74,0.0001,False,
+F66_xss_crs_nevidljiv.csv,xss:bez_pravila_enkodovano,xss,crs_nevidljiv,,,39,0.0001,False,

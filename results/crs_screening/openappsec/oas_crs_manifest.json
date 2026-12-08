@@ -1,0 +1,30 @@
+{
+  "created": "2026-10-20T13:16:59",
+  "image": "owasp/modsecurity-crs:nginx@sha256:d5075e29201de332751b1a691186944ae0af1f4d9dda37275daa342d18117902",
+  "paranoia_levels": [
+    1
+  ],
+  "anomaly_inbound": 5,
+  "headers_mode": "original",
+  "dedup": false,
+  "limit": null,
+  "request": "full original request: method, raw path+query, Host, headers, body",
+  "n_requests": 1114166,
+  "n_benign": 1040242,
+  "n_attacks": 73924,
+  "label_counts": {
+    "benign": 1040242,
+    "xss": 41888,
+    "path_traversal": 28314,
+    "cmd_exec": 2468,
+    "sql_injection": 916,
+    "log4shell": 220,
+    "xxe": 70,
+    "shellshock": 48
+  },
+  "sha256": {
+    "oas_crs_report.xlsx": "e079dd22e9d85e738cfe3201322dcdb30a1071174aca290e3692eefaab816c71",
+    "oas_crs_summary.csv": "c94f5cbcd7173c15032dd8fe0fc2b62e48990088f7d8c0363bd8fb0cd91c65b1",
+    "oas_crs_decisions_pl1.parquet": "00456ab04def50e5f4f4e2b225291afe206155d68e532d2dfef97b4ba68a3f73"
+  }
+}

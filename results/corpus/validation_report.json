@@ -1,0 +1,67 @@
+[
+  {
+    "check": "OpenAppSec path_traversal present in D0",
+    "status": "PASS",
+    "detail": "28,314 records"
+  },
+  {
+    "check": "OpenAppSec path_traversal count in D0",
+    "status": "PASS",
+    "detail": "28,314 (expected 28,314)"
+  },
+  {
+    "check": "D0 total = v19 D0 + recovered traversal",
+    "status": "PASS",
+    "detail": "13,513,901 (expected 13,513,901)"
+  },
+  {
+    "check": "No non-target classes in any version",
+    "status": "PASS",
+    "detail": "log4shell/xxe/shellshock absent"
+  },
+  {
+    "check": "OpenAppSec not screened (D0 == D0S)",
+    "status": "PASS",
+    "detail": "D0 1,113,828 / D0S 1,113,828"
+  },
+  {
+    "check": "ToN-IoT benign excluded by CRS in D0S",
+    "status": "PASS",
+    "detail": "21 (expected 21)"
+  },
+  {
+    "check": "D2 \u2286 D1 (D2 built from D1)",
+    "status": "PASS",
+    "detail": "every D2 text exists in D1"
+  },
+  {
+    "check": "D2 has no exact duplicates",
+    "status": "PASS",
+    "detail": "0 duplicates"
+  },
+  {
+    "check": "path_traversal in D2 comes from OpenAppSec and repositories",
+    "status": "PASS",
+    "detail": "{'patt': 41583, 'openappsec': 28264}"
+  },
+  {
+    "check": "Common Crawl absent from D0\u2013D2",
+    "status": "PASS",
+    "detail": "source extension only"
+  },
+  {
+    "check": "D2-CC has no exact duplicates",
+    "status": "PASS",
+    "detail": "0 duplicates"
+  },
+  {
+    "check": "D2-CC = D2 + Common Crawl",
+    "status": "PASS",
+    "detail": "2,248,288 + 295,663 = 2,543,951"
+  },
+  {
+    "check": "D2-CC adds benign records only",
+    "status": "PASS",
+    "detail": "label check"
+  }
+]

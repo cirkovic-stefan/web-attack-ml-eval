@@ -1,0 +1,11 @@
+decision,lines,pct
+clean,10322003,99.5837
+clean_502,23811,0.2297
+protocol_only,16087,0.1552
+blocked_attack,2623,0.0253
+blocked_unlogged,302,0.0029
+scanner_ua,91,0.0009
+blocked_other,83,0.0008
+protocol_only_502,66,0.0006
+unparsable,54,0.0005
+proxy_error,32,0.0003

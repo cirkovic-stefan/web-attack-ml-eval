@@ -1,0 +1,23 @@
+{
+  "created": "2026-10-20T11:28:38",
+  "input_files": [
+    "commoncrawl_CC-MAIN-2026-39_seed42.parquet"
+  ],
+  "image": "owasp/modsecurity-crs:nginx@sha256:d5075e29201de332751b1a691186944ae0af1f4d9dda37275daa342d18117902",
+  "paranoia_level": 1,
+  "anomaly_inbound": 5,
+  "request": "GET, originalni target (putanja+query), Host=originalni domen",
+  "n_input": 457743,
+  "n_retained": 456042,
+  "n_excluded": 1701,
+  "n_with_rules": 0,
+  "decisions": {
+    "nijedno pravilo nije podudareno": 456042,
+    "blokirano, pravilo nije zabeleženo": 1701
+  },
+  "sha256": {
+    "commoncrawl_crs_pl1_clean.parquet": "e4852beb6d60db849e7b5cfa76950adb203fbdd01e46e3ee391368001ff7c288",
+    "commoncrawl_crs_pl1_excluded.parquet": "61b51600afab882d462f623b89ab7438c4c94f04d21544e12df849ee1595c3c5",
+    "commoncrawl_crs_pl1_decisions.parquet": "04c7a5da08e6781d574cae11c6c5aa42d95d41f9f794913a2f6793242bc11915"
+  }
+}

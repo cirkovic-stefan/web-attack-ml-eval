@@ -1,0 +1,6 @@
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.8
+scikit-learn>=1.3        # coverage.py (Figure 4b)
+pyarrow>=14              # reading parquet
+playwright>=1.40         # Figures 1 and 2 (HTML -> PNG/PDF); after install: python -m playwright install chromium

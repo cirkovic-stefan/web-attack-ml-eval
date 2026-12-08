@@ -1,0 +1,25 @@
+# ── Data are NOT distributed in this repository (see data/README.md) ──
+data/*
+!data/README.md
+
+# Superseded working versions kept locally only
+_archive/
+
+# Environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+smoke_data/
+smoke_results/
+
+# CRS runtime artefacts
+crs_audit/
+auditlog/
+*.audit.json
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

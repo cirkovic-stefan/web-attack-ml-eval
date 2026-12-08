@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or the published results, please cite the paper below."
+title: "WAFDataPipeline: code and results for 'A Reproducible Framework for Evaluating Data Quality and Generalization in Machine Learning-Based Web Attack Detection'"
+type: software
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/cirkovic-stefan/WAFDataPipeline"
+authors:
+  - family-names: "Ćirković"
+    given-names: "Stefan"
+  # TODO(authors): add co-authors and ORCID iDs
+# doi: TODO — add the Zenodo DOI after the archived release
+preferred-citation:
+  type: article
+  title: "A Reproducible Framework for Evaluating Data Quality and Generalization in Machine Learning-Based Web Attack Detection"
+  authors:
+    - family-names: "Ćirković"
+      given-names: "Stefan"
+  # TODO(authors): journal, year, volume, DOI

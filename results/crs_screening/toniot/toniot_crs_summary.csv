@@ -1,0 +1,2 @@
+PL,rows,distinct_requests,benign_rows,attack_rows,FPR_benign_rows,FPR_benign_distinct,recall_attack_rows,recall_attack_distinct,benign_rows_retained,unparseable,network_errors,nginx_rejections,blocked_rule_not_recorded
+1,2143,120,2143,0,0.00979934671021932,0.041666666666666664,,,2122,0,0,0,0

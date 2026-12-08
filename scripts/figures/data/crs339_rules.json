@@ -1,0 +1,534 @@
+{
+"930100": {
+"pl": 1,
+"msg": "Path Traversal Attack (/../)"
+},
+"930110": {
+"pl": 1,
+"msg": "Path Traversal Attack (/../)"
+},
+"930120": {
+"pl": 1,
+"msg": "OS File Access Attempt"
+},
+"930130": {
+"pl": 1,
+"msg": "Restricted File Access Attempt"
+},
+"931100": {
+"pl": 1,
+"msg": "Possible Remote File Inclusion (RFI) Attack: URL Parameter using IP Address"
+},
+"931110": {
+"pl": 1,
+"msg": "Possible Remote File Inclusion (RFI) Attack: Common RFI Vulnerable Parameter Name used w/URL Payload"
+},
+"931120": {
+"pl": 1,
+"msg": "Possible Remote File Inclusion (RFI) Attack: URL Payload Used w/Trailing Question Mark Character (?)"
+},
+"931130": {
+"pl": 2,
+"msg": "Possible Remote File Inclusion (RFI) Attack: Off-Domain Reference/Link"
+},
+"932100": {
+"pl": 1,
+"msg": "Remote Command Execution: Unix Command Injection"
+},
+"932105": {
+"pl": 1,
+"msg": "Remote Command Execution: Unix Command Injection"
+},
+"932110": {
+"pl": 1,
+"msg": "Remote Command Execution: Windows Command Injection"
+},
+"932115": {
+"pl": 1,
+"msg": "Remote Command Execution: Windows Command Injection"
+},
+"932120": {
+"pl": 1,
+"msg": "Remote Command Execution: Windows PowerShell Command Found"
+},
+"932130": {
+"pl": 1,
+"msg": "Remote Command Execution: Unix Shell Expression Found"
+},
+"932140": {
+"pl": 1,
+"msg": "Remote Command Execution: Windows FOR/IF Command Found"
+},
+"932150": {
+"pl": 1,
+"msg": "Remote Command Execution: Direct Unix Command Execution"
+},
+"932160": {
+"pl": 1,
+"msg": "Remote Command Execution: Unix Shell Code Found"
+},
+"932170": {
+"pl": 1,
+"msg": "Remote Command Execution: Shellshock (CVE-2014-6271)"
+},
+"932171": {
+"pl": 1,
+"msg": "Remote Command Execution: Shellshock (CVE-2014-6271)"
+},
+"932180": {
+"pl": 1,
+"msg": "Restricted File Upload Attempt"
+},
+"932200": {
+"pl": 2,
+"msg": "RCE Bypass Technique"
+},
+"932106": {
+"pl": 3,
+"msg": "Remote Command Execution: Unix Command Injection"
+},
+"932190": {
+"pl": 3,
+"msg": "Remote Command Execution: Wildcard bypass technique attempt"
+},
+"933100": {
+"pl": 1,
+"msg": "PHP Injection Attack: PHP Open Tag Found"
+},
+"933110": {
+"pl": 1,
+"msg": "PHP Injection Attack: PHP Script File Upload Found"
+},
+"933120": {
+"pl": 1,
+"msg": "PHP Injection Attack: Configuration Directive Found"
+},
+"933130": {
+"pl": 1,
+"msg": "PHP Injection Attack: Variables Found"
+},
+"933140": {
+"pl": 1,
+"msg": "PHP Injection Attack: I/O Stream Found"
+},
+"933200": {
+"pl": 1,
+"msg": "PHP Injection Attack: Wrapper scheme detected"
+},
+"933150": {
+"pl": 1,
+"msg": "PHP Injection Attack: High-Risk PHP Function Name Found"
+},
+"933160": {
+"pl": 1,
+"msg": "PHP Injection Attack: High-Risk PHP Function Call Found"
+},
+"933170": {
+"pl": 1,
+"msg": "PHP Injection Attack: Serialized Object Injection"
+},
+"933180": {
+"pl": 1,
+"msg": "PHP Injection Attack: Variable Function Call Found"
+},
+"933210": {
+"pl": 1,
+"msg": "PHP Injection Attack: Variable Function Call Found"
+},
+"933151": {
+"pl": 2,
+"msg": "PHP Injection Attack: Medium-Risk PHP Function Name Found"
+},
+"933131": {
+"pl": 3,
+"msg": "PHP Injection Attack: Variables Found"
+},
+"933161": {
+"pl": 3,
+"msg": "PHP Injection Attack: Low-Value PHP Function Call Found"
+},
+"933111": {
+"pl": 3,
+"msg": "PHP Injection Attack: PHP Script File Upload Found"
+},
+"933190": {
+"pl": 3,
+"msg": "PHP Injection Attack: PHP Closing Tag Found"
+},
+"934100": {
+"pl": 1,
+"msg": "Node.js Injection Attack"
+},
+"941100": {
+"pl": 1,
+"msg": "XSS Attack Detected via libinjection"
+},
+"941110": {
+"pl": 1,
+"msg": "XSS Filter - Category 1: Script Tag Vector"
+},
+"941120": {
+"pl": 1,
+"msg": "XSS Filter - Category 2: Event Handler Vector"
+},
+"941130": {
+"pl": 1,
+"msg": "XSS Filter - Category 3: Attribute Vector"
+},
+"941140": {
+"pl": 1,
+"msg": "XSS Filter - Category 4: Javascript URI Vector"
+},
+"941160": {
+"pl": 1,
+"msg": "NoScript XSS InjectionChecker: HTML Injection"
+},
+"941170": {
+"pl": 1,
+"msg": "NoScript XSS InjectionChecker: Attribute Injection"
+},
+"941180": {
+"pl": 1,
+"msg": "Node-Validator Blacklist Keywords"
+},
+"941190": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941200": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941210": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941220": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941230": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941240": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941250": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941260": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941270": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941280": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941290": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941300": {
+"pl": 1,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941310": {
+"pl": 1,
+"msg": "US-ASCII Malformed Encoding XSS Filter - Attack Detected"
+},
+"941350": {
+"pl": 1,
+"msg": "UTF-7 Encoding IE XSS - Attack Detected"
+},
+"941360": {
+"pl": 1,
+"msg": "JSFuck / Hieroglyphy obfuscation detected"
+},
+"941370": {
+"pl": 1,
+"msg": "JavaScript global variable found"
+},
+"941101": {
+"pl": 2,
+"msg": "XSS Attack Detected via libinjection"
+},
+"941150": {
+"pl": 2,
+"msg": "XSS Filter - Category 5: Disallowed HTML Attributes"
+},
+"941320": {
+"pl": 2,
+"msg": "Possible XSS Attack Detected - HTML Tag Handler"
+},
+"941330": {
+"pl": 2,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941340": {
+"pl": 2,
+"msg": "IE XSS Filters - Attack Detected"
+},
+"941380": {
+"pl": 2,
+"msg": "AngularJS client side template injection detected"
+},
+"942100": {
+"pl": 1,
+"msg": "SQL Injection Attack Detected via libinjection"
+},
+"942140": {
+"pl": 1,
+"msg": "SQL Injection Attack: Common DB Names Detected"
+},
+"942160": {
+"pl": 1,
+"msg": "Detects blind sqli tests using sleep() or benchmark()"
+},
+"942170": {
+"pl": 1,
+"msg": "Detects SQL benchmark and sleep injection attempts including conditional queries"
+},
+"942190": {
+"pl": 1,
+"msg": "Detects MSSQL code execution and information gathering attempts"
+},
+"942220": {
+"pl": 1,
+"msg": "Looking for integer overflow attacks, these are taken from skipfish, except 3.0.00738585072007e-308 is the \\\"magic number\\\" crash"
+},
+"942230": {
+"pl": 1,
+"msg": "Detects conditional SQL injection attempts"
+},
+"942240": {
+"pl": 1,
+"msg": "Detects MySQL charset switch and MSSQL DoS attempts"
+},
+"942250": {
+"pl": 1,
+"msg": "Detects MATCH AGAINST, MERGE and EXECUTE IMMEDIATE injections"
+},
+"942270": {
+"pl": 1,
+"msg": "Looking for basic sql injection. Common attack string for mysql, oracle and others"
+},
+"942280": {
+"pl": 1,
+"msg": "Detects Postgres pg_sleep injection, waitfor delay attacks and database shutdown attempts"
+},
+"942290": {
+"pl": 1,
+"msg": "Finds basic MongoDB SQL injection attempts"
+},
+"942320": {
+"pl": 1,
+"msg": "Detects MySQL and PostgreSQL stored procedure/function injections"
+},
+"942350": {
+"pl": 1,
+"msg": "Detects MySQL UDF injection and other data/structure manipulation attempts"
+},
+"942360": {
+"pl": 1,
+"msg": "Detects concatenated basic SQL injection and SQLLFI attempts"
+},
+"942500": {
+"pl": 1,
+"msg": "MySQL in-line comment detected"
+},
+"942110": {
+"pl": 2,
+"msg": "SQL Injection Attack: Common Injection Testing Detected"
+},
+"942120": {
+"pl": 2,
+"msg": "SQL Injection Attack: SQL Operator Detected"
+},
+"942130": {
+"pl": 2,
+"msg": "SQL Injection Attack: SQL Tautology Detected"
+},
+"942150": {
+"pl": 2,
+"msg": "SQL Injection Attack"
+},
+"942180": {
+"pl": 2,
+"msg": "Detects basic SQL authentication bypass attempts 1/3"
+},
+"942200": {
+"pl": 2,
+"msg": "Detects MySQL comment-/space-obfuscated injections and backtick termination"
+},
+"942210": {
+"pl": 2,
+"msg": "Detects chained SQL injection attempts 1/2"
+},
+"942260": {
+"pl": 2,
+"msg": "Detects basic SQL authentication bypass attempts 2/3"
+},
+"942300": {
+"pl": 2,
+"msg": "Detects MySQL comments, conditions and ch(a)r injections"
+},
+"942310": {
+"pl": 2,
+"msg": "Detects chained SQL injection attempts 2/2"
+},
+"942330": {
+"pl": 2,
+"msg": "Detects classic SQL injection probings 1/3"
+},
+"942340": {
+"pl": 2,
+"msg": "Detects basic SQL authentication bypass attempts 3/3"
+},
+"942361": {
+"pl": 2,
+"msg": "Detects basic SQL injection based on keyword alter or union"
+},
+"942370": {
+"pl": 2,
+"msg": "Detects classic SQL injection probings 2/3"
+},
+"942380": {
+"pl": 2,
+"msg": "SQL Injection Attack"
+},
+"942390": {
+"pl": 2,
+"msg": "SQL Injection Attack"
+},
+"942400": {
+"pl": 2,
+"msg": "SQL Injection Attack"
+},
+"942410": {
+"pl": 2,
+"msg": "SQL Injection Attack"
+},
+"942470": {
+"pl": 2,
+"msg": "SQL Injection Attack"
+},
+"942480": {
+"pl": 2,
+"msg": "SQL Injection Attack"
+},
+"942430": {
+"pl": 2,
+"msg": "Restricted SQL Character Anomaly Detection (args): # of special characters exceeded (12)"
+},
+"942440": {
+"pl": 2,
+"msg": "SQL Comment Sequence Detected"
+},
+"942450": {
+"pl": 2,
+"msg": "SQL Hex Encoding Identified"
+},
+"942510": {
+"pl": 2,
+"msg": "SQLi bypass attempt by ticks or backticks detected"
+},
+"942251": {
+"pl": 3,
+"msg": "Detects HAVING injections"
+},
+"942490": {
+"pl": 3,
+"msg": "Detects classic SQL injection probings 3/3"
+},
+"942420": {
+"pl": 3,
+"msg": "Restricted SQL Character Anomaly Detection (cookies): # of special characters exceeded (8)"
+},
+"942431": {
+"pl": 3,
+"msg": "Restricted SQL Character Anomaly Detection (args): # of special characters exceeded (6)"
+},
+"942460": {
+"pl": 3,
+"msg": "Meta-Character Anomaly Detection Alert - Repetitive Non-Word Characters"
+},
+"942101": {
+"pl": 3,
+"msg": "SQL Injection Attack Detected via libinjection"
+},
+"942511": {
+"pl": 3,
+"msg": "SQLi bypass attempt by ticks detected"
+},
+"942421": {
+"pl": 4,
+"msg": "Restricted SQL Character Anomaly Detection (cookies): # of special characters exceeded (3)"
+},
+"942432": {
+"pl": 4,
+"msg": "Restricted SQL Character Anomaly Detection (args): # of special characters exceeded (2)"
+},
+"943100": {
+"pl": 1,
+"msg": "Possible Session Fixation Attack: Setting Cookie Values in HTML"
+},
+"943110": {
+"pl": 1,
+"msg": "Possible Session Fixation Attack: SessionID Parameter Name with Off-Domain Referer"
+},
+"943120": {
+"pl": 1,
+"msg": "Possible Session Fixation Attack: SessionID Parameter Name with No Referer"
+},
+"944100": {
+"pl": 1,
+"msg": "Remote Command Execution: Suspicious Java class detected"
+},
+"944110": {
+"pl": 1,
+"msg": "Remote Command Execution: Java process spawn (CVE-2017-9805)"
+},
+"944120": {
+"pl": 1,
+"msg": "Remote Command Execution: Java serialization (CVE-2015-4852)"
+},
+"944130": {
+"pl": 1,
+"msg": "Suspicious Java class detected"
+},
+"944200": {
+"pl": 2,
+"msg": "Magic bytes Detected, probable java serialization in use"
+},
+"944210": {
+"pl": 2,
+"msg": "Magic bytes Detected Base64 Encoded, probable java serialization in use"
+},
+"944240": {
+"pl": 2,
+"msg": "Remote Command Execution: Java serialization (CVE-2015-4852)"
+},
+"944250": {
+"pl": 2,
+"msg": "Remote Command Execution: Suspicious Java method detected"
+},
+"944300": {
+"pl": 3,
+"msg": "Base64 encoded string matched suspicious keyword"
+},
+"949100": {
+"pl": 1,
+"msg": "Request Denied by IP Reputation Enforcement"
+},
+"949110": {
+"pl": 1,
+"msg": "Inbound Anomaly Score Exceeded (Total Score: %{TX.ANOMALY_SCORE})"
+}
+}

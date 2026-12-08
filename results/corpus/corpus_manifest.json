@@ -1,0 +1,276 @@
+{
+  "pipeline": "waf_pipeline_v1.0",
+  "created": "2026-10-21T15:17:28",
+  "files": {
+    "D0": {
+      "file": "waf_dataset_D0_raw.parquet",
+      "sha256": "66ea5654a0fff2db503428b297c31222a5ca6cd7de2597e6dce47a50d9286f83",
+      "bytes": 572300024,
+      "rows": 13513901,
+      "by_label": {
+        "benign": 11457760,
+        "xss": 1561312,
+        "sql_injection": 382896,
+        "path_traversal": 81448,
+        "cmd_exec": 30485
+      },
+      "by_source_label": {
+        "openappsec|benign": 1040242,
+        "openappsec|cmd_exec": 2468,
+        "openappsec|path_traversal": 28314,
+        "openappsec|sql_injection": 916,
+        "openappsec|xss": 41888,
+        "patt|benign": 50203,
+        "patt|cmd_exec": 28017,
+        "patt|path_traversal": 53134,
+        "patt|sql_injection": 23608,
+        "patt|xss": 61776,
+        "toniot|benign": 2163,
+        "toniot|sql_injection": 358372,
+        "toniot|xss": 1457648,
+        "zaker|benign": 10365152
+      }
+    },
+    "D0S": {
+      "file": "waf_dataset_D0S_screened.parquet",
+      "sha256": "e6729eee391d6750502ddd776ca1b10835b3c1cb12d036599b9cb0da1e9ee107",
+      "bytes": 570163253,
+      "rows": 13347527,
+      "by_label": {
+        "benign": 11454554,
+        "xss": 1470398,
+        "sql_injection": 310642,
+        "path_traversal": 81448,
+        "cmd_exec": 30485
+      },
+      "by_source_label": {
+        "openappsec|benign": 1040242,
+        "openappsec|cmd_exec": 2468,
+        "openappsec|path_traversal": 28314,
+        "openappsec|sql_injection": 916,
+        "openappsec|xss": 41888,
+        "patt|benign": 50203,
+        "patt|cmd_exec": 28017,
+        "patt|path_traversal": 53134,
+        "patt|sql_injection": 22960,
+        "patt|xss": 59615,
+        "toniot|benign": 2142,
+        "toniot|sql_injection": 286766,
+        "toniot|xss": 1368895,
+        "zaker|benign": 10361967
+      }
+    },
+    "D1": {
+      "file": "waf_dataset_D1_cleaned.parquet",
+      "sha256": "b24448fd127b4bf6b6f76f0b21cec1f1241ac529e30f4f0bfb86545aff1eaaea",
+      "bytes": 203505415,
+      "rows": 11414425,
+      "by_label": {
+        "benign": 10309195,
+        "xss": 682875,
+        "sql_injection": 310523,
+        "path_traversal": 81438,
+        "cmd_exec": 30394
+      },
+      "by_source_label": {
+        "openappsec|benign": 1034117,
+        "openappsec|cmd_exec": 2468,
+        "openappsec|path_traversal": 28314,
+        "openappsec|sql_injection": 916,
+        "openappsec|xss": 41888,
+        "patt|benign": 49230,
+        "patt|cmd_exec": 27926,
+        "patt|path_traversal": 53124,
+        "patt|sql_injection": 22841,
+        "patt|xss": 59519,
+        "toniot|benign": 2122,
+        "toniot|sql_injection": 286766,
+        "toniot|xss": 581468,
+        "zaker|benign": 9223726
+      }
+    },
+    "D2": {
+      "file": "waf_dataset_D2_deduped.parquet",
+      "sha256": "fbb7bbe2d5cf6d87f023b40943732791e2510ec17c0dcd554085c0e71a4bae8a",
+      "bytes": 112668881,
+      "rows": 2248288,
+      "by_label": {
+        "benign": 1262599,
+        "xss": 610234,
+        "sql_injection": 283842,
+        "path_traversal": 69847,
+        "cmd_exec": 21766
+      },
+      "by_source_label": {
+        "openappsec|benign": 721504,
+        "openappsec|cmd_exec": 2462,
+        "openappsec|path_traversal": 28264,
+        "openappsec|sql_injection": 902,
+        "openappsec|xss": 41744,
+        "patt|benign": 48911,
+        "patt|cmd_exec": 19304,
+        "patt|path_traversal": 41583,
+        "patt|sql_injection": 21883,
+        "patt|xss": 47633,
+        "toniot|benign": 104,
+        "toniot|sql_injection": 261057,
+        "toniot|xss": 520857,
+        "zaker|benign": 492080
+      }
+    },
+    "screening_decisions": {
+      "file": "screening_decisions.parquet",
+      "sha256": "4114ac8929677f819b2c3bdbcc3299bb35d854c9789afa8a3fb250d8877f8344",
+      "bytes": 300935,
+      "rows": 166374,
+      "by_label": {
+        "xss": 90914,
+        "sql_injection": 72254,
+        "benign": 3206
+      },
+      "by_source_label": {
+        "patt|sql_injection": 648,
+        "patt|xss": 2161,
+        "toniot|benign": 21,
+        "toniot|sql_injection": 71606,
+        "toniot|xss": 88753,
+        "zaker|benign": 3185
+      }
+    },
+    "D2CC": {
+      "file": "waf_dataset_D2CC.parquet",
+      "sha256": "fbe7f9c8883b6dabb568152f9a55ce4462399d6beaf3da4b7998ff9dff4de4bb",
+      "bytes": 119244477,
+      "rows": 2543951,
+      "by_label": {
+        "benign": 1558262,
+        "xss": 610234,
+        "sql_injection": 283842,
+        "path_traversal": 69847,
+        "cmd_exec": 21766
+      },
+      "by_source_label": {
+        "commoncrawl|benign": 295663,
+        "openappsec|benign": 721504,
+        "openappsec|cmd_exec": 2462,
+        "openappsec|path_traversal": 28264,
+        "openappsec|sql_injection": 902,
+        "openappsec|xss": 41744,
+        "patt|benign": 48911,
+        "patt|cmd_exec": 19304,
+        "patt|path_traversal": 41583,
+        "patt|sql_injection": 21883,
+        "patt|xss": 47633,
+        "toniot|benign": 104,
+        "toniot|sql_injection": 261057,
+        "toniot|xss": 520857,
+        "zaker|benign": 492080
+      }
+    }
+  },
+  "config": {
+    "MIN_TEXT_LENGTH": 3,
+    "MAX_TEXT_LENGTH": 512,
+    "MAX_TEXT_BYTES": 16384,
+    "dedup": "exact MD5 of normalized text (lower-case, collapsed whitespace), per source then cross-source",
+    "near_dedup_in_D2": false,
+    "nonlatin_filter": false,
+    "d2_built_from": "D1",
+    "toniot_attack_screen": "payload_only",
+    "zaker_screening": "OWASP CRS 3.3.9 / ModSecurity v3.0.14 (owasp/modsecurity-crs:nginx), PL1, anomaly 5, no exclusions",
+    "zaker_crs_dir": "Zaker_DATA/crs_full_PL1",
+    "source_priority": {
+      "openappsec": 3,
+      "toniot": 2,
+      "zaker": 2,
+      "patt": 1,
+      "commoncrawl": 0
+    },
+    "toniot_benign_crs_screening": true,
+    "openappsec_label_remap": {
+      "sql": "sql_injection",
+      "sqli": "sql_injection",
+      "xss": "xss",
+      "cross_site_scripting": "xss",
+      "path_traversal": "path_traversal",
+      "lfi": "path_traversal",
+      "rfi": "path_traversal",
+      "cmd": "cmd_exec",
+      "command_injection": "cmd_exec",
+      "traversal": "path_traversal",
+      "xxe": "xxe",
+      "log4shell": "log4shell",
+      "shellshock": "shellshock"
+    },
+    "d2cc": "D2 + Common Crawl (CRS PL1 screened, extract_query, exact dedup vs D2)"
+  },
+  "crs_screening_inputs": {
+    "toniot_benign_clean": {
+      "path": "OWASP_CRS_SCREENING/ToNIoT_screening/results1/crs_toniot_benign_pl1/toniot_benign_crs_pl1_clean.parquet",
+      "sha256": "13d7bd8836f7736f58e362cc451c13fec552489ca3874110e93b4bff1eb1a0f5",
+      "bytes": 10662,
+      "rows": 2122,
+      "distinct_kept_requests": 115
+    },
+    "commoncrawl_clean": {
+      "path": "OWASP_CRS_SCREENING/commoncrawl/crs_screening/commoncrawl_crs_pl1_clean.parquet",
+      "sha256": "e4852beb6d60db849e7b5cfa76950adb203fbdd01e46e3ee391368001ff7c288",
+      "bytes": 12873563
+    }
+  },
+  "audits": {
+    "toniot_benign_crs": {
+      "cleaned_loader_excluded": 21
+    },
+    "commoncrawl": {
+      "crs_clean_urls": 456042,
+      "removed_too_short_after_extraction": 2436,
+      "dedup_within_source": {
+        "original": 453606,
+        "after_md5": 296082,
+        "removed_md5": 157524,
+        "md5_groups": 30072,
+        "md5_conflicts": 0
+      },
+      "removed_already_in_d2": 419,
+      "added_to_d2": 295663
+    }
+  },
+  "environment": {
+    "python": "3.13.11",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.9+kali-amd64-x86_64-with-glibc2.42"
+  },
+  "zaker_crs_run": {
+    "image": "owasp/modsecurity-crs:nginx",
+    "image_digest": "[\"owasp/modsecurity-crs@sha256:d5075e29201de332751b1a691186944ae0af1f4d9dda37275daa342d18117902\"]",
+    "blocking_pl": 1,
+    "detection_pl": 1,
+    "anomaly_inbound": 5,
+    "accept_header": "*/*",
+    "host_header": "localhost",
+    "log": "/home/kali/Desktop/Validator/access.log",
+    "lines": 10365152,
+    "unparsable": 54,
+    "unique_requests": 6227449,
+    "decisions": {
+      "clean": 10322003,
+      "clean_502": 23811,
+      "protocol_only": 16087,
+      "blocked_attack": 2623,
+      "blocked_unlogged": 302,
+      "scanner_ua": 91,
+      "blocked_other": 83,
+      "protocol_only_502": 66,
+      "unparsable": 54,
+      "proxy_error": 32
+    },
+    "runtime_min": 32.0,
+    "agreement_pct": 61.436,
+    "cohen_kappa": 0.0005,
+    "old_rejected": 3998564,
+    "crs_attack": 2623,
+    "both": 2050
+  }
+}

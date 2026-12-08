@@ -1,0 +1,35 @@
+└─# sudo -E DOCKER_HOST=unix:///var/run/docker.sock $(which python) 4_crs_screen_commoncrawl.py --auto \
+     --data crs_screening/commoncrawl_crs_pl1_excluded.parquet \
+     --out-dir crs_screening/pravila_za_blokirane --keep-container
+Ulaz: 1,701 jedinstvenih URL-ova sa 451 domena (1 fajl(ova))
+Kontejner pokrenut (PL1, prag 5), čekam CRS ...
+✓ CRS spreman (benigni prolazi, XSS → 403)
+  1,701/1,701  (3430 req/s)
+Log: 5,118 linija | JSON audit zapisa: 1,699 | ModSecurity linija iz error loga: 1,700
+Pravila pronađena za 1,701 zapisa
+
+                          decision  retained  zapisa      udeo
+         blokirano pravilom napada     False    1694  99.5885%
+      blokirano pravilom protokola     False       5   0.2939%
+blokirano, pravilo nije zabeleženo     False       2   0.1176%
+                 UKUPNO isključeno     False    1701 100.0000%
+                   UKUPNO zadržano      True       0   0.0000%
+
+BLOKIRANO PO FAMILIJI:
+                               family  zapisa  domena  udeo_blokiranih
+            session fixation (943xxx)     960     187         0.564374
+               SQL injekcija (942xxx)     164      70         0.096414
+                         XSS (941xxx)     162      87         0.095238
+udaljeno izvršavanje komandi (932xxx)     135      45         0.079365
+      napad na HTTP protokol (921xxx)     127      29         0.074662
+        path traversal / LFI (930xxx)     114      22         0.067019
+               PHP injekcija (933xxx)      27      15         0.015873
+sprovođenje protokola (920xxx/911xxx)       5       5         0.002939
+         generička injekcija (934xxx)       2       1         0.001176
+                      ostalo (931120)       2       2         0.001176
+              pravilo nije zabeleženo       2       2         0.001176
+                      ostalo (931100)       1       1         0.000588
+
+✓ Prečišćeno: 0 / 1,701 → crs_screening/pravila_za_blokirane/commoncrawl_crs_pl1_clean.parquet
+✓ Izveštaj:   crs_screening/pravila_za_blokirane/commoncrawl_crs_pl1_report.xlsx   |  manifest: crs_screening/pravila_za_blokirane/commoncrawl_crs_pl1_manifest.json
+→ U notebook-u postavi: CC_GLOB = "crs_screening/pravila_za_blokirane/commoncrawl_crs_pl1_clean.parquet"

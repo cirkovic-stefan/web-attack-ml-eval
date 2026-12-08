@@ -1,0 +1,36 @@
+rule_id,category,message,lines
+920220,protocol,URL Encoding Abuse Attack Attempt,16657
+942100,sqli,SQL Injection Attack Detected via libinjection,1491
+941160,xss,NoScript XSS InjectionChecker: HTML Injection,678
+942190,sqli,Detects MSSQL code execution and information gathering attempts,575
+932100,rce,Remote Command Execution: Unix Command Injection,247
+933150,php,PHP Injection Attack: High-Risk PHP Function Name Found,220
+932150,rce,Remote Command Execution: Direct Unix Command Execution,212
+932115,rce,Remote Command Execution: Windows Command Injection,193
+933160,php,PHP Injection Attack: High-Risk PHP Function Call Found,119
+942160,sqli,Detects blind sqli tests using sleep() or benchmark(),94
+913100,scanner,Found User-Agent associated with security scanner,91
+933210,php,PHP Injection Attack: Variable Function Call Found,76
+942350,sqli,Detects MySQL UDF injection and other data/structure manipulation attempts,66
+942280,sqli,"Detects Postgres pg_sleep injection, waitfor delay attacks and database shutdown attempts",64
+920440,protocol,URL file extension is restricted by policy,64
+942360,sqli,Detects concatenated basic SQL injection and SQLLFI attempts,60
+942140,sqli,SQL Injection Attack: Common DB Names Detected,48
+932105,rce,Remote Command Execution: Unix Command Injection,42
+930130,lfi,Restricted File Access Attempt,42
+942170,sqli,Detects SQL benchmark and sleep injection attempts including conditional queries,26
+930110,lfi,Path Traversal Attack (/../),16
+942240,sqli,Detects MySQL charset switch and MSSQL DoS attempts,16
+920500,protocol,Attempt to access a backup or working file,16
+921190,protocol_attack,HTTP Splitting (CR/LF in request filename detected),11
+930120,lfi,OS File Access Attempt,9
+930100,lfi,Path Traversal Attack (/../),8
+941100,xss,XSS Attack Detected via libinjection,6
+932160,rce,Remote Command Execution: Unix Shell Code Found,3
+941110,xss,XSS Filter - Category 1: Script Tag Vector,3
+942270,sqli,"Looking for basic sql injection. Common attack string for mysql, oracle and others",3
+911100,method,Method is not allowed by policy,3
+941140,xss,XSS Filter - Category 4: Javascript URI Vector,3
+913120,scanner,Found request filename/argument associated with security scanner,1
+920270,protocol,Invalid character in request (null character),1
+921130,protocol_attack,HTTP Response Splitting Attack,1
