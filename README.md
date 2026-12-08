@@ -23,7 +23,6 @@ walkthrough of the corpus pipeline, the evaluation protocols E1–E7 and the mai
 <sub>Animation made with Claude. English narration: Kokoro TTS (Apache 2.0).</sub>
 
 ---
-
 ## Repository layout
 
 ```
