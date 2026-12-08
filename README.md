@@ -13,6 +13,16 @@ The corpora themselves are **not** redistributed (source licences and privacy, s
 rebuilds them from the original sources, and `results/corpus/SHA256SUMS.txt` lets you check that the rebuilt corpus
 is identical to the version used in the paper.
 
+## Video: the paper in a few minutes
+
+<!-- VIDEO-EMBED: replace this comment with the https://github.com/user-attachments/assets/... link
+     that GitHub creates when the video is uploaded through the web editor (see docs/media/README.md). -->
+
+▶ **[Watch the explainer video (English, with narration)](docs/media/WAF_paper_explainer_EN.mp4)** — an animated
+walkthrough of the corpus pipeline, the evaluation protocols E1–E7 and the main findings.
+
+<sub>Animation made with Claude. English narration: Kokoro TTS (Apache 2.0).</sub>
+
 ---
 
 ## Repository layout
