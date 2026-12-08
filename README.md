@@ -90,12 +90,6 @@ python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-**Check that the published results give the numbers in the paper** (no data needed):
-
-```bash
-python3 scripts/verify_paper_numbers.py          # add --verbose to list every check
-```
-
 **Regenerate the figures from the published results** (no data needed):
 
 ```bash
