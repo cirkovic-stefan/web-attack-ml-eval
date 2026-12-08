@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this code or the published results, please cite the paper below."
-title: "WAFDataPipeline: code and results for 'A Reproducible Framework for Evaluating Data Quality and Generalization in Machine Learning-Based Web Attack Detection'"
+title: "web-attack-ml-eval: code and results for 'A Reproducible Framework for Evaluating Data Quality and Generalization in Machine Learning-Based Web Attack Detection'"
 type: software
 version: "1.0"
 license: MIT
-repository-code: "https://github.com/cirkovic-stefan/WAFDataPipeline"
+repository-code: "https://github.com/cirkovic-stefan/web-attack-ml-eval"
 authors:
   - family-names: "Ćirković"
     given-names: "Stefan"

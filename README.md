@@ -1,4 +1,4 @@
-# WAFDataPipeline
+# web-attack-ml-eval
 
 Code, evaluation protocols and results for the paper
 
