@@ -23,3 +23,6 @@ auditlog/
 .DS_Store
 .idea/
 .vscode/
+
+# Compressed copy of the explainer video, only for uploading through the GitHub web editor
+docs/media/*_small.mp4
