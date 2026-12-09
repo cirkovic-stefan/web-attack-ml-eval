@@ -72,6 +72,6 @@ E7 averages and Table 13) from `results/` and compares them at the printed preci
 - E5S content-overlap numbers (269 CNN inputs, Section 5.3) are written by the E5S cell of the repository notebook
   to `E5S_overlap.csv`; the executed paper notebook (`notebooks/executed/`) has the cell without this read-only
   check, so that file is not among the published results.
-- Figures 1–2 are rendered from HTML with Playwright/Chromium; `results/figures_paper/` holds Figures 3–7. They
-  were rendered with the fallback font if *Inter* is not installed, so they can differ in typography from the
-  paper.
+- Figures 1–2 (`fig1_pipeline_overview.png`, `fig2_corpus_versions.png` in `results/figures_paper/`) are the
+  final illustrated versions. `scripts/figures/` can also render them from HTML with Playwright/Chromium; without
+  the *Inter* font installed that render uses a fallback font, so its typography can differ from the paper.

@@ -13,6 +13,17 @@ The corpora themselves are **not** redistributed (source licences and privacy, s
 rebuilds them from the original sources, and `results/corpus/SHA256SUMS.txt` lets you check that the rebuilt corpus
 is identical to the version used in the paper.
 
+## Overview
+
+![Overview of the framework: sources, CRS label checking, corpus versions and evaluation protocols E1–E7](results/figures_paper/fig1_pipeline_overview.png)
+
+<sub>**Figure 1.** Sources, CRS label checking, the versioned corpus and the evaluation protocols E1–E7.</sub>
+
+![Corpus versions D0 → D0S → D1 → D2 → D2-CC with record counts](results/figures_paper/fig2_corpus_versions.png)
+
+<sub>**Figure 2.** Corpus versions. Each version is frozen (Parquet + SHA-256 manifest) and differs from the
+previous one by a single operation.</sub>
+
 ## Video: the paper in a few minutes
 
 https://github.com/user-attachments/assets/6706703b-c1b4-4e1a-abc6-9460fb6b109c
@@ -45,7 +56,7 @@ walkthrough of the corpus pipeline, the evaluation protocols E1–E7 and the mai
 │   ├── e5s/                            # recording → site mapping (Table S14), CC ↔ OpenAppSec overlap
 │   ├── e7/                             # index of the CRS-defined groups
 │   ├── maps/                           # hash-key maps: E7 group per attack record, web site per OpenAppSec record
-│   ├── figures_paper/                  # Figures 3–7 regenerated from results/ (Figures 1–2: run scripts/figures)
+│   ├── figures_paper/                  # Figures 1–2 (overview) and Figures 3–7 regenerated from results/
 │   └── figures_audit/                  # figures of the corpus audits
 ├── data/                               # NOT in git — raw sources, CRS outputs, built corpora (see data/README.md)
 ├── docs/
