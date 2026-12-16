@@ -31,7 +31,7 @@ https://github.com/user-attachments/assets/6706703b-c1b4-4e1a-abc6-9460fb6b109c
 ▶ **[Watch the explainer video (English, with narration)](docs/media/WAF_paper_explainer_EN.mp4)** — an animated
 walkthrough of the corpus pipeline, the evaluation protocols E1–E7 and the main findings.
 
-<sub>Animation made with Claude. English narration: Kokoro TTS (Apache 2.0).</sub>
+<sub>English narration: Kokoro TTS (Apache 2.0).</sub>
 
 ---
 ## Repository layout
