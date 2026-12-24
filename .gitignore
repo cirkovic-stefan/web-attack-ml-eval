@@ -1,4 +1,4 @@
-# ── Data are NOT distributed in this repository (see data/README.md) ──
+# ── Local data folder (corpus is on Zenodo; see data/README.md) ──
 data/*
 !data/README.md
 

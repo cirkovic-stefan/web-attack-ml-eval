@@ -9,9 +9,9 @@ sources (D0 → D0S → D1 → D2, plus the D2-CC extension), the OWASP CRS scri
 screening, the notebook that runs experiments E1–E7 with three classifiers (XGBoost, logistic regression, 1D CNN),
 every result file reported in the paper, and the scripts that regenerate all figures.
 
-The corpora themselves are **not** redistributed (source licences and privacy, see [Data](#data)). The pipeline
-rebuilds them from the original sources, and `results/corpus/SHA256SUMS.txt` lets you check that the rebuilt corpus
-is identical to the version used in the paper.
+The complete corpus (versions D0–D2-CC, with the CRS group map and the OpenAppSec site map) is openly available on
+Zenodo: **[https://doi.org/10.5281/zenodo.25126752](https://doi.org/10.5281/zenodo.25126752)** (see [Data](#data)). The pipeline also rebuilds it from the original sources, and
+`results/corpus/SHA256SUMS.txt` lets you check that a rebuilt corpus is identical to the published version.
 
 ## Overview
 
@@ -28,7 +28,7 @@ previous one by a single operation.</sub>
 
 https://github.com/user-attachments/assets/6706703b-c1b4-4e1a-abc6-9460fb6b109c
 
-▶ **[Watch the explainer video (English, with narration)](docs/media/WAF_paper_explainer_EN.mp4)** — an animated
+▶ **[Watch the explainer video (English, with narration)](docs/media/WAF_paper_explainer_voice_EN.mp4)** — an animated
 walkthrough of the corpus pipeline, the evaluation protocols E1–E7 and the main findings.
 
 <sub>English narration: Kokoro TTS (Apache 2.0).</sub>
@@ -58,7 +58,7 @@ walkthrough of the corpus pipeline, the evaluation protocols E1–E7 and the mai
 │   ├── maps/                           # hash-key maps: E7 group per attack record, web site per OpenAppSec record
 │   ├── figures_paper/                  # Figures 1–2 (overview) and Figures 3–7 regenerated from results/
 │   └── figures_audit/                  # figures of the corpus audits
-├── data/                               # NOT in git — raw sources, CRS outputs, built corpora (see data/README.md)
+├── data/                               # local working folder (not in git) — raw sources, CRS outputs, built corpora
 ├── docs/
 │   ├── REPRODUCIBILITY.md              # step-by-step commands, from raw sources to tables and figures
 │   ├── DATA_SOURCES.md                 # where to obtain each of the ten sources and where to put it
@@ -123,10 +123,10 @@ OpenAppSec WAF Comparison Project, five payload repositories (PayloadsAllTheThin
 OS_Command_Payload_List, command-injection-payload-list) with IMDb reviews, and Common Crawl (D2-CC only).
 They have to be obtained from their publishers; see [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
-The processed corpora D0–D2-CC are not distributed without restriction until source licences and privacy
-requirements are checked, because some original requests contain strings resembling personal or access data.
-The maps in `results/maps/` contain only MD5 keys of the normalized text, CRS rule IDs and web-site names, no
-request text.
+The complete corpus — D0, D0S, D1, D2 and D2-CC, the CRS family map and the OpenAppSec site map — is openly
+available on Zenodo: **[https://doi.org/10.5281/zenodo.25126752](https://doi.org/10.5281/zenodo.25126752)**. Licence: CC BY-NC 4.0 (OpenAppSec attack records: GPL-3.0, following the
+upstream payload collection); users also follow the terms of the original datasets. The copies of the maps in
+`results/maps/` contain only MD5 keys of the normalized text, CRS rule IDs and web-site names.
 
 ## OWASP CRS
 
@@ -152,5 +152,6 @@ See [CITATION.cff](CITATION.cff). The DOI will be added when the archived releas
 
 ## Licence
 
-Code: MIT ([LICENSE](LICENSE)). Result files and documentation: CC BY 4.0. Third-party data keep their own licences.
+Code: MIT ([LICENSE](LICENSE)). Result files and documentation: CC BY 4.0. Corpus on Zenodo: CC BY-NC 4.0 (OpenAppSec attack records:
+GPL-3.0). Third-party sources keep their own licences.
 The Lucide icons in `scripts/figures/icons/` are under the ISC licence.

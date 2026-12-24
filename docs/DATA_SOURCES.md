@@ -1,6 +1,6 @@
 # Data sources
 
-Ten public sources in five groups (paper, Table 2). None of them is redistributed here; download them from the
+Ten public sources in five groups (paper, Table 2). The raw sources are not copied into this repository; download them from the
 publisher, respect their licences, and place them as shown. Folder names are the defaults used by the notebooks
 and scripts (`data/` is ignored by git).
 
@@ -24,16 +24,15 @@ other raw inputs.
 Three of the lists were compiled by the authors from the public repositories and are part of the payload
 repository group: `xss/xss_payloads_stefan_rad.txt`, `sql_injection/sqli_clean_le300_stefan_rad.txt` and
 `command_injection/command_injection_payloads_stefan_rad_novi.txt`. Like the other lists they stay in
-`data/raw/payload_repos/` (not redistributed here); their SHA-256 is in `results/corpus/raw_sources_SHA256SUMS.txt`.
+`data/raw/payload_repos/`; their SHA-256 is in `results/corpus/raw_sources_SHA256SUMS.txt`.
 
 ```bash
 (cd data/raw && sha256sum -c ../../results/corpus/raw_sources_SHA256SUMS.txt)
 ```
 
-## Licences and privacy
+## Licences
 
-- Check the licence of each source before redistributing anything derived from it.
-- Some original requests (Zaker, OpenAppSec, Common Crawl) contain strings that look like personal data,
-  tokens or session identifiers. For that reason the processed corpora D0–D2-CC are not published without
-  restriction; this repository publishes only hash-key maps, rule IDs, web-site names and aggregate results.
+- The processed corpus (D0–D2-CC with both maps) is openly available on Zenodo (https://doi.org/10.5281/zenodo.25126752) under CC BY-NC 4.0;
+  OpenAppSec attack records are under GPL-3.0, following the upstream payload collection.
+- Users of the corpus or of the raw sources also follow the terms of each original dataset.
 - The SHA-256 manifest `results/corpus/SHA256SUMS.txt` lets you check that a rebuilt corpus matches the paper.

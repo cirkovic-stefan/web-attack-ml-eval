@@ -1,6 +1,7 @@
-# `data/` — not distributed
+# `data/` — local working folder
 
-Everything in this folder except this file is ignored by git. Obtain the sources as described in
+Everything in this folder except this file is ignored by git. The finished corpus can be downloaded from
+Zenodo (https://doi.org/10.5281/zenodo.25126752); to rebuild it, obtain the sources as described in
 [`docs/DATA_SOURCES.md`](../docs/DATA_SOURCES.md) and build the rest with the steps in
 [`docs/REPRODUCIBILITY.md`](../docs/REPRODUCIBILITY.md).
 
