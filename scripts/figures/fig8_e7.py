@@ -78,7 +78,7 @@ for t,k in zip(axs[0].get_yticklabels(),labels):
 axs[0].set_ylim(y-.4,-.6)
 from matplotlib.lines import Line2D
 h=[Line2D([],[],ls="",marker="o",mfc="white",mec="#64748b",ms=4,label="group seen in training (other half)"),
-   Line2D([],[],ls="",marker="o",color=MC["xgboost"],ms=4,label="group left out (LoFO, mean of 5 seeds)"),
+   Line2D([],[],ls="",marker="o",color=MC["xgboost"],ms=4,label="group left out (LOFO, mean of 5 seeds)"),
    Line2D([],[],ls="",marker="o",color=BAD,ms=4,label="left out, ≥ 5% missed")]
 fig.legend(handles=h,loc="lower center",ncol=3,bbox_to_anchor=(0.55,0.025),fontsize=6.6)
-save(fig,"fig7_e7")
+save(fig,"fig8_e7")

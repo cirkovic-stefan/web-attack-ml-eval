@@ -27,8 +27,8 @@ ax.text(.5,900,"test from training sources",ha="center",fontsize=7,color=MUT,fon
 ax.text(3,900,"test on unseen source (OpenAppSec)",ha="center",fontsize=7,color="#9a5b00",fontweight="semibold")
 def chip(x,y,t,c): ax.text(x,y,t,ha="center",va="center",fontsize=7.4,fontweight="bold",color="white",zorder=6,bbox=dict(boxstyle="round,pad=.3",fc=c,ec="none"))
 chip(1.5,300,f"×{means[2]/means[1]:.0f}",BAD); chip(2.5,300,f"÷{means[2]/means[3]:.0f}",GOOD); chip(3.5,300,f"÷{means[3]/means[4]:.0f}",GOOD)
-ax.legend(loc="upper center",bbox_to_anchor=(.5,-.16),ncol=3,fontsize=7,handlelength=1)
-ax.set_title("(a) Same models, different evaluation protocols")
+fig.legend(*ax.get_legend_handles_labels(),loc="lower center",bbox_to_anchor=(.5,.9),ncol=3,fontsize=7,handlelength=1)
+sublabel(ax,"a")
 # (b) coverage vs FPR
 cv=np.load(OUT / "coverage.npz" if (OUT / "coverage.npz").exists() else STATIC / "coverage.npz")
 nn=[np.mean(cv["da"]<cv["d2"])*100,np.mean(cv["da"]<cv["d2cc"])*100]
@@ -40,5 +40,5 @@ for b,v in list(zip(b1,nn))+list(zip(b2,fp)): ax2.text(b.get_x()+b.get_width()/2
 ax2.set_xticks(x); ax2.set_xticklabels(["D2","D2-CC"],fontweight="bold",color=INK); ax2.set_ylim(0,58)
 ax2.set_ylabel("Share of OpenAppSec benign requests, %"); ax2.grid(axis="x",visible=False)
 ax2.legend(loc="upper right",fontsize=6.8)
-ax2.set_title("(b) Why Common Crawl helps: coverage")
+sublabel(ax2,"b")
 save(fig,"fig4_transfer"); print(means,nn,fp)

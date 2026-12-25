@@ -49,7 +49,7 @@ walkthrough of the corpus pipeline, the evaluation protocols E1–E7 and the mai
 │   ├── crs/                            # OWASP CRS 3.3.9 screening, replay and measurement (Section 3, S1–S5)
 │   ├── e5s/                            # OpenAppSec recordings → web sites; Common Crawl ↔ OpenAppSec overlap
 │   ├── e7/                             # CRS PL4 replay of attacks and assignment of CRS-defined groups
-│   └── figures/                        # one script per figure of the paper (Figures 1–7)
+│   └── figures/                        # figure scripts of the paper (Figures 1–8)
 ├── results/
 │   ├── experiments/                    # E1–E7 per-run and summary CSVs (source of Tables 8–13, S12, S13)
 │   ├── corpus/                         # SHA-256 manifests, record reconciliation, validation report (Table 6, S6)
@@ -57,7 +57,7 @@ walkthrough of the corpus pipeline, the evaluation protocols E1–E7 and the mai
 │   ├── e5s/                            # recording → site mapping (Table S14), CC ↔ OpenAppSec overlap
 │   ├── e7/                             # index of the CRS-defined groups
 │   ├── maps/                           # hash-key maps: E7 group per attack record, web site per OpenAppSec record
-│   ├── figures_paper/                  # Figures 1–2 (overview) and Figures 3–7 regenerated from results/
+│   ├── figures_paper/                  # Figures 1–2 (overview) and Figures 3–8 regenerated from results/
 │   └── figures_audit/                  # figures of the corpus audits
 ├── data/                               # local working folder (not in git) — raw sources, CRS outputs, built corpora
 ├── docs/

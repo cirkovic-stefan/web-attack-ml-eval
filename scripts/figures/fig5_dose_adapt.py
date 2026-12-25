@@ -11,8 +11,9 @@ for m in MODELS:
 ax.set_xlim(-3,54); ax.set_ylim(0,56); ax.set_xticks([0,10,30,50]); ax.set_xticklabels(["0","10k","30k","50k"])
 ax.set_xlabel("K: Common Crawl records\n(fixed benign budget 100k)",fontsize=7.4,color=MUT)
 ax.set_ylabel("Benign FPR on OpenAppSec, %")
-ax.set_title("(a) E4: diverse benign data,\nno target data")
-ax.text(30,24,"attack detection\nstays ≥ 98.6%",fontsize=6.8,color=MUT,ha="center")
+det_min=np.floor(e4.groupby(["model","dose"]).attack_detection.mean().min()*1000)/10   # lowest mean detection, rounded down
+ax.text(30,24,f"attack detection\nstays ≥ {det_min:.1f}%",fontsize=6.8,color=MUT,ha="center")
+sublabel(ax,"a")
 meth=[("retrain K=0","No adaptation"),("retrain K=100","Retrain, K = 100"),("retrain K=1000","Retrain, K = 1,000"),
       ("retrain K=10000","Retrain, K = 10,000"),("threshold FPR=0.01","Threshold, target 1%"),("threshold FPR=0.001","Threshold, target 0.1%")]
 ys=np.arange(len(meth))[::-1]
@@ -33,8 +34,8 @@ axf.set_xlabel("Benign FPR (lower = better)",fontsize=7.4,color=MUT)
 axd.set_xlim(45,102); axd.set_xticks([50,75,100]); axd.set_xticklabels(["50%","75%","100%"]); axd.grid(axis="y",visible=False)
 plt.setp(axd.get_yticklabels(),visible=False)
 axd.set_xlabel("Detection (higher = better)",fontsize=7.4,color=MUT)
-axf.set_title("(b) E5: K target benign requests\nvs. moving the threshold",loc="left",x=-.75)
+sublabel([axf,axd],"b")
 axf.axhline(1.5,color="#cbd5e1",lw=.6); axd.axhline(1.5,color="#cbd5e1",lw=.6)
 from matplotlib.lines import Line2D
-fig.legend(handles=[Line2D([],[],marker="o",ls="",ms=4.5,color=MC[m],label=MN[m]) for m in MODELS],loc="lower center",ncol=3,bbox_to_anchor=(.5,-.17),fontsize=7)
+fig.legend(handles=[Line2D([],[],marker="o",ls="",ms=4.5,color=MC[m],label=MN[m]) for m in MODELS],loc="lower center",ncol=3,bbox_to_anchor=(.5,.9),fontsize=7)
 save(fig,"fig5_dose_adapt")

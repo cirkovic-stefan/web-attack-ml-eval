@@ -17,6 +17,6 @@ else
 fi
 python3 fig4_transfer.py
 python3 fig5_dose_adapt.py
-python3 fig6_e5s.py
-python3 fig7_e7.py
+python3 fig6_e5s.py        # Figures 6 and 7
+python3 fig8_e7.py
 echo "✓ done: $(ls "$WAF_OUT" | tr '\n' ' ')"

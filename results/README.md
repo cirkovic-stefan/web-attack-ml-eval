@@ -16,6 +16,6 @@ python3 scripts/verify_paper_numbers.py --verbose
 | `e7/` | Index of the 52 CRS-defined groups | `scripts/e7/` |
 | `maps/` | `crs_families_D2CC_PL4.parquet` (E7 group per attack record) and `oas_sites.parquet` (web site per OpenAppSec record), keyed by MD5 of the normalized text | `scripts/e7/`, `scripts/e5s/` |
 | `figures_audit/` | Figures of the corpus audits (not in the paper) | `notebooks/02` |
-| `figures_paper/` | Figures 1–7 of the paper (created by `scripts/figures/run_all.sh`) | `scripts/figures/` |
+| `figures_paper/` | Figures 1–8 of the paper (created by `scripts/figures/run_all.sh`) | `scripts/figures/` |
 
 Which file gives which table or figure: [`docs/EXPERIMENTS.md`](../docs/EXPERIMENTS.md).
