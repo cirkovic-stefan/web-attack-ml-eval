@@ -85,6 +85,10 @@ Run `notebooks/02_corpus_audits.ipynb`. It writes `data/processed/E4_nonlatin/wa
 python3 scripts/e5s/10_oas_sites.py --oas-dir data/raw/openappsec/Legitimate \
         --data data/processed/waf_dataset_D2CC.parquet --out results/maps/oas_sites.parquet
 
+# E5S: adaptation ↔ evaluation content overlap on three levels (no training; writes E5S_overlap.csv)
+python3 scripts/e5s/12_e5s_content_overlap.py --data data/processed/waf_dataset_D2_deduped.parquet \
+        --sites results/maps/oas_sites.parquet --results results/experiments
+
 # Common Crawl ↔ OpenAppSec content and domain overlap (Section 4.3)
 python3 scripts/e5s/11_cc_oas_overlap.py --data data/processed/waf_dataset_D2CC.parquet \
         --cc-urls data/crs/commoncrawl/commoncrawl_crs_pl1_clean.parquet \

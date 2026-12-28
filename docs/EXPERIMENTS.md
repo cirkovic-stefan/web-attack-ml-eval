@@ -33,6 +33,7 @@ test set (number of seeds up/down, exact Wilcoxon signed-rank p).
 | Table 11, S12, Fig. 5b | E5 adaptation vs. threshold | § E5 (+ CNN-fix cell) | `E5_summary.csv`, `E5_runs.csv` |
 | Table 12, Fig. 6 | E5S site-disjoint adaptation | § E5S | `E5S_summary.csv`, `E5S_runs.csv`, `E5S_site_folds_seed4*.csv` |
 | Table S14 | OpenAppSec recordings merged into sites | `scripts/e5s/10_oas_sites.py` | `results/e5s/oas_sites_recording_to_site.csv`, `oas_sites_per_site.csv` |
+| Section 5.3 | E5S adaptation ↔ evaluation content overlap (3 levels) | `scripts/e5s/12_e5s_content_overlap.py` | `E5S_overlap.csv` |
 | Section 4.3 | Common Crawl ↔ OpenAppSec overlap | `scripts/e5s/11_cc_oas_overlap.py` | `results/e5s/cc_oas_overlap_summary.txt` |
 | Section 6.7 | E6 non-Latin sensitivity | `02_corpus_audits` + § E6 | `E6_runs.csv`, `E6_paired.csv`, `results/corpus/nonlatin_sensitivity.csv` |
 | Section 4.5 | 46 + 6 CRS-defined groups | `scripts/e7/9_crs_families.py` | `results/e7/crs_families_index.csv`, `results/maps/crs_families_D2CC_PL4.parquet` |
@@ -69,9 +70,11 @@ E7 averages and Table 13) from `results/` and compares them at the printed preci
 - **Common Crawl sampling**: `commoncrawl_CC-MAIN-2026-39_seed42.parquet` (457,743 URLs with parameters,
   CC-MAIN-2026-39, seed 42) is the input of the CC screening; the script that drew this sample from the
   Common Crawl index is not in this folder.
-- E5S content-overlap numbers (269 CNN inputs, Section 5.3) are written by the E5S cell of the repository notebook
-  to `E5S_overlap.csv`; the executed paper notebook (`notebooks/executed/`) has the cell without this read-only
-  check, so that file is not among the published results.
+- E5S content overlap: the executed paper notebook (`notebooks/executed/`) has the E5S cell without the read-only
+  overlap check, so the paper runs did not write `E5S_overlap.csv`. `scripts/e5s/12_e5s_content_overlap.py` rebuilds
+  the same site folds and adaptation/evaluation index sets without training (checked against
+  `E5S_site_folds_seed*.csv` and `n_eval` in `E5S_runs.csv`) and writes the file. The 269 records in Section 5.3
+  are OpenAppSec benign records that share their CNN input (first 512 bytes) with another record (corpus-wide upper bound).
 - Figures 1–2 (`fig1_pipeline_overview.png`, `fig2_corpus_versions.png` in `results/figures_paper/`) are the
   final illustrated versions. `scripts/figures/` can also render them from HTML with Playwright/Chromium; without
   the *Inter* font installed that render uses a fallback font, so its typography can differ from the paper.

@@ -11,6 +11,8 @@ Run them in this order (Jupyter's working directory must be `notebooks/`; all pa
 `03_evaluation_E1_E7.ipynb` is saved **without outputs**. Its code is the code of the paper run; the only
 differences are the default paths (repository layout) and the E5S cell, which additionally writes
 `E5S_overlap.csv` / `E5S_variability.csv` (read-only checks that do not change any model result).
+The paper runs did not include these checks; `E5S_overlap.csv` in `results/experiments/` was written afterwards by
+`scripts/e5s/12_e5s_content_overlap.py`, which rebuilds the same index sets without training.
 
 ## `executed/` — what was actually run for the paper
 
