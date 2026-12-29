@@ -49,7 +49,8 @@ walkthrough of the corpus pipeline, the evaluation protocols E1–E7 and the mai
 │   ├── crs/                            # OWASP CRS 3.3.9 screening, replay and measurement (Section 3, S1–S5)
 │   ├── e5s/                            # OpenAppSec recordings → web sites; Common Crawl ↔ OpenAppSec overlap
 │   ├── e7/                             # CRS PL4 replay of attacks and assignment of CRS-defined groups
-│   └── figures/                        # figure scripts of the paper (Figures 1–8)
+│   ├── figures/                        # Figures 1–2; run_all.sh also calls figures_v2
+│   └── figures_v2/                     # scripts of the paper Figures 3–8 (from results/experiments)
 ├── results/
 │   ├── experiments/                    # E1–E7 per-run and summary CSVs (source of Tables 8–13, S12, S13)
 │   ├── corpus/                         # SHA-256 manifests, record reconciliation, validation report (Table 6, S6)
@@ -104,7 +105,8 @@ pip install -r requirements.txt
 **Regenerate the figures from the published results** (no data needed):
 
 ```bash
-cd scripts/figures && ./run_all.sh          # → results/figures_paper/
+cd scripts/figures && ./run_all.sh          # Figures 1–8 → results/figures_paper/
+bash scripts/figures_v2/run.sh               # only Figures 3–8 (run from the repo root)
 ```
 
 **Rebuild everything from the original sources**: put the sources in `data/raw/` as described in

@@ -9,14 +9,11 @@ export WAF_OUT="${WAF_OUT:-$PWD/../../results/figures_paper}"
 echo "results: $WAF_RESULTS  ->  figures: $WAF_OUT"
 python3 fig1_overview.py
 python3 fig2_pipeline.py
-python3 fig3_reversal.py
+# Figures 3-8: current paper versions (scripts/figures_v2)
 if [ -n "$WAF_DATA" ] && [ -f "$WAF_DATA" ]; then
-  echo "recomputing coverage (Figure 4b) from $WAF_DATA"; python3 coverage.py
+  echo "recomputing coverage (Figure 4b) from $WAF_DATA"; (cd ../figures_v2 && python3 coverage.py)
 else
-  echo "WAF_DATA not set -> Figure 4b uses data/coverage.npz (computed on D2-CC v1.0)"
+  echo "WAF_DATA not set -> Figure 4b uses figures_v2/data/coverage.npz (computed on D2-CC v1.0)"
 fi
-python3 fig4_transfer.py
-python3 fig5_dose_adapt.py
-python3 fig6_e5s.py        # Figures 6 and 7
-python3 fig8_e7.py
+bash ../figures_v2/run.sh
 echo "✓ done: $(ls "$WAF_OUT" | tr '\n' ' ')"

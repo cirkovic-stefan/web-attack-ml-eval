@@ -28,7 +28,7 @@ test set (number of seeds up/down, exact Wilcoxon signed-rank p).
 | Table 8, Fig. 3a | E1 overlap, Macro-F1, FPR | § E1 | `E1_overlap_summary.csv`, `E1_summary.csv`, `E1_runs.csv` |
 | Table 9, Fig. 3b–c | E2 paired differences | § E2 | `E2_paired.csv`, `E2_summary.csv`, `E2_overlap.csv` |
 | Table 10, Fig. 4a | E3 FPR / detection on OpenAppSec | § E3 | `E3_summary.csv`, `E3_paired.csv`, `E3_runs.csv` |
-| Fig. 4b | Coverage of OpenAppSec by benign training data | `scripts/figures/coverage.py` | `scripts/figures/data/coverage.npz` |
+| Fig. 4b | Coverage of OpenAppSec by benign training data | `scripts/figures_v2/coverage.py` | `scripts/figures_v2/data/coverage.npz` |
 | Fig. 5a | E4 dose curve | § E4 | `E4_summary.csv`, `E4_runs.csv` |
 | Table 11, S12, Fig. 5b | E5 adaptation vs. threshold | § E5 (+ CNN-fix cell) | `E5_summary.csv`, `E5_runs.csv` |
 | Table 12, Fig. 6 | E5S site-disjoint adaptation | § E5S | `E5S_summary.csv`, `E5S_runs.csv`, `E5S_site_folds_seed4*.csv` |

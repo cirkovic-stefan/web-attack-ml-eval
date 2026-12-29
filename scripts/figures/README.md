@@ -1,5 +1,8 @@
 # Figure rada (WAF Paper 1): kod za ponovno generisanje
 
+> **Napomena:** aktuelne verzije Slika 3–8 prave skripte iz [`../figures_v2/`](../figures_v2/README.md);
+> `run_all.sh` ih poziva. Skripte `fig3_*`–`fig8_*` u ovom folderu su prethodna verzija i ostavljene su radi poređenja.
+
 Svaka figura u radu se pravi jednom skriptom iz ovog foldera. Skripte čitaju CSV rezultate
 iz `results/experiments/` (izlaz notebook-a `notebooks/03_evaluation_E1_E7.ipynb`) i snimaju PNG (600 dpi) i PDF u `results/figures_paper/`.
 

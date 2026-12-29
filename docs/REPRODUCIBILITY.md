@@ -139,4 +139,4 @@ WAF_DATA=../../data/processed/waf_dataset_D2CC.parquet ./run_all.sh
 ```
 
 Figures 1 and 2 are HTML rendered with Playwright/Chromium; their numbers are written in the scripts.
-Figures 3–8 are computed from `results/experiments/`. See [`scripts/figures/README.md`](../scripts/figures/README.md).
+Figures 3–8 are computed from `results/experiments/`. See [`scripts/figures_v2/README.md`](../scripts/figures_v2/README.md).
